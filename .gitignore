@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Generated data & outputs (regenerate from notebooks)
+data/processed/
+outputs/
+
+# Model weights & checkpoints
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+checkpoints/
+lora_adapters/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
