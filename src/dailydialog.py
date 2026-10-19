@@ -13,7 +13,10 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 OUTPUTS_DIR = ROOT / "outputs"
 
-SPLITS = ["train", "validation", "test"]
+SPLITS = ["train", "validation", "test"]  # raw CSV splits
+# Processed splits. attack_train is held out from train and never used for LoRA fine-tuning:
+# it trains the distinguisher/attackers (RQ2) on plaintext the LM has not seen.
+PROCESSED_SPLITS = ["train", "attack_train", "validation", "test"]
 ACT = {1: "inform", 2: "question", 3: "directive", 4: "commissive"}
 EMO = {0: "no_emotion", 1: "anger", 2: "disgust", 3: "fear", 4: "happiness", 5: "sadness", 6: "surprise"}
 

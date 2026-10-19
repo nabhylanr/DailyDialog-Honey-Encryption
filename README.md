@@ -1,6 +1,8 @@
-# Stateful Distribution-Transforming Encoders based on Language Models for Multi-Turn Honey Encryption of Chat Messages
+# Graph-Based Stateful Distribution-Transforming Encoders for Multi-Turn Honey Encryption of Chat Messages
 
-Research code for *Stateful Distribution-Transforming Encoders based on Language Models for Multi-Turn Honey Encryption of Chat Messages* (proposal: [docs/proposal.pdf](docs/proposal.pdf)), using the [DailyDialog](https://doi.org/10.48550/arXiv.1710.03957) dataset.
+Research code for *Graph-Based Stateful Distribution-Transforming Encoders for Multi-Turn Honey Encryption of Chat Messages* (proposal: [docs/proposal.pdf](docs/proposal.pdf)), using the [DailyDialog](https://doi.org/10.48550/arXiv.1710.03957) dataset.
+
+Research questions, ablation variants (A1–A5), baselines (B1–B2) and metrics are defined in [docs/experiment_design.md](docs/experiment_design.md).
 
 ## Structure
 
@@ -8,18 +10,44 @@ Research code for *Stateful Distribution-Transforming Encoders based on Language
 data/
   raw/                  DailyDialog CSV (untouched)
   processed/            output of 02_preprocessing (gitignored, regenerate)
+    graph/              per-message graph facts from 03_graph_extraction, per extractor and split
 notebooks/
   01_eda.ipynb          exploratory analysis tied to RQ1–RQ3
-  02_preprocessing.ipynb  cleaning, normalization, tokenization checks, export
+  02_preprocessing.ipynb  cleaning, attack_train split, normalization, tokenization checks, export
+  03_graph_extraction.ipynb  rule-based vs spaCy graph extractor: determinism, coverage, size, latency
 src/
-  dailydialog.py        shared parsing, normalization and transcript format
+  dailydialog.py        shared parsing, normalization, splits and transcript format
+  graph.py              deterministic dialogue-graph extraction and prompt serialization
 outputs/
   eda/                  EDA caches (LM bit estimates)
   preprocessing/        preprocessing report
-docs/                   proposal
+  graph/                extractor comparison results and example graphs
+docs/
+  proposal.pdf
+  experiment_design.md  RQs, ablation, baselines, metrics
 ```
 
 Normalization and the transcript format live in `src/` because EDA, preprocessing, fine-tuning and the DTE must use exactly the same text, or exact message recovery breaks.
+
+## Data splits
+
+| Split | Used for |
+|---|---|
+| `train` | LoRA fine-tuning |
+| `validation` | LoRA early stopping / tuning |
+| `attack_train` | Training distinguishers and attackers. Held out from `train` and never seen by LoRA |
+| `test` | Final evaluation (RQ1–RQ3) |
+
+No utterance of 8 or more words is shared between splits.
+
+## Dialogue graph
+
+The graph for turn *i* is built from the decoded text of turns before *i*, one message at a time and append-only, and is serialized into the prompt as a `[DialogueGraph]` block (topics, entities, `(subject, verb, object)` relations). Extraction never looks at other messages, so encoder and decoder build the same graph whenever earlier turns were recovered exactly. Two extractors are compared in `03_graph_extraction.ipynb`:
+
+- `rule` (baseline): capitalized spans and acronyms as entities, non-stopwords as topics, no relations
+- `spacy` (main): `en_core_web_sm` NER, noun lemmas, dependency-parse relations
+
+spaCy and the model are pinned in `requirements.txt` because the graph must be bit-identical across runs. Results and the chosen extractor are summarized at the end of the notebook.
 
 ## Setup
 
@@ -29,4 +57,4 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Run the notebooks in order. `01_eda.ipynb` downloads Qwen2.5-0.5B-Instruct and takes about 10 minutes the first time (LM bit estimates). Reruns read from the cache in `outputs/eda/`.
+Run the notebooks in order. `01_eda.ipynb` downloads Qwen2.5-0.5B-Instruct and takes about 10 minutes the first time (LM bit estimates). Reruns read from the cache in `outputs/eda/`. `03_graph_extraction.ipynb` takes about 5 minutes (spaCy over all splits).
