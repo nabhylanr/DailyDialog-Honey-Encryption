@@ -1,0 +1,267 @@
+{
+  "config": {
+    "tune_split": "validation",
+    "caps": {
+      "G1": 5,
+      "G2": 10,
+      "G3": 20,
+      "G4": null
+    },
+    "windows": [
+      2,
+      4
+    ],
+    "max_topics": 5,
+    "seed": 42,
+    "spacy_model": "en_core_web_sm",
+    "tokenizer": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "determinism": [
+    {
+      "test": "cross_process",
+      "extractor": "rule",
+      "split": "validation",
+      "identical": true
+    },
+    {
+      "test": "cross_process",
+      "extractor": "rule",
+      "split": "test",
+      "identical": true
+    },
+    {
+      "test": "cross_process",
+      "extractor": "spacy",
+      "split": "validation",
+      "identical": true
+    },
+    {
+      "test": "cross_process",
+      "extractor": "spacy",
+      "split": "test",
+      "identical": true
+    },
+    {
+      "test": "batch_invariance",
+      "extractor": "spacy",
+      "split": "validation",
+      "identical": true
+    },
+    {
+      "test": "storage_roundtrip",
+      "extractor": "rule",
+      "split": "validation",
+      "identical": true
+    },
+    {
+      "test": "storage_roundtrip",
+      "extractor": "spacy",
+      "split": "validation",
+      "identical": true
+    }
+  ],
+  "fact_stats": [
+    {
+      "extractor": "rule",
+      "split": "validation",
+      "entities/msg": 0.2,
+      "topics/msg": 3.13,
+      "relations/msg": 0.0,
+      "msg with entity %": 15.38
+    },
+    {
+      "extractor": "spacy",
+      "split": "validation",
+      "entities/msg": 0.35,
+      "topics/msg": 1.51,
+      "relations/msg": 0.79,
+      "msg with entity %": 26.83
+    }
+  ],
+  "size": {
+    "rule": {
+      "mean tokens | G1_tokens": 26.4,
+      "mean tokens | G2_tokens": 26.8,
+      "mean tokens | G3_tokens": 26.9,
+      "mean tokens | G4_tokens": 26.9,
+      "mean tokens | window2_tokens": 26.7,
+      "p95 tokens | G1_tokens": 62.0,
+      "p95 tokens | G2_tokens": 62.0,
+      "p95 tokens | G3_tokens": 62.0,
+      "p95 tokens | G4_tokens": 62.0,
+      "p95 tokens | window2_tokens": 60.0,
+      "cap binds % | G1_binds": 1.6,
+      "cap binds % | G2_binds": 0.2,
+      "cap binds % | G3_binds": 0.0,
+      "cap binds % | G4_binds": 0.0
+    },
+    "spacy": {
+      "mean tokens | G1_tokens": 52.7,
+      "mean tokens | G2_tokens": 59.2,
+      "mean tokens | G3_tokens": 61.0,
+      "mean tokens | G4_tokens": 61.5,
+      "mean tokens | window2_tokens": 26.7,
+      "p95 tokens | G1_tokens": 114.6,
+      "p95 tokens | G2_tokens": 145.0,
+      "p95 tokens | G3_tokens": 157.6,
+      "p95 tokens | G4_tokens": 157.6,
+      "p95 tokens | window2_tokens": 60.0,
+      "cap binds % | G1_binds": 22.2,
+      "cap binds % | G2_binds": 5.6,
+      "cap binds % | G3_binds": 0.5,
+      "cap binds % | G4_binds": 0.0
+    }
+  },
+  "coverage": [
+    {
+      "extractor": "rule",
+      "cap": "G1",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 34.4,
+      "turn coverage %": 40.0
+    },
+    {
+      "extractor": "rule",
+      "cap": "G1",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 25.5,
+      "turn coverage %": 28.5
+    },
+    {
+      "extractor": "rule",
+      "cap": "G2",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 34.9,
+      "turn coverage %": 40.6
+    },
+    {
+      "extractor": "rule",
+      "cap": "G2",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 26.0,
+      "turn coverage %": 29.0
+    },
+    {
+      "extractor": "rule",
+      "cap": "G3",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 35.0,
+      "turn coverage %": 40.6
+    },
+    {
+      "extractor": "rule",
+      "cap": "G3",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 26.2,
+      "turn coverage %": 29.0
+    },
+    {
+      "extractor": "rule",
+      "cap": "G4",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 35.0,
+      "turn coverage %": 40.6
+    },
+    {
+      "extractor": "rule",
+      "cap": "G4",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 26.2,
+      "turn coverage %": 29.0
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G1",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 58.8,
+      "turn coverage %": 65.0
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G1",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 45.9,
+      "turn coverage %": 50.1
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G2",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 65.7,
+      "turn coverage %": 71.3
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G2",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 57.2,
+      "turn coverage %": 61.6
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G3",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 67.6,
+      "turn coverage %": 72.8
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G3",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 61.0,
+      "turn coverage %": 65.0
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G4",
+      "k": 2,
+      "long-range words": 1251,
+      "word coverage %": 68.3,
+      "turn coverage %": 72.9
+    },
+    {
+      "extractor": "spacy",
+      "cap": "G4",
+      "k": 4,
+      "long-range words": 549,
+      "word coverage %": 62.5,
+      "turn coverage %": 65.2
+    }
+  ],
+  "latency": [
+    {
+      "extractor": "rule",
+      "ms_extract_per_msg": 0.006,
+      "ms_serialize_per_turn": 0.004
+    },
+    {
+      "extractor": "spacy",
+      "ms_extract_per_msg": 2.513,
+      "ms_serialize_per_turn": 0.003
+    }
+  ],
+  "facts_hash": {
+    "rule_train": "2765ba0eed1a48b082720385e212f95a9d9b71a5a84db6a4dfa0b80318eaabf5",
+    "rule_attack_train": "ddda697bc90887479fb7dfdd4b7aa29a18d25df66cf07cd3a9c50de3a683a3d0",
+    "rule_validation": "08ed4dfa65a858be521b39fe0290e3c8dc06589a5fdfa0c6fab4eff78503574d",
+    "rule_test": "4c8a70d4829d0239cd2f4e4426e4ad22b812e56bcda26dc8611118378ce87436",
+    "spacy_train": "f5c1e74e0019af86eae5a3ef4165692af5015c0343c616f913a69b2f29c89fdb",
+    "spacy_attack_train": "8bb3703a9832cde9e2c1775117a2908a0de3fcca929e5229162ca26161aa3978",
+    "spacy_validation": "6b7663184afb46f7de6f4e8c346d6065b3acd137e6c3cfc2dd6cb536d9020d92",
+    "spacy_test": "50d1c42f529af02c628082f464bbd59aa5a40a3e66b95931e7997c45da1a93c2"
+  }
+}

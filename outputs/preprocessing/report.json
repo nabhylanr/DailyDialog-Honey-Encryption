@@ -1,0 +1,86 @@
+{
+  "config": {
+    "model_tokenizer": "Qwen/Qwen2.5-0.5B-Instruct",
+    "priority": [
+      "test",
+      "validation",
+      "attack_train",
+      "train"
+    ],
+    "min_leak_words": 8,
+    "n_attack": 1000,
+    "seed": 42,
+    "sft_splits": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "header": "The following is a conversation between A and B.\n"
+  },
+  "funnel": {
+    "0_raw": {
+      "train": 11118,
+      "validation": 1000,
+      "test": 1000
+    },
+    "1_exact_dedup": {
+      "train": 10389,
+      "validation": 991,
+      "test": 996
+    },
+    "2_attack_split": {
+      "train": 9389,
+      "attack_train": 1000,
+      "validation": 991,
+      "test": 996
+    },
+    "4_utterance_leak": {
+      "train": 8779,
+      "attack_train": 966,
+      "validation": 970,
+      "test": 996
+    }
+  },
+  "stats": {
+    "train": {
+      "dialogs": 8779,
+      "messages": 68452,
+      "turns mean": 7.8,
+      "msg tokens mean": 14.2,
+      "msg tokens p99": 53,
+      "msg tokens max": 289,
+      "transcript tokens total": 1195643
+    },
+    "attack_train": {
+      "dialogs": 966,
+      "messages": 7580,
+      "turns mean": 7.85,
+      "msg tokens mean": 14.3,
+      "msg tokens p99": 53,
+      "msg tokens max": 181,
+      "transcript tokens total": 133229
+    },
+    "validation": {
+      "dialogs": 970,
+      "messages": 7808,
+      "turns mean": 8.05,
+      "msg tokens mean": 14.2,
+      "msg tokens p99": 52,
+      "msg tokens max": 181,
+      "transcript tokens total": 136304
+    },
+    "test": {
+      "dialogs": 996,
+      "messages": 7716,
+      "turns mean": 7.75,
+      "msg tokens mean": 14.5,
+      "msg tokens p99": 55,
+      "msg tokens max": 220,
+      "transcript tokens total": 137218
+    }
+  },
+  "tokenization": {
+    "roundtrip_ok": true,
+    "segment_eq_full_pct": 100.0
+  }
+}

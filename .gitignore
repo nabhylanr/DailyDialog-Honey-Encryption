@@ -8,7 +8,9 @@ venv/
 .env
 
 data/processed/
-outputs/
+outputs/**
+!outputs/**/
+!outputs/**/report.json
 
 *.safetensors
 *.bin
