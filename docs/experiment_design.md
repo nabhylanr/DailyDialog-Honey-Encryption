@@ -85,6 +85,31 @@ Cara membaca hasil:
 | (A4 − A3) vs (A2 − A1) | Interaksi graf × stateful ("jointly") |
 | A4 vs A5 | Apakah graf + jendela pendek menyamai riwayat penuh dengan konteks lebih kecil |
 
+## DTE
+
+Implementasi di `src/dte.py` (coder) dan `src/context.py` (prompt per varian), validasi di `notebooks/04_dte.ipynb`.
+Mekanisme coding tidak bergantung pada model: model base dan model hasil LoRA dipakai lewat antarmuka yang sama.
+
+- **Seed:** integer *n* bit (`n/8` byte big-endian), tanpa header, panjang, padding, atau checksum, sehingga setiap string
+  *n* bit adalah seed valid. Panjang tetap per pesan, jadi panjang ciphertext tidak membocorkan panjang pesan.
+- **Coding:** arithmetic coding di interval integer eksak `[L, L+R)` dalam `[0, 2^n)`. Distribusi LM dikuantisasi ke
+  frekuensi integer dengan total `2^32` (minimal 1 per token yang diizinkan). Encode memilih seed seragam di interval
+  akhir pesan; decode memilih token yang sub-intervalnya memuat seed.
+- **Bagian yang di-encode:** `" {text}\n"` dengan tokenisasi kanonik Qwen. Akhir pesan = token terminal (byte-nya
+  diakhiri tepat satu newline, mis. `.Ċ`), karena Qwen menggabungkan newline dengan tanda baca. Token yang tidak mungkin
+  muncul di pesan ternormalisasi berfrekuensi 0.
+- **Kapasitas:** langkah hanya diambil selama `R ≥ 2^16`, maks. 256 token. Pesan yang tidak muat → error; tidak ada
+  truncation diam-diam atau seed berpanjang variabel. Decoder yang kehabisan seed mengembalikan teks terpotong.
+- **Exact recovery:** encoder dan decoder menjalankan loop yang sama (prefill + satu forward ber-KV-cache per token,
+  batch 1, deterministic algorithms) dan konteks dibangun dari teks hasil dekode. Asumsi: encode dan decode di
+  lingkungan software dan hardware yang sama, karena logits lintas GPU tidak dijamin bit-identik.
+- **Hasil (base, validation, n = 256):** exact recovery 100% (A1–A5, 1.040 pesan) termasuk lintas proses; cakupan 99,06%;
+  latency ±0,4 s per pesan di RTX 3060.
+- **Leakage decoy yang ikut diukur** (sinyal penolakan kunci tanpa model): decoy terpotong (4,4% A4, 7,5% A1 pada base),
+  tokenisasi non-kanonik, dan teks tidak ternormalisasi. Ketiganya dilaporkan bersama metrik leakage RQ2.
+- **AES (berikutnya):** modul terpisah di atas seed. Mode tidak boleh memakai tag autentikasi atau padding variabel,
+  karena keduanya membuat kunci salah terdeteksi tanpa melihat isi decoy.
+
 ## Baseline eksternal (RQ2)
 
 Diimplementasi ulang pada `test` DailyDialog dengan normalisasi yang sama.
@@ -117,7 +142,10 @@ cakupan panjang seed.
 - [x] Format graf di prompt LM dan cara ekstraksinya dari pesan hasil dekode (lihat *Dialogue graph*)
 - [ ] Batas ukuran graf final (G1–G3), dipilih setelah DTE dan LoRA tersedia
 - [ ] Ekstraktor graf final: spaCy unggul secara intrinsik; konfirmasi secara ekstrinsik (koherensi, leakage) dengan A4
-- [ ] Panjang seed final (EDA: 256 bit mencakup 99,3% pesan pada model tanpa fine-tune) dan penanganan pesan yang melebihinya
+- [x] Format seed, terminasi, dan penanganan overflow (lihat *DTE*)
+- [ ] Panjang seed final (base: 256 bit mencakup 99,06%, 384 bit 100% sampel validation), dipilih ulang setelah LoRA
+- [ ] Penanganan decoy yang kehabisan seed (terpotong): ukur ulang setelah LoRA; opsi *n* lebih besar atau aturan terminasi lain
+- [ ] Mode AES dan derivasi kunci (tanpa autentikasi; nonce/IV berukuran tetap)
 - [ ] *N* kandidat kunci untuk key-guessing, dan skor ranking attacker (likelihood LM, output distinguisher)
 - [ ] Arsitektur distinguisher (fitur statistik, MGT detector, classifier fine-tuned) dan rasio real:decoy di `attack_train`
 - [ ] Human eval: jumlah dialog dan evaluator, skala (Likert 1–5?), blind dan acak (asli dicampur decoy), inter-rater agreement (Krippendorff's α)

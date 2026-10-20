@@ -15,13 +15,17 @@ notebooks/
   01_eda.ipynb          exploratory analysis tied to RQ1–RQ3
   02_preprocessing.ipynb  cleaning, attack_train split, normalization, tokenization checks, export
   03_graph_extraction.ipynb  rule-based vs spaCy graph extractor: determinism, coverage, size, latency
+  04_dte.ipynb          DTE validation: exact recovery (A1–A5), cross-process determinism, seed capacity, random-seed decoys
 src/
   dailydialog.py        shared parsing, normalization, splits and transcript format
   graph.py              deterministic dialogue-graph extraction and prompt serialization
+  context.py            per-turn LM prompt for the ablation variants, built from decoded text
+  dte.py                arithmetic-coding DTE: message <-> fixed-length seed, model-agnostic
 outputs/
   eda/                  EDA caches (LM bit estimates)
   preprocessing/        preprocessing report
   graph/                extractor comparison results and example graphs
+  dte/                  DTE validation report, bit distribution, decoy examples
 docs/
   proposal.pdf
   experiment_design.md  RQs, ablation, baselines, metrics
