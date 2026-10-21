@@ -15,10 +15,11 @@ from dailydialog import PROCESSED_DIR, message_text
 from graph import Facts
 
 
-def load_dialogs(split, limit=None, seed=0):
+def load_dialogs(split, limit=None, seed=0, extractor="spacy"):
+    """Processed dialogs with the cached facts of `extractor` (notebooks/03_graph_extraction.ipynb) per turn."""
     with open(PROCESSED_DIR / f"dialogs_{split}.jsonl", encoding="utf-8") as f:
         ds = [json.loads(l) for l in f]
-    with open(PROCESSED_DIR / "graph" / f"spacy_{split}.jsonl", encoding="utf-8") as f:
+    with open(PROCESSED_DIR / "graph" / f"{extractor}_{split}.jsonl", encoding="utf-8") as f:
         facts = {r["id"]: [Facts.from_dict(x) for x in r["facts"]] for r in map(json.loads, f)}
     for d in ds:
         d["facts"] = facts[d["id"]]
@@ -28,7 +29,7 @@ def load_dialogs(split, limit=None, seed=0):
 
 
 def _lookup(dialog):
-    """Extractor that returns the cached spaCy facts of this dialog's own turns."""
+    """Extractor that returns the cached facts of this dialog's own turns."""
     table = dict(zip(dialog["utterances"], dialog["facts"]))
     return lambda text: table[text]
 
@@ -43,7 +44,8 @@ def build_examples(dialogs, tok, variant_names, k=2, max_entities=(10,), rng=Non
         for i, text in enumerate(d["utterances"]):
             msg = tok.encode(message_text(text))
             for c in ([rng.choice(combos)] if rng is not None else combos):
-                out.append({"variant": c[0], "prompt": states[c].prompt_ids(), "msg": msg, "dialog": d["id"], "turn": i})
+                out.append({"variant": c[0], "graph_size": c[1], "prompt": states[c].prompt_ids(), "msg": msg,
+                            "text": text, "dialog": d["id"], "turn": i})
             for st in states.values():
                 st.append(text)
     return out
@@ -86,25 +88,33 @@ def message_nll(model, ids, attn, target):
     pred = target[:, 1:]  # hidden at position t predicts token t+1
     logits = model.lm_head(hidden[:, :-1][pred]).float()
     nll = torch.nn.functional.cross_entropy(logits, ids[:, 1:][pred], reduction="none")
-    per_seq = torch.zeros(ids.shape[0], device=ids.device, dtype=nll.dtype)
-    per_seq.index_add_(0, pred.nonzero()[:, 0], nll)
-    return per_seq, int(pred.sum())
+    full = torch.zeros(pred.shape, device=ids.device, dtype=nll.dtype)
+    full[pred] = nll  # scatter without accumulation, so it also runs under torch.use_deterministic_algorithms
+    return full.sum(1), int(pred.sum())
 
 
 @torch.no_grad()
-def evaluate(model, examples, pad_id, device, max_tokens=8192, autocast=True):
-    """Mean bits per message and per token, overall and per variant (teacher forcing, no masking or quantization)."""
+def message_bits(model, examples, pad_id, device, max_tokens=8192, autocast=True):
+    """Bits of each example's message under teacher forcing (no masking or quantization), in example order."""
     model.eval()
-    sums = {}
+    bits = [0.0] * len(examples)
     for idx in batches(examples, max_tokens):
         ids, attn, target = collate(examples, idx, pad_id, device)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=autocast and device == "cuda"):
             per_seq, _ = message_nll(model, ids, attn, target)
         for j, nll in zip(idx, per_seq.tolist()):
-            s = sums.setdefault(examples[j]["variant"], [0.0, 0, 0])
-            s[0] += nll / math.log(2)
-            s[1] += 1
-            s[2] += len(examples[j]["msg"])
+            bits[j] = nll / math.log(2)
+    return bits
+
+
+def evaluate(model, examples, pad_id, device, max_tokens=8192, autocast=True):
+    """Mean bits per message and per token, overall and per variant."""
+    sums = {}
+    for e, b in zip(examples, message_bits(model, examples, pad_id, device, max_tokens, autocast)):
+        s = sums.setdefault(e["variant"], [0.0, 0, 0])
+        s[0] += b
+        s[1] += 1
+        s[2] += len(e["msg"])
     res = {v: {"bits_per_msg": s[0] / s[1], "bits_per_token": s[0] / s[2], "messages": s[1]} for v, s in sorted(sums.items())}
     tot = [sum(s[i] for s in sums.values()) for i in range(3)]
     res["all"] = {"bits_per_msg": tot[0] / tot[1], "bits_per_token": tot[0] / tot[2], "messages": tot[1]}

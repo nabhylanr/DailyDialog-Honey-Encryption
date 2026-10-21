@@ -36,6 +36,7 @@ def main():
     p.add_argument("--warmup", type=float, default=0.03)
     p.add_argument("--batch-tokens", type=int, default=2048, help="padded tokens per step; 12 GB VRAM fits ~2-3k")
     p.add_argument("--k", type=int, default=2)
+    p.add_argument("--extractor", default="spacy", choices=["spacy", "rule"], help="cached graph facts to train on")
     p.add_argument("--graph-sizes", default="5,10,20", help="max_entities drawn per training turn (G1-G3)")
     p.add_argument("--train-dialogs", type=int, default=None, help="subsample train (smoke tests)")
     p.add_argument("--val-dialogs", type=int, default=200)
@@ -63,14 +64,14 @@ def main():
 
     t0 = time.perf_counter()
     sizes = tuple(int(x) for x in a.graph_sizes.split(","))
-    train = build_examples(load_dialogs("train", a.train_dialogs, a.seed), tok, VARIANTS, a.k, sizes, rng)
-    val = build_examples(load_dialogs("validation", a.val_dialogs, a.seed), tok, VARIANTS, a.k, (10,))
+    train = build_examples(load_dialogs("train", a.train_dialogs, a.seed, a.extractor), tok, VARIANTS, a.k, sizes, rng)
+    val = build_examples(load_dialogs("validation", a.val_dialogs, a.seed, a.extractor), tok, VARIANTS, a.k, (10,))
     n_tok = sum(len(e["prompt"]) + len(e["msg"]) for e in train)
     log(f"examples: train {len(train)} ({n_tok / 1e6:.2f}M tokens), val {len(val)}; built in {time.perf_counter() - t0:.0f}s")
 
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.float32, attn_implementation="sdpa").to(dev)
     cfg = apply_lora(model, a.r, a.alpha or 2 * a.r, a.dropout)
-    cfg.update(base_model=a.model, lr=a.lr, k=a.k, graph_sizes=list(sizes), seed=a.seed)
+    cfg.update(base_model=a.model, extractor=a.extractor, lr=a.lr, k=a.k, graph_sizes=list(sizes), seed=a.seed)
     params = [p for p in model.parameters() if p.requires_grad]
     log(f"LoRA params: {sum(p.numel() for p in params) / 1e6:.2f}M, config {cfg}")
 

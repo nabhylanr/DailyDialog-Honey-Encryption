@@ -26,7 +26,7 @@ from transformers import AutoTokenizer
 
 from context import DialogueState, variants
 from dailydialog import normalize
-from graph import SpacyExtractor
+from graph import EXTRACTORS
 from lora import load_model
 from sft import load_dialogs
 
@@ -35,7 +35,7 @@ def setup(a):
     tok = AutoTokenizer.from_pretrained(a.model)
     model = load_model(a.model, a.adapter, device=a.device)
     dte = DTE(HFCausalLM(model), tok, DTEConfig(seed_bits=a.seed_bits))
-    ext, vs = SpacyExtractor(), variants(a.k)
+    ext, vs = EXTRACTORS[a.extractor](), variants(a.k)
     return tok, model, dte, lambda v: DialogueState(vs[v], tok, ext, max_entities=a.max_entities)
 
 
@@ -70,6 +70,7 @@ def main():
     p.add_argument("--seed-bits", type=int, default=256)
     p.add_argument("--k", type=int, default=2)
     p.add_argument("--max-entities", type=int, default=10)
+    p.add_argument("--extractor", default="spacy", choices=sorted(EXTRACTORS))
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--decode-only", default=None, help=argparse.SUPPRESS)
@@ -127,7 +128,7 @@ def main():
         sf.write_text(json.dumps({k: v for k, v in seeds.items() if k.split("|")[0] in xnames}), encoding="utf-8")
         cmd = [sys.executable, __file__, "--model", a.model, "--out", str(out), "--decode-only", str(sf),
                "--decode-out", str(df), "--seed-bits", str(a.seed_bits), "--k", str(a.k),
-               "--max-entities", str(a.max_entities), "--device", a.device]
+               "--max-entities", str(a.max_entities), "--extractor", a.extractor, "--device", a.device]
         if a.adapter:
             cmd += ["--adapter", a.adapter]
         subprocess.run(cmd, check=True)
@@ -185,7 +186,7 @@ def main():
 
     report = {
         "config": {"model": a.model, "adapter": a.adapter, "split": a.split, "n_dialogs": a.n_dialogs, "k": a.k,
-                   "max_entities": a.max_entities, "dte": dte.cfg.__dict__, "seed": a.seed, "n_decoy": a.n_decoy,
+                   "max_entities": a.max_entities, "extractor": a.extractor, "dte": dte.cfg.__dict__, "seed": a.seed, "n_decoy": a.n_decoy,
                    "decoy_turns": a.decoy_turns, "device": a.device, "torch": torch.__version__,
                    "gpu": torch.cuda.get_device_name(0) if a.device == "cuda" else None},
         "exact_recovery": records(recovery),

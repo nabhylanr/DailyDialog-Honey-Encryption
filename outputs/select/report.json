@@ -1,0 +1,480 @@
+{
+  "config": {
+    "smoke": false,
+    "k": 2,
+    "seed": 42,
+    "n_decoy": 300,
+    "screen_bits": 200,
+    "max_verify": 400,
+    "default_g": 10,
+    "min_gain_bits": 0.1,
+    "val_dialogs": null,
+    "train_dialogs": null
+  },
+  "graph_sizes": [
+    5,
+    10,
+    20
+  ],
+  "seed_options": [
+    256,
+    384,
+    512
+  ],
+  "bits_per_msg": {
+    "lora_base_r16_lr0.0001": {
+      "A1": 60.693,
+      "A2": 51.301,
+      "A3_G5": 57.777,
+      "A3_G10": 57.777,
+      "A3_G20": 57.777,
+      "A4_G5": 50.602,
+      "A4_G10": 50.524,
+      "A4_G20": 50.503,
+      "A5": 49.714
+    },
+    "lora_base_r16_lr0.0001_rule": {
+      "A1": 60.662,
+      "A2": 51.248,
+      "A3_G5": 57.643,
+      "A3_G10": 57.643,
+      "A3_G20": 57.643,
+      "A4_G5": 50.859,
+      "A4_G10": 50.854,
+      "A4_G20": 50.854,
+      "A5": 49.669
+    },
+    "lora_base_r16_lr0.0002": {
+      "A1": 60.767,
+      "A2": 51.342,
+      "A3_G5": 57.716,
+      "A3_G10": 57.716,
+      "A3_G20": 57.715,
+      "A4_G5": 50.631,
+      "A4_G10": 50.551,
+      "A4_G20": 50.532,
+      "A5": 49.768
+    },
+    "lora_base_r32_lr0.0002": {
+      "A1": 60.893,
+      "A2": 51.462,
+      "A3_G5": 57.781,
+      "A3_G10": 57.781,
+      "A3_G20": 57.781,
+      "A4_G5": 50.768,
+      "A4_G10": 50.689,
+      "A4_G20": 50.671,
+      "A5": 49.94
+    },
+    "lora_base_r8_lr0.0004": {
+      "A1": 61.132,
+      "A2": 51.758,
+      "A3_G5": 58.072,
+      "A3_G10": 58.072,
+      "A3_G20": 58.071,
+      "A4_G5": 51.051,
+      "A4_G10": 50.976,
+      "A4_G20": 50.958,
+      "A5": 50.188
+    },
+    "lora_instruct_r16_lr0.0002": {
+      "A1": 60.963,
+      "A2": 51.563,
+      "A3_G5": 57.932,
+      "A3_G10": 57.933,
+      "A3_G20": 57.933,
+      "A4_G5": 50.852,
+      "A4_G10": 50.769,
+      "A4_G20": 50.75,
+      "A5": 49.99
+    }
+  },
+  "graph_size": {
+    "a4_bits_by_g": {
+      "5": 50.780765042500356,
+      "10": 50.701992413701916,
+      "20": 50.68281377804075
+    },
+    "chosen": 10,
+    "default": 10,
+    "min_gain_bits": 0.1,
+    "paired_vs_chosen": {
+      "G5": {
+        "diff": 0.058468283358329834,
+        "ci95": [
+          0.04363687141350384,
+          0.07482863824860671
+        ],
+        "dialogs": 970
+      },
+      "G20": {
+        "diff": -0.01428522829569847,
+        "ci95": [
+          -0.023616363528529187,
+          -0.007348047926739948
+        ],
+        "dialogs": 970
+      }
+    }
+  },
+  "graph_effect": {
+    "A4_minus_A2": {
+      "diff": -0.5945812024357942,
+      "ci95": [
+        -0.6563054606259296,
+        -0.5325966610517179
+      ],
+      "dialogs": 970
+    },
+    "A3_minus_A1": {
+      "diff": -2.9870367791261403,
+      "ci95": [
+        -3.1733028201472417,
+        -2.795872638343942
+      ],
+      "dialogs": 970
+    },
+    "A4_minus_A5": {
+      "diff": 0.6355986538604375,
+      "ci95": [
+        0.5613513545361026,
+        0.7197815566227962
+      ],
+      "dialogs": 970
+    },
+    "adapter": "lora_base_r16_lr0.0001"
+  },
+  "extractor": {
+    "rule_minus_spacy": {
+      "A3": {
+        "diff": -0.06968051500920648,
+        "ci95": [
+          -0.17098865815099504,
+          0.030364014794534887
+        ],
+        "dialogs": 970
+      },
+      "A4": {
+        "diff": 0.24710590513729638,
+        "ci95": [
+          0.19175423568863892,
+          0.296862948456432
+        ],
+        "dialogs": 970
+      }
+    },
+    "spacy_adapter": "lora_base_r16_lr0.0001",
+    "rule_adapter": "lora_base_r16_lr0.0001_rule",
+    "chosen": "spacy"
+  },
+  "finalists": [
+    {
+      "adapter": "lora_base_r16_lr0.0001",
+      "start": "base",
+      "a4_bits": 50.5235719636791
+    },
+    {
+      "adapter": "lora_instruct_r16_lr0.0002",
+      "start": "instruct",
+      "a4_bits": 50.76920303939448
+    }
+  ],
+  "finalists_a4_paired": {
+    "diff": 0.23714624776490856,
+    "ci95": [
+      0.18299704014245813,
+      0.294070963004351
+    ],
+    "dialogs": 970
+  },
+  "capacity": {
+    "per_adapter": {
+      "lora_base_r16_lr0.0001": {
+        "adapter": "lora_base_r16_lr0.0001",
+        "graph_size": 10,
+        "messages": 107492,
+        "max_tokens": 256,
+        "over_max_tokens": [
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-03882",
+            "turn": 3,
+            "tokens": 266
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-05127",
+            "turn": 1,
+            "tokens": 289
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-07427",
+            "turn": 3,
+            "tokens": 266
+          }
+        ],
+        "unencodable": [],
+        "messages_by_split": {
+          "validation": 39040,
+          "train": 68452
+        },
+        "screen_bits": 200,
+        "verified_with_dte": 400,
+        "all_screened_verified": false,
+        "max_need_bits": 904.9993611950972,
+        "max_unverified_need_bits": 293.3023386941306,
+        "top": [
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-09487",
+            "turn": 4,
+            "tokens": 229,
+            "teacher_forced_bits": 891.0733186523842,
+            "dte_need_bits": 904.9993611950972
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-02550",
+            "turn": 9,
+            "tokens": 177,
+            "teacher_forced_bits": 823.5867320817766,
+            "dte_need_bits": 836.1173755240334
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-02818",
+            "turn": 5,
+            "tokens": 155,
+            "teacher_forced_bits": 633.4881937559107,
+            "dte_need_bits": 646.733428040196
+          },
+          {
+            "split": "validation",
+            "variant": "A1",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 632.689533842528,
+            "dte_need_bits": 642.9418626873664
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-02550",
+            "turn": 7,
+            "tokens": 151,
+            "teacher_forced_bits": 612.1004863290601,
+            "dte_need_bits": 626.8625826595933
+          },
+          {
+            "split": "validation",
+            "variant": "A3",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 603.7529932972174,
+            "dte_need_bits": 615.4795182058213
+          },
+          {
+            "split": "validation",
+            "variant": "A2",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 584.7829711969151,
+            "dte_need_bits": 596.092147137832
+          },
+          {
+            "split": "validation",
+            "variant": "A5",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 584.7829271693564,
+            "dte_need_bits": 596.092147137832
+          },
+          {
+            "split": "validation",
+            "variant": "A4",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 582.2908352687389,
+            "dte_need_bits": 592.5060376936426
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-05605",
+            "turn": 3,
+            "tokens": 140,
+            "teacher_forced_bits": 567.8299836397111,
+            "dte_need_bits": 580.0945209059961
+          }
+        ],
+        "fit_pct": {
+          "256": 99.29853287313121,
+          "384": 99.90231558578087,
+          "512": 99.98418442817405
+        },
+        "messages_over": {
+          "256": 754,
+          "384": 105,
+          "512": 17
+        },
+        "seed_bits": null
+      },
+      "lora_instruct_r16_lr0.0002": {
+        "adapter": "lora_instruct_r16_lr0.0002",
+        "graph_size": 10,
+        "messages": 107492,
+        "max_tokens": 256,
+        "over_max_tokens": [
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-03882",
+            "turn": 3,
+            "tokens": 266
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-05127",
+            "turn": 1,
+            "tokens": 289
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-07427",
+            "turn": 3,
+            "tokens": 266
+          }
+        ],
+        "unencodable": [],
+        "messages_by_split": {
+          "validation": 39040,
+          "train": 68452
+        },
+        "screen_bits": 200,
+        "verified_with_dte": 400,
+        "all_screened_verified": false,
+        "max_need_bits": 856.7382367384157,
+        "max_unverified_need_bits": 287.34080913284976,
+        "top": [
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-09487",
+            "turn": 4,
+            "tokens": 229,
+            "teacher_forced_bits": 842.3245088103538,
+            "dte_need_bits": 856.7382367384157
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-02550",
+            "turn": 9,
+            "tokens": 177,
+            "teacher_forced_bits": 811.5063624922626,
+            "dte_need_bits": 824.1161519478314
+          },
+          {
+            "split": "validation",
+            "variant": "A1",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 635.2201058293803,
+            "dte_need_bits": 645.6802764443839
+          },
+          {
+            "split": "validation",
+            "variant": "A3",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 609.8204311507607,
+            "dte_need_bits": 620.4028105887794
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-02818",
+            "turn": 5,
+            "tokens": 155,
+            "teacher_forced_bits": 595.4440243791678,
+            "dte_need_bits": 608.3569493183436
+          },
+          {
+            "split": "validation",
+            "variant": "A4",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 594.7707549527373,
+            "dte_need_bits": 604.3067674201923
+          },
+          {
+            "split": "validation",
+            "variant": "A2",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 592.8294037829083,
+            "dte_need_bits": 603.8666320179822
+          },
+          {
+            "split": "validation",
+            "variant": "A5",
+            "dialog": "validation-00884",
+            "turn": 2,
+            "tokens": 181,
+            "teacher_forced_bits": 592.8294037829083,
+            "dte_need_bits": 603.8666320179822
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-02550",
+            "turn": 7,
+            "tokens": 151,
+            "teacher_forced_bits": 586.5846669507987,
+            "dte_need_bits": 601.617054570845
+          },
+          {
+            "split": "train",
+            "variant": "A1",
+            "dialog": "train-05605",
+            "turn": 3,
+            "tokens": 140,
+            "teacher_forced_bits": 530.7594396943103,
+            "dte_need_bits": 544.8407846719251
+          }
+        ],
+        "fit_pct": {
+          "256": 99.36923778247076,
+          "384": 99.91440984658895,
+          "512": 99.98697541143746
+        },
+        "messages_over": {
+          "256": 678,
+          "384": 92,
+          "512": 14
+        },
+        "seed_bits": null
+      }
+    },
+    "max_need_bits": 904.9993611950972,
+    "chosen_seed_bits": null
+  }
+}
