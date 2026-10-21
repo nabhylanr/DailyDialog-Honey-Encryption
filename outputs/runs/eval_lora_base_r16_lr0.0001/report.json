@@ -1,0 +1,187 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "adapter": "C:\\Users\\s2\\Documents\\honey-encryption\\DailyDialog-Honey-Encryption\\outputs\\runs\\lora_base_r16_lr0.0001",
+    "split": "validation",
+    "n_dialogs": 30,
+    "k": 2,
+    "max_entities": 10,
+    "dte": {
+      "seed_bits": 256,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256
+    },
+    "seed": 42,
+    "n_decoy": 50,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "exact_recovery": [
+    {
+      "variant": "A1",
+      "messages": 208,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 2,
+      "dialogs_fully_encoded_pct": 93.333
+    },
+    {
+      "variant": "A2",
+      "messages": 208,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 2,
+      "dialogs_fully_encoded_pct": 93.333
+    },
+    {
+      "variant": "A3",
+      "messages": 208,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 2,
+      "dialogs_fully_encoded_pct": 93.333
+    },
+    {
+      "variant": "A4",
+      "messages": 208,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 2,
+      "dialogs_fully_encoded_pct": 93.333
+    },
+    {
+      "variant": "A5",
+      "messages": 208,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 2,
+      "dialogs_fully_encoded_pct": 93.333
+    }
+  ],
+  "cross_process_identical": {
+    "A1": 1.0,
+    "A4": 1.0
+  },
+  "capacity": [
+    {
+      "variant": "A1",
+      "mean_bits": 61.347,
+      "p50": 44.724,
+      "p95": 154.209,
+      "max_bits": 326.59,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A2",
+      "mean_bits": 51.956,
+      "p50": 34.999,
+      "p95": 141.802,
+      "max_bits": 311.723,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A3",
+      "mean_bits": 58.159,
+      "p50": 40.854,
+      "p95": 146.822,
+      "max_bits": 314.622,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A4",
+      "mean_bits": 51.58,
+      "p50": 34.877,
+      "p95": 139.023,
+      "max_bits": 308.981,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A5",
+      "mean_bits": 50.861,
+      "p50": 33.687,
+      "p95": 136.556,
+      "max_bits": 311.723,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    }
+  ],
+  "decoy": [
+    {
+      "variant": "A1",
+      "messages": 400,
+      "truncated_pct": 1.0,
+      "non_canonical_pct": 1.5,
+      "non_normalized_pct": 0.5,
+      "empty_pct": 0.0,
+      "rejectable_pct": 2.0,
+      "dialog_rejectable_pct": 16.0,
+      "decoy_tokens_mean": 13.12
+    },
+    {
+      "variant": "A4",
+      "messages": 400,
+      "truncated_pct": 2.25,
+      "non_canonical_pct": 3.0,
+      "non_normalized_pct": 0.25,
+      "empty_pct": 0.0,
+      "rejectable_pct": 3.25,
+      "dialog_rejectable_pct": 20.0,
+      "decoy_tokens_mean": 14.68
+    }
+  ],
+  "latency_ms_per_token": [
+    {
+      "variant": "A1",
+      "ms_enc_tok": 32.354,
+      "ms_dec_tok": 30.975
+    },
+    {
+      "variant": "A2",
+      "ms_enc_tok": 32.588,
+      "ms_dec_tok": 30.965
+    },
+    {
+      "variant": "A3",
+      "ms_enc_tok": 32.646,
+      "ms_dec_tok": 30.487
+    },
+    {
+      "variant": "A4",
+      "ms_enc_tok": 32.807,
+      "ms_dec_tok": 30.826
+    },
+    {
+      "variant": "A5",
+      "ms_enc_tok": 33.295,
+      "ms_dec_tok": 31.083
+    }
+  ],
+  "minutes": 31.249580958333294
+}

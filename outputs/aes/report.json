@@ -1,0 +1,38 @@
+{
+  "config": {
+    "seed_bytes": 32,
+    "nonce_bytes": 16,
+    "kdf": {
+      "time_cost": 3,
+      "memory_cost": 65536,
+      "parallelism": 4
+    },
+    "n_conversations": 100,
+    "turns": 8
+  },
+  "kat_sp800_38a_f55": true,
+  "roundtrip_ok": true,
+  "ciphertext_bytes": [
+    48
+  ],
+  "nonces_unique": true,
+  "ms_encrypt_conversation_median": 42.424600000231294,
+  "wrong_password": {
+    "conversations": 100,
+    "errors": 0,
+    "length_ok": true,
+    "turns_equal_true_seed": 0,
+    "all_distinct": true
+  },
+  "wrong_key_uniformity": {
+    "n": 50000,
+    "bit_p1_min": 0.49488,
+    "bit_p1_max": 0.50552,
+    "bit_max_abs_z": 2.4686190471597538,
+    "chi2_first_byte": 305.50527999999997,
+    "z_first_byte": 2.236411388318522,
+    "chi2_all_bytes": 234.504,
+    "z_all_bytes": -0.9075781347014901
+  },
+  "ctr_malleable": true
+}

@@ -107,8 +107,11 @@ Mekanisme coding tidak bergantung pada model: model base dan model hasil LoRA di
   latency ±0,4 s per pesan di RTX 3060.
 - **Leakage decoy yang ikut diukur** (sinyal penolakan kunci tanpa model): decoy terpotong (4,4% A4, 7,5% A1 pada base),
   tokenisasi non-kanonik, dan teks tidak ternormalisasi. Ketiganya dilaporkan bersama metrik leakage RQ2.
-- **AES (berikutnya):** modul terpisah di atas seed. Mode tidak boleh memakai tag autentikasi atau padding variabel,
-  karena keduanya membuat kunci salah terdeteksi tanpa melihat isi decoy.
+- **AES** (`src/cipher.py`, validasi `notebooks/05_aes.ipynb`): AES-256-CTR di atas seed, nonce 16 byte acak per giliran,
+  ciphertext selalu 48 byte (nonce + seed), tanpa tag, MAC, atau padding, karena keduanya membuat kunci salah terdeteksi
+  tanpa melihat decoy. Kunci 32 byte dari Argon2id (t = 3, m = 64 MiB, p = 4) dengan salt 16 byte per percakapan
+  (publik); parameter KDF adalah konstanta skema. Kunci salah selalu menghasilkan seed 32 byte yang seragam, apa pun seed
+  aslinya, lalu DTE men-decode-nya menjadi decoy. Konsekuensi yang disengaja: ciphertext malleable (tanpa integritas).
 
 ## Baseline eksternal (RQ2)
 
@@ -145,7 +148,7 @@ cakupan panjang seed.
 - [x] Format seed, terminasi, dan penanganan overflow (lihat *DTE*)
 - [ ] Panjang seed final (base: 256 bit mencakup 99,06%, 384 bit 100% sampel validation), dipilih ulang setelah LoRA
 - [ ] Penanganan decoy yang kehabisan seed (terpotong): ukur ulang setelah LoRA; opsi *n* lebih besar atau aturan terminasi lain
-- [ ] Mode AES dan derivasi kunci (tanpa autentikasi; nonce/IV berukuran tetap)
+- [x] Mode AES dan derivasi kunci (lihat *DTE*: AES-256-CTR, Argon2id)
 - [ ] *N* kandidat kunci untuk key-guessing, dan skor ranking attacker (likelihood LM, output distinguisher)
 - [ ] Arsitektur distinguisher (fitur statistik, MGT detector, classifier fine-tuned) dan rasio real:decoy di `attack_train`
 - [ ] Human eval: jumlah dialog dan evaluator, skala (Likert 1–5?), blind dan acak (asli dicampur decoy), inter-rater agreement (Krippendorff's α)
