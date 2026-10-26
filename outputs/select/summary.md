@@ -1,0 +1,32 @@
+# Configuration selection (validation only)
+
+## Teacher-forced bits per message (validation)
+
+| Adapter | A1 | A2 | A3_G10 | A3_G20 | A3_G5 | A4_G10 | A4_G20 | A4_G5 | A5 |
+|---|---|---|---|---|---|---|---|---|---|
+| lora_base_r16_lr0.0001 | 60.69 | 51.30 | 57.78 | 57.78 | 57.78 | 50.52 | 50.50 | 50.60 | 49.71 |
+| lora_base_r16_lr0.0001_rule | 60.66 | 51.25 | 57.64 | 57.64 | 57.64 | 50.85 | 50.85 | 50.86 | 49.67 |
+| lora_base_r16_lr0.0002 | 60.77 | 51.34 | 57.72 | 57.72 | 57.72 | 50.55 | 50.53 | 50.63 | 49.77 |
+| lora_base_r32_lr0.0002 | 60.89 | 51.46 | 57.78 | 57.78 | 57.78 | 50.69 | 50.67 | 50.77 | 49.94 |
+| lora_base_r8_lr0.0004 | 61.13 | 51.76 | 58.07 | 58.07 | 58.07 | 50.98 | 50.96 | 51.05 | 50.19 |
+| lora_instruct_r16_lr0.0002 | 60.96 | 51.56 | 57.93 | 57.93 | 57.93 | 50.77 | 50.75 | 50.85 | 49.99 |
+
+**G:** A4 bits by G (mean over spacy adapters) G5 50.78, G10 50.70, G20 50.68 -> G = 10 (default 10 unless another G is >= 0.1 bit/msg better with CI excluding 0). Paired difference vs chosen (bits/msg, 95% CI): G5 +0.06 [+0.04, +0.07], G20 -0.01 [-0.02, -0.01]
+
+**Graph effect** (lora_base_r16_lr0.0001, bits/msg, negative = graph helps): A4-A2 -0.59 [-0.66, -0.53], A3-A1 -2.99 [-3.17, -2.80], A4-A5 +0.64 [+0.56, +0.72]
+
+**Extractor:** rule - spacy (same recipe): A3 -0.07 [-0.17, +0.03], A4 +0.25 [+0.19, +0.30] -> spacy
+
+**Finalists:** `lora_base_r16_lr0.0001` (A4 50.52), `lora_instruct_r16_lr0.0002` (A4 50.77)
+(second - first: +0.24 [+0.18, +0.29])
+
+## Seed length
+
+| Adapter | Messages | Verified with DTE | Max need (bits) | Over 256 | Over 384 | Over 512 |
+|---|---|---|---|---|---|---|
+| lora_base_r16_lr0.0001 | 107492 | 400 | 905 | 754 | 105 | 17 |
+| lora_instruct_r16_lr0.0002 | 107492 | 400 | 857 | 678 | 92 | 14 |
+
+Chosen: None bits (need = DTE bits before the terminal token + 16).
+- lora_base_r16_lr0.0001: excluded, rejected by the encoder: 3 message(s) over max_tokens=256 [('train-03882', 3, 266), ('train-05127', 1, 289), ('train-07427', 3, 266)]
+- lora_instruct_r16_lr0.0002: excluded, rejected by the encoder: 3 message(s) over max_tokens=256 [('train-03882', 3, 266), ('train-05127', 1, 289), ('train-07427', 3, 266)]

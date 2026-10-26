@@ -10,7 +10,18 @@ venv/
 data/processed/
 outputs/**
 !outputs/**/
-!outputs/**/report.json
+!outputs/**/*.json
+!outputs/**/*.jsonl
+!outputs/**/*.csv
+!outputs/**/*.md
+!outputs/**/*.log
+!outputs/**/*.png
+outputs/**/checkpoint-*/
+outputs/**/tokenizer*.json
+outputs/**/vocab.json
+outputs/**/merges.txt
+outputs/**/special_tokens_map.json
+outputs/**/added_tokens.json
 
 *.safetensors
 *.bin

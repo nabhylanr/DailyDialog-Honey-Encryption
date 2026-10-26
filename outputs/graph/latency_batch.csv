@@ -1,0 +1,9 @@
+extractor,split,messages,ms_per_msg_batch
+rule,train,68452,0.011
+rule,attack_train,7580,0.008
+rule,validation,7808,0.008
+rule,test,7716,0.009
+spacy,train,68452,1.183
+spacy,attack_train,7580,1.313
+spacy,validation,7808,1.171
+spacy,test,7716,1.263

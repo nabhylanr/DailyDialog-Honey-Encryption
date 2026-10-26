@@ -1,0 +1,8 @@
+test,extractor,split,identical
+cross_process,rule,validation,True
+cross_process,rule,test,True
+cross_process,spacy,validation,True
+cross_process,spacy,test,True
+batch_invariance,spacy,validation,True
+storage_roundtrip,rule,validation,True
+storage_roundtrip,spacy,validation,True

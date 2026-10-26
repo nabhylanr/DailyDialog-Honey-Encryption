@@ -1,0 +1,23 @@
+{
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "lr": 0.0002,
+  "k": 2,
+  "graph_sizes": [
+    5,
+    10,
+    20
+  ],
+  "seed": 42
+}

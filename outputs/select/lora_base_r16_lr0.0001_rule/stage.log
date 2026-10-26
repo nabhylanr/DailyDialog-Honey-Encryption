@@ -1,0 +1,53 @@
+examples: train 68452 (4.09M tokens), val 7985; built in 14s
+LoRA params: 8.80M, config {'r': 16, 'alpha': 32, 'dropout': 0.05, 'targets': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'], 'base_model': 'Qwen/Qwen2.5-0.5B', 'extractor': 'rule', 'lr': 0.0001, 'k': 2, 'graph_sizes': [5, 10, 20], 'seed': 42}
+eval step 0 (untuned): A1 67.54, A2 53.81, A3 64.97, A4 54.11, A5 51.44, all 58.37
+step 100/4276 loss 2.6801 lr 7.88e-05 0.6 min, ETA 26.7 min, peak 8.1 GiB
+step 200/4276 loss 3.0912 lr 9.95e-05 1.3 min, ETA 26.2 min, peak 8.1 GiB
+step 300/4276 loss 2.8142 lr 9.88e-05 1.9 min, ETA 25.4 min, peak 8.1 GiB
+step 400/4276 loss 2.6191 lr 9.79e-05 2.6 min, ETA 24.9 min, peak 8.1 GiB
+step 500/4276 loss 2.5484 lr 9.67e-05 3.2 min, ETA 24.3 min, peak 8.1 GiB
+step 600/4276 loss 2.7400 lr 9.52e-05 3.8 min, ETA 23.5 min, peak 8.1 GiB
+step 700/4276 loss 2.8495 lr 9.35e-05 4.5 min, ETA 22.8 min, peak 8.1 GiB
+step 800/4276 loss 2.6257 lr 9.16e-05 5.1 min, ETA 22.1 min, peak 8.1 GiB
+step 900/4276 loss 2.5798 lr 8.95e-05 5.7 min, ETA 21.5 min, peak 8.1 GiB
+step 1000/4276 loss 2.3460 lr 8.71e-05 6.4 min, ETA 20.8 min, peak 8.1 GiB
+eval step 1069 epoch 0.50: A1 59.87, A2 50.34, A3 56.91, A4 49.98, A5 48.76, all 53.17 bits/msg
+  saved (best)
+step 1100/4276 loss 2.7622 lr 8.45e-05 7.6 min, ETA 21.9 min, peak 8.1 GiB
+step 1200/4276 loss 2.5644 lr 8.18e-05 8.2 min, ETA 21.0 min, peak 8.1 GiB
+step 1300/4276 loss 2.2326 lr 7.89e-05 8.8 min, ETA 20.2 min, peak 8.1 GiB
+step 1400/4276 loss 2.5819 lr 7.58e-05 9.5 min, ETA 19.4 min, peak 8.1 GiB
+step 1500/4276 loss 2.6009 lr 7.26e-05 10.1 min, ETA 18.7 min, peak 8.1 GiB
+step 1600/4276 loss 2.6608 lr 6.93e-05 10.7 min, ETA 18.0 min, peak 8.1 GiB
+step 1700/4276 loss 2.6883 lr 6.58e-05 11.4 min, ETA 17.2 min, peak 8.1 GiB
+step 1800/4276 loss 2.7184 lr 6.23e-05 12.0 min, ETA 16.5 min, peak 8.1 GiB
+step 1900/4276 loss 2.6719 lr 5.87e-05 12.6 min, ETA 15.8 min, peak 8.2 GiB
+step 2000/4276 loss 2.5178 lr 5.51e-05 13.3 min, ETA 15.1 min, peak 8.2 GiB
+step 2100/4276 loss 2.8896 lr 5.14e-05 13.9 min, ETA 14.4 min, peak 8.2 GiB
+eval step 2138 epoch 1.00: A1 59.22, A2 49.68, A3 56.07, A4 49.29, A5 48.14, all 52.48 bits/msg
+  saved (best)
+step 2200/4276 loss 2.2248 lr 4.77e-05 15.1 min, ETA 14.3 min, peak 8.2 GiB
+step 2300/4276 loss 2.8371 lr 4.41e-05 15.8 min, ETA 13.6 min, peak 8.2 GiB
+step 2400/4276 loss 3.0652 lr 4.04e-05 16.4 min, ETA 12.8 min, peak 8.2 GiB
+step 2500/4276 loss 2.3038 lr 3.69e-05 17.1 min, ETA 12.1 min, peak 8.2 GiB
+step 2600/4276 loss 2.2595 lr 3.34e-05 17.7 min, ETA 11.4 min, peak 8.2 GiB
+step 2700/4276 loss 2.4817 lr 2.99e-05 18.3 min, ETA 10.7 min, peak 8.2 GiB
+step 2800/4276 loss 1.9772 lr 2.66e-05 19.0 min, ETA 10.0 min, peak 8.2 GiB
+step 2900/4276 loss 2.6228 lr 2.34e-05 19.6 min, ETA 9.3 min, peak 8.2 GiB
+step 3000/4276 loss 2.2125 lr 2.04e-05 20.2 min, ETA 8.6 min, peak 8.2 GiB
+step 3100/4276 loss 2.3255 lr 1.75e-05 20.9 min, ETA 7.9 min, peak 8.2 GiB
+step 3200/4276 loss 2.6433 lr 1.48e-05 21.5 min, ETA 7.2 min, peak 8.2 GiB
+eval step 3207 epoch 1.50: A1 59.27, A2 49.82, A3 56.10, A4 49.43, A5 48.32, all 52.59 bits/msg
+step 3300/4276 loss 2.1882 lr 1.23e-05 22.7 min, ETA 6.7 min, peak 8.2 GiB
+step 3400/4276 loss 2.8061 lr 1.00e-05 23.3 min, ETA 6.0 min, peak 8.2 GiB
+step 3500/4276 loss 2.9049 lr 7.91e-06 24.0 min, ETA 5.3 min, peak 8.2 GiB
+step 3600/4276 loss 2.6199 lr 6.04e-06 24.6 min, ETA 4.6 min, peak 8.2 GiB
+step 3700/4276 loss 2.6031 lr 4.41e-06 25.3 min, ETA 3.9 min, peak 8.2 GiB
+step 3800/4276 loss 2.4020 lr 3.03e-06 25.9 min, ETA 3.2 min, peak 8.2 GiB
+step 3900/4276 loss 2.4043 lr 1.90e-06 26.5 min, ETA 2.6 min, peak 8.2 GiB
+step 4000/4276 loss 2.5788 lr 1.02e-06 27.2 min, ETA 1.9 min, peak 8.2 GiB
+step 4100/4276 loss 2.1609 lr 4.17e-07 27.8 min, ETA 1.2 min, peak 8.2 GiB
+step 4200/4276 loss 2.1742 lr 7.79e-08 28.4 min, ETA 0.5 min, peak 8.2 GiB
+eval step 4276 epoch 2.00: A1 59.17, A2 49.74, A3 56.00, A4 49.35, A5 48.26, all 52.50 bits/msg
+early stop
+done: best val 52.48 bits/msg (untuned 58.37)

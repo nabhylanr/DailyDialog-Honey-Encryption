@@ -1,0 +1,26 @@
+[2026-10-20 16:36:27] start eval_instruct
+[2026-10-20 17:12:24] done eval_instruct in 36 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_instruct\stage.log)
+[2026-10-20 17:12:24] start eval_base
+[2026-10-20 17:46:59] done eval_base in 35 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_base\stage.log)
+[2026-10-20 17:46:59] start lora_instruct_r16_lr0.0002
+[2026-10-20 18:43:11] done lora_instruct_r16_lr0.0002 in 56 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\lora_instruct_r16_lr0.0002\stage.log)
+[2026-10-20 18:43:11] start eval_lora_instruct_r16_lr0.0002
+[2026-10-20 19:14:08] done eval_lora_instruct_r16_lr0.0002 in 31 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_lora_instruct_r16_lr0.0002\stage.log)
+[2026-10-20 19:14:08] start lora_base_r16_lr0.0002
+[2026-10-20 20:08:24] done lora_base_r16_lr0.0002 in 54 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\lora_base_r16_lr0.0002\stage.log)
+[2026-10-20 20:08:24] start eval_lora_base_r16_lr0.0002
+[2026-10-20 20:39:08] done eval_lora_base_r16_lr0.0002 in 31 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_lora_base_r16_lr0.0002\stage.log)
+[2026-10-20 20:39:08] grid on 'base' (val bits/msg after LoRA: {'instruct': 52.67472518601995, 'base': 52.48391786768276})
+[2026-10-20 20:39:08] start lora_base_r16_lr0.0001
+[2026-10-20 21:35:15] done lora_base_r16_lr0.0001 in 56 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\lora_base_r16_lr0.0001\stage.log)
+[2026-10-20 21:35:15] start eval_lora_base_r16_lr0.0001
+[2026-10-20 22:06:36] done eval_lora_base_r16_lr0.0001 in 31 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_lora_base_r16_lr0.0001\stage.log)
+[2026-10-20 22:06:36] start lora_base_r32_lr0.0002
+[2026-10-20 22:58:46] done lora_base_r32_lr0.0002 in 52 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\lora_base_r32_lr0.0002\stage.log)
+[2026-10-20 22:58:46] start eval_lora_base_r32_lr0.0002
+[2026-10-20 23:28:49] done eval_lora_base_r32_lr0.0002 in 30 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_lora_base_r32_lr0.0002\stage.log)
+[2026-10-20 23:28:49] start lora_base_r8_lr0.0004
+[2026-10-21 00:07:51] done lora_base_r8_lr0.0004 in 39 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\lora_base_r8_lr0.0004\stage.log)
+[2026-10-21 00:07:51] start eval_lora_base_r8_lr0.0004
+[2026-10-21 00:38:19] done eval_lora_base_r8_lr0.0004 in 30 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\runs\eval_lora_base_r8_lr0.0004\stage.log)
+[2026-10-21 00:38:19] all stages finished

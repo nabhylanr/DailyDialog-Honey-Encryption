@@ -1,0 +1,5 @@
+,mean tokens,mean tokens,mean tokens,mean tokens,mean tokens,p95 tokens,p95 tokens,p95 tokens,p95 tokens,p95 tokens,cap binds %,cap binds %,cap binds %,cap binds %
+,G1_tokens,G2_tokens,G3_tokens,G4_tokens,window2_tokens,G1_tokens,G2_tokens,G3_tokens,G4_tokens,window2_tokens,G1_binds,G2_binds,G3_binds,G4_binds
+extractor,,,,,,,,,,,,,,
+rule,26.4,26.8,26.9,26.9,26.7,62.0,62.0,62.0,62.0,60.0,1.6,0.2,0.0,0.0
+spacy,52.7,59.2,61.0,61.5,26.7,114.6,145.0,157.6,157.6,60.0,22.2,5.6,0.5,0.0

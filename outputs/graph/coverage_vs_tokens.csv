@@ -1,0 +1,9 @@
+extractor,cap,k,long-range words,word coverage %,turn coverage %,mean tokens
+rule,G1,2,1251,34.4,40.0,26.4
+rule,G2,2,1251,34.9,40.6,26.8
+rule,G3,2,1251,35.0,40.6,26.9
+rule,G4,2,1251,35.0,40.6,26.9
+spacy,G1,2,1251,58.8,65.0,52.7
+spacy,G2,2,1251,65.7,71.3,59.2
+spacy,G3,2,1251,67.6,72.8,61.0
+spacy,G4,2,1251,68.3,72.9,61.5

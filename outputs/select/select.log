@@ -1,0 +1,26 @@
+[2026-10-21 09:15:44] bits: lora_base_r16_lr0.0001
+[2026-10-21 09:21:56] bits: lora_base_r16_lr0.0001 done, 70272 messages in 6.2 min
+[2026-10-21 09:21:56] bits: lora_base_r16_lr0.0002
+[2026-10-21 09:28:00] bits: lora_base_r16_lr0.0002 done, 70272 messages in 6.1 min
+[2026-10-21 09:28:00] bits: lora_base_r32_lr0.0002
+[2026-10-21 09:34:05] bits: lora_base_r32_lr0.0002 done, 70272 messages in 6.1 min
+[2026-10-21 09:34:05] bits: lora_base_r8_lr0.0004
+[2026-10-21 09:40:08] bits: lora_base_r8_lr0.0004 done, 70272 messages in 6.1 min
+[2026-10-21 09:40:09] bits: lora_instruct_r16_lr0.0002
+[2026-10-21 09:46:12] bits: lora_instruct_r16_lr0.0002 done, 70272 messages in 6.1 min
+[2026-10-21 09:46:13] A4 bits by G (mean over spacy adapters): {5: 50.780765042500356, 10: 50.701992413701916, 20: 50.68281377804075} -> G = 20 (reference lora_base_r16_lr0.0001)
+[2026-10-21 09:46:13] start train rule adapter
+[2026-10-21 10:17:05] done train rule adapter in 31 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\select\lora_base_r16_lr0.0001_rule\stage.log)
+[2026-10-21 10:17:05] bits: lora_base_r16_lr0.0001_rule
+[2026-10-21 10:32:37] bits: lora_base_r16_lr0.0001_rule done, 70272 messages in 15.5 min
+[2026-10-21 10:32:37] extractor = spacy
+[2026-10-21 10:32:38] finalists: ['lora_base_r16_lr0.0001', 'lora_instruct_r16_lr0.0002']
+[2026-10-21 10:32:38] capacity: lora_base_r16_lr0.0001
+[2026-10-21 10:58:57] A4 bits by G (mean over spacy adapters): {5: 50.780765042500356, 10: 50.701992413701916, 20: 50.68281377804075} -> G = 10 (reference lora_base_r16_lr0.0001)
+[2026-10-21 10:58:58] extractor = spacy
+[2026-10-21 10:58:58] finalists: ['lora_base_r16_lr0.0001', 'lora_instruct_r16_lr0.0002']
+[2026-10-21 10:58:58] capacity: lora_base_r16_lr0.0001
+[2026-10-21 11:23:35] capacity: lora_base_r16_lr0.0001 done in 24.6 min, max need 905 bits -> seed None
+[2026-10-21 11:23:35] capacity: lora_instruct_r16_lr0.0002
+[2026-10-21 12:04:48] capacity: lora_instruct_r16_lr0.0002 done in 41.2 min, max need 857 bits -> seed None
+[2026-10-21 12:04:48] seed length = None (max need 905 bits)

@@ -1,0 +1,244 @@
+{
+  "config": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "base_model": "Qwen/Qwen2.5-0.5B",
+    "lr": 0.0004,
+    "k": 2,
+    "graph_sizes": [
+      5,
+      10,
+      20
+    ],
+    "seed": 42
+  },
+  "train_examples": 68452,
+  "train_tokens": 4552942,
+  "steps": 4766,
+  "minutes": 37.683808533333284,
+  "untuned_val": {
+    "A1": {
+      "bits_per_msg": 67.5438629343208,
+      "bits_per_token": 4.910212541246828,
+      "messages": 1597
+    },
+    "A2": {
+      "bits_per_msg": 53.81172553749684,
+      "bits_per_token": 3.911932159658706,
+      "messages": 1597
+    },
+    "A3": {
+      "bits_per_msg": 64.87692144518881,
+      "bits_per_token": 4.716334830115009,
+      "messages": 1597
+    },
+    "A4": {
+      "bits_per_msg": 53.8986964343234,
+      "bits_per_token": 3.9182546524769877,
+      "messages": 1597
+    },
+    "A5": {
+      "bits_per_msg": 51.43743447700335,
+      "bits_per_token": 3.7393291542140545,
+      "messages": 1597
+    },
+    "all": {
+      "bits_per_msg": 58.31372816566664,
+      "bits_per_token": 4.239212667542318,
+      "messages": 7985
+    }
+  },
+  "best_val_bits_per_msg": 52.86489311193152,
+  "history": [
+    {
+      "step": 0,
+      "epoch": 0,
+      "val": {
+        "A1": {
+          "bits_per_msg": 67.5438629343208,
+          "bits_per_token": 4.910212541246828,
+          "messages": 1597
+        },
+        "A2": {
+          "bits_per_msg": 53.81172553749684,
+          "bits_per_token": 3.911932159658706,
+          "messages": 1597
+        },
+        "A3": {
+          "bits_per_msg": 64.87692144518881,
+          "bits_per_token": 4.716334830115009,
+          "messages": 1597
+        },
+        "A4": {
+          "bits_per_msg": 53.8986964343234,
+          "bits_per_token": 3.9182546524769877,
+          "messages": 1597
+        },
+        "A5": {
+          "bits_per_msg": 51.43743447700335,
+          "bits_per_token": 3.7393291542140545,
+          "messages": 1597
+        },
+        "all": {
+          "bits_per_msg": 58.31372816566664,
+          "bits_per_token": 4.239212667542318,
+          "messages": 7985
+        }
+      }
+    },
+    {
+      "step": 1192,
+      "epoch": 0.5002098195551825,
+      "val": {
+        "A1": {
+          "bits_per_msg": 60.51008739886586,
+          "bits_per_token": 4.398880625272614,
+          "messages": 1597
+        },
+        "A2": {
+          "bits_per_msg": 51.22833417300468,
+          "bits_per_token": 3.7241282626679024,
+          "messages": 1597
+        },
+        "A3": {
+          "bits_per_msg": 57.64883230133754,
+          "bits_per_token": 4.190876965824657,
+          "messages": 1597
+        },
+        "A4": {
+          "bits_per_msg": 50.41955695620515,
+          "bits_per_token": 3.6653328686753293,
+          "messages": 1597
+        },
+        "A5": {
+          "bits_per_msg": 49.65283619522667,
+          "bits_per_token": 3.609594838118035,
+          "messages": 1597
+        },
+        "all": {
+          "bits_per_msg": 53.89192940492798,
+          "bits_per_token": 3.917762712111707,
+          "messages": 7985
+        }
+      }
+    },
+    {
+      "step": 2383,
+      "epoch": 1.0,
+      "val": {
+        "A1": {
+          "bits_per_msg": 59.638682823814776,
+          "bits_per_token": 4.335532432157328,
+          "messages": 1597
+        },
+        "A2": {
+          "bits_per_msg": 50.18637949225018,
+          "bits_per_token": 3.6483816482667306,
+          "messages": 1597
+        },
+        "A3": {
+          "bits_per_msg": 56.53267801918023,
+          "bits_per_token": 4.109736288994484,
+          "messages": 1597
+        },
+        "A4": {
+          "bits_per_msg": 49.363788469981294,
+          "bits_per_token": 3.5885820368973107,
+          "messages": 1597
+        },
+        "A5": {
+          "bits_per_msg": 48.60293675443114,
+          "bits_per_token": 3.5332706662794306,
+          "messages": 1597
+        },
+        "all": {
+          "bits_per_msg": 52.86489311193152,
+          "bits_per_token": 3.8431006145190567,
+          "messages": 7985
+        }
+      }
+    },
+    {
+      "step": 3575,
+      "epoch": 1.5002098195551825,
+      "val": {
+        "A1": {
+          "bits_per_msg": 59.899764258459264,
+          "bits_per_token": 4.3545121777476075,
+          "messages": 1597
+        },
+        "A2": {
+          "bits_per_msg": 50.65993089036399,
+          "bits_per_token": 3.6828072483572143,
+          "messages": 1597
+        },
+        "A3": {
+          "bits_per_msg": 56.95729039627587,
+          "bits_per_token": 4.140604186218708,
+          "messages": 1597
+        },
+        "A4": {
+          "bits_per_msg": 50.07385186452204,
+          "bits_per_token": 3.6402012667353283,
+          "messages": 1597
+        },
+        "A5": {
+          "bits_per_msg": 49.30647157484638,
+          "bits_per_token": 3.584415290651387,
+          "messages": 1597
+        },
+        "all": {
+          "bits_per_msg": 53.37946179689351,
+          "bits_per_token": 3.880508033942049,
+          "messages": 7985
+        }
+      }
+    },
+    {
+      "step": 4766,
+      "epoch": 2.0,
+      "val": {
+        "A1": {
+          "bits_per_msg": 59.692495253618986,
+          "bits_per_token": 4.339444415514818,
+          "messages": 1597
+        },
+        "A2": {
+          "bits_per_msg": 50.453434076264664,
+          "bits_per_token": 3.6677956218042,
+          "messages": 1597
+        },
+        "A3": {
+          "bits_per_msg": 56.759296233798686,
+          "bits_per_token": 4.126210673951952,
+          "messages": 1597
+        },
+        "A4": {
+          "bits_per_msg": 49.81826926124627,
+          "bits_per_token": 3.6216212677626682,
+          "messages": 1597
+        },
+        "A5": {
+          "bits_per_msg": 49.06699222551497,
+          "bits_per_token": 3.567005944289303,
+          "messages": 1597
+        },
+        "all": {
+          "bits_per_msg": 53.158097410088715,
+          "bits_per_token": 3.8644155846645885,
+          "messages": 7985
+        }
+      }
+    }
+  ]
+}
