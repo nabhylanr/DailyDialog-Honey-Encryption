@@ -12,6 +12,11 @@ picks the seed uniformly inside the final interval of the message.
 Capacity: a step is only taken while R >= 2^min_range_bits, and a message has at most max_tokens tokens. A message that
 does not fit raises CapacityError; a seed that runs out while decoding returns the truncated text with a status.
 
+SAAC truncation (baseline B2, Shen et al. 2020 as used by Liu et al. 2025): with saac_delta set, each step keeps only the
+top max(saac_topk, nucleus) allowed tokens, where nucleus is the smallest prefix whose mass is >= 2^-delta, so the
+truncated distribution is within delta bits KL of the LM's. A message token outside that set raises OutOfSupportError.
+The original also drops tokens below 1/R; here the integer quantization gives every kept token a nonempty slot instead.
+
 Exact recovery requires the encoder and the decoder to see bit-identical logits. Both run the same incremental loop
 (prefill, then one cached forward per token, batch 1) and quantize on the CPU in float64, so the requirement reduces to
 running the same model on the same software and hardware.
@@ -32,12 +37,18 @@ class CapacityError(ValueError):
     """The message does not fit in the seed under the configured limits."""
 
 
+class OutOfSupportError(CapacityError):
+    """A message token falls outside the SAAC-truncated distribution, so no seed encodes the message."""
+
+
 @dataclass(frozen=True)
 class DTEConfig:
     seed_bits: int = 256
     precision: int = 32       # CDF total is 2^precision
     min_range_bits: int = 16  # stop when the interval is narrower than 2^min_range_bits
     max_tokens: int = 256
+    saac_delta: float = None  # None: full distribution; else SAAC truncation with this KL bound (bits)
+    saac_topk: int = 50       # SAAC keeps at least this many tokens
 
 
 @dataclass
@@ -134,6 +145,19 @@ def quantize(logits, mask, precision):
     return np.cumsum(freq), freq
 
 
+def saac_mask(logits, mask, delta, topk):
+    """Allowed tokens restricted to the top max(topk, nucleus) by probability; ties broken by token id."""
+    idx = np.flatnonzero(mask)
+    x = logits[idx].astype(np.float64)
+    p = np.exp(x - x.max())
+    p /= p.sum()
+    order = np.argsort(-p, kind="stable")
+    nucleus = int(np.searchsorted(np.cumsum(p[order]), 2.0 ** -delta)) + 1
+    out = np.zeros_like(mask)
+    out[idx[order[:max(topk, nucleus)]]] = True
+    return out
+
+
 class DTE:
     def __init__(self, lm, tokenizer, config=DTEConfig()):
         if config.seed_bits % 8:
@@ -165,7 +189,10 @@ class DTE:
         for pos in range(cfg.max_tokens):
             if R < r_min:
                 return ids, L, R, "exhausted"
-            cum, freq = quantize(logits, self.vocab.mask(pos), cfg.precision)
+            mask = self.vocab.mask(pos)
+            if cfg.saac_delta is not None:
+                mask = saac_mask(logits, mask, cfg.saac_delta, cfg.saac_topk)
+            cum, freq = quantize(logits, mask, cfg.precision)
             t = pick(pos, cum, freq, L, R)
             lo, hi = (R * int(cum[t] - freq[t])) >> shift, (R * int(cum[t])) >> shift
             L, R = L + lo, hi - lo
@@ -183,6 +210,8 @@ class DTE:
 
         def pick(pos, cum, freq, L, R):
             t = msg[pos]
+            if freq[t] == 0:
+                raise OutOfSupportError(f"token {pos} is outside the truncated distribution")
             if (R * int(cum[t])) >> self.cfg.precision == (R * int(cum[t] - freq[t])) >> self.cfg.precision:
                 raise CapacityError(f"token {pos} has an empty interval")
             if pos == len(msg) - 1:
@@ -217,7 +246,7 @@ def encode_dialog(dte, state, texts, rng=None):
         try:
             out.append(dte.encode(state.prompt_ids(), text, rng))
         except CapacityError as e:
-            raise CapacityError(f"turn {i}: {e}") from e
+            raise type(e)(f"turn {i}: {e}") from e
         state.append(text)
     return out
 

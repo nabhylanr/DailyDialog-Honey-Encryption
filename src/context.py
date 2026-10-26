@@ -1,4 +1,4 @@
-"""Per-turn LM context for the ablation variants A1–A5 (docs/experiment_design.md).
+"""Per-turn LM context for the ablation variants A1–A5 and baseline B2 (docs/experiment_design.md).
 
 The prompt for turn i is a function of the text of turns < i only. The encoder and the decoder both feed decoded text to
 DialogueState, so they build the same prompt whenever the earlier turns were recovered exactly. Each segment (header,
@@ -15,6 +15,7 @@ class Variant:
     name: str
     window: object  # number of previous turns in the prompt, or None for the full history
     graph: str      # "none", "static" (built from turn 1, then frozen) or "live" (updated every turn)
+    bare: bool = False  # no transcript at all: the prompt is the BOS token only (B2, as in Liu et al. 2025)
 
 
 def variants(k=2):
@@ -24,6 +25,7 @@ def variants(k=2):
         "A3": Variant("A3", 0, "static"),
         "A4": Variant("A4", k, "live"),
         "A5": Variant("A5", None, "none"),
+        "B2": Variant("B2", 0, "none", bare=True),
     }
 
 
@@ -59,4 +61,7 @@ class DialogueState:
         return segs
 
     def prompt_ids(self):
+        if self.variant.bare:
+            bos = self.tok.bos_token_id
+            return [self.tok.eos_token_id if bos is None else bos]
         return [t for s in self.segments() for t in self.tok.encode(s)]

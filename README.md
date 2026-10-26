@@ -20,9 +20,13 @@ notebooks/
 src/
   dailydialog.py        shared parsing, normalization, splits and transcript format
   graph.py              deterministic dialogue-graph extraction and prompt serialization
-  context.py            per-turn LM prompt for the ablation variants, built from decoded text
-  dte.py                arithmetic-coding DTE: message <-> fixed-length seed, model-agnostic
+  context.py            per-turn LM prompt for the ablation variants and baseline B2, built from decoded text
+  dte.py                arithmetic-coding DTE: message <-> fixed-length seed, model-agnostic; optional SAAC truncation (B2)
   cipher.py             AES-256-CTR over seeds (no tag, no padding), key from Argon2id
+scripts/
+  eval_dte.py           exact recovery, capacity and wrong-key decoys for one model (--decoys-only: decoy texts only)
+  eval_fed.py           FED (DialoGPT-large) on decoys vs real test conversations
+  select_config.py, train_lora.py, overnight.py   config selection and LoRA fine-tuning
 outputs/
   eda/                  EDA caches (LM bit estimates)
   preprocessing/        preprocessing report

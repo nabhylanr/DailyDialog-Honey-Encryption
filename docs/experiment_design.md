@@ -120,9 +120,30 @@ Diimplementasi ulang pada `test` DailyDialog dengan normalisasi yang sama.
 | Baseline | Pendekatan | Kelemahan yang diuji |
 |---|---|---|
 | B1. Firza & Barmawi (2026) | Decoy chat berbasis KeyBERT + ELECTRA, identifier dari pesan asli | Kebocoran struktur pesan asli (leakage), ketahanan terhadap distinguisher |
-| B2. Liu et al. (2025) | GPT-2 + steganographic coding, tanpa konteks percakapan | Koherensi antargiliran, distinguishability level percakapan |
+| B2. Liu et al. (2025) | GPT-2 medium + SAAC (δ = 0.01), tanpa konteks percakapan | Koherensi antargiliran, distinguishability level percakapan, cakupan pesan nyata |
 
 Label "A" dipakai untuk varian ablation dan "B" untuk baseline eksternal, supaya keduanya tidak tertukar di bab hasil.
+
+### Implementasi B2
+
+Liu et al. menguji empat skema (SAAC, bin, Huffman, arithmetic). Yang dipakai hanya SAAC, skema terbaik di Tabel I
+mereka. Bin dan Huffman hanya memakai sebagian kecil vocabulary (token paling probable per bin, atau pohon dengan
+kedalaman 7), sehingga sebagian besar pesan nyata tidak bisa di-encode. Arithmetic tanpa truncation sudah tercakup oleh
+DTE varian A. Parameter mengikuti implementasi SAAC asli (Shen et al., 2020, repo StegaText) yang memakai model dan δ
+yang sama dengan Liu et al.
+
+- **Model:** `gpt2-medium` tanpa fine-tuning. **Prompt:** hanya token `<|endoftext|>`, tanpa header, speaker tag, atau
+  riwayat (varian `B2` di `src/context.py`).
+- **Truncation per langkah** (`saac_mask` di `src/dte.py`): dari token yang diizinkan `MessageVocab`, ambil top
+  max(50, nucleus) token, dengan nucleus = prefix terkecil yang massanya ≥ 2^-δ. Akibatnya KL distribusi terpotong
+  terhadap LM ≤ δ bit. Sisanya sama dengan DTE varian A: kuantisasi integer 2^32, seed 256 bit, AES-256-CTR.
+- **Beda dengan aslinya:** (1) cutoff 1/R di StegaText tidak dipakai, karena kuantisasi di sini sudah memberi slot
+  tidak kosong ke setiap token yang tersisa; (2) token yang melewati batas nucleus ikut disimpan supaya batas KL ≤ δ
+  terpenuhi; (3) format pesan `" {text}\n"` dan token terminal sama dengan varian A, supaya decoy dibandingkan dengan
+  aturan yang sama.
+- **Pesan di luar support:** pesan yang salah satu tokennya terpotong tidak bisa di-encode dengan seed apa pun
+  (`OutOfSupportError`). `scripts/eval_dte.py --saac-delta 0.01` melaporkan persentasenya sebagai `saac_support`, dan
+  angka ini ikut dilaporkan sebagai kelemahan B2.
 
 ## Metrik
 
@@ -136,6 +157,31 @@ Label "A" dipakai untuk varian ablation dan "B" untuk baseline eksternal, supaya
 
 Semua hasil dilaporkan keseluruhan **dan** per kelompok panjang dialog: pendek (≤ 6 giliran) vs panjang (≥ 10 giliran).
 Efek graf diharapkan baru terlihat pada dialog panjang.
+
+### Implementasi FED
+
+`scripts/eval_fed.py` mengikuti implementasi referensi FED (Mehri & Eskenazi, 2020; `fed.py` di repo Shikib/fed) dengan
+`microsoft/DialoGPT-large`: daftar follow-up positif/negatif yang sama, giliran dipisah `<|endoftext|>`, dan skor kualitas
+= loss rata-rata follow-up negatif − loss rata-rata follow-up positif (makin tinggi makin baik; daftar kosong bernilai 0).
+Kualitas turn-level dihitung per giliran i ≥ 1 dengan konteks giliran ≤ i lalu dirata-rata; dialog-level dihitung
+sekali per percakapan. Semua 18 kualitas disimpan; yang dilaporkan di bab hasil adalah delapan kualitas di tabel atas.
+
+- **Skor utama = kondisional:** loss = rata-rata NLL token follow-up saja, dengan percakapan sebagai konteks, sesuai
+  definisi di paper FED. Kode referensi (`fed.py`) memakai loss seluruh string *termasuk konteks*. Untuk kualitas
+  yang daftar positifnya kosong (relevant, correct, coherent, error recovery, consistent, diverse, depth, understand),
+  skor referensi lalu hampir sama dengan perplexity percakapan itu sendiri, sehingga teks yang aneh bagi DialoGPT
+  justru mendapat skor *lebih tinggi*. Di smoke test, decoy B2 (teks web acak) mendapat coherent +2,6 di atas
+  percakapan asli. Skor referensi tetap dihitung (`scores_reference.csv`) hanya sebagai pembanding.
+- **Coherent** di FED hanya ada di level dialog, jadi "coherent" di tabel atas memakai skor dialog-level.
+- **Input:** decoy dari `scripts/eval_dte.py` (`decoys.jsonl`, termasuk `--decoys-only`) dan percakapan asli `test`
+  dengan ≥ *n* giliran yang dipotong menjadi *n* giliran. Skor FED bergantung pada panjang, jadi yang dibandingkan
+  selalu percakapan dengan jumlah giliran sama (`--turns`, default 8, sama dengan `--decoy-turns`). Untuk kelompok
+  pendek/panjang, decoy dan referensi dibuat ulang dengan `--decoy-turns 6` dan `10`.
+- **Beda lain dengan referensi:** percakapan dijalankan sekali dan KV cache-nya dipakai bersama oleh semua follow-up
+  (loss referensi identik dengan perhitungan string penuh di smoke test). Konteks yang tidak muat 1024 token bersama
+  follow-up terpanjang dipotong dari kiri. Persentase konteks terpotong dilaporkan per sumber.
+- **Uji statistik:** rata-rata per sumber dengan CI 95% bootstrap, dan selisih decoy − asli dengan CI 95% bootstrap
+  (tidak berpasangan).
 
 Validasi implementasi (bukan RQ, tetapi wajib lolos): exact recovery 100% dengan kunci benar, latency encode/decode, dan
 cakupan panjang seed.
