@@ -177,6 +177,11 @@ sekali per percakapan. Semua 18 kualitas disimpan; yang dilaporkan di bab hasil 
   dengan ≥ *n* giliran yang dipotong menjadi *n* giliran. Skor FED bergantung pada panjang, jadi yang dibandingkan
   selalu percakapan dengan jumlah giliran sama (`--turns`, default 8, sama dengan `--decoy-turns`). Untuk kelompok
   pendek/panjang, decoy dan referensi dibuat ulang dengan `--decoy-turns 6` dan `10`.
+- **Ukuran sampel:** *n* = semua dialog `test` yang memenuhi syarat panjang (478 untuk 8 giliran), dan jumlah decoy per
+  sumber disamakan dengan *n*. Hasil 8 giliran ada di `outputs/fed_478`. Run ini memperluas `outputs/fed_final`
+  (300 per sumber) tanpa menghitung ulang: decoy 0–299 dibuat dengan `--seed 42` dan decoy 300–477 dengan
+  `--seed 1042` (`decoys_*_extra`). Decoy tambahan dibuat terpisah karena `eval_dte.py` mengambil seed semua varian dari
+  satu RNG, sehingga `--n-decoy 478` akan mengubah decoy A2–A4 lama. Penggabungan ada di `scripts/merge_fed_478.py`.
 - **Beda lain dengan referensi:** percakapan dijalankan sekali dan KV cache-nya dipakai bersama oleh semua follow-up
   (loss referensi identik dengan perhitungan string penuh di smoke test). Konteks yang tidak muat 1024 token bersama
   follow-up terpanjang dipotong dari kiri. Persentase konteks terpotong dilaporkan per sumber.

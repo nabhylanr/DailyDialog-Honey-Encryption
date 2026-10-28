@@ -1,0 +1,72 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "adapter": "outputs/runs/lora_base_r16_lr0.0001",
+    "split": "validation",
+    "n_dialogs": 30,
+    "k": 2,
+    "max_entities": 10,
+    "extractor": "spacy",
+    "dte": {
+      "seed_bits": 1024,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256,
+      "saac_delta": null,
+      "saac_topk": 50
+    },
+    "seed": 1042,
+    "n_decoy": 178,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "decoy": [
+    {
+      "variant": "A1",
+      "messages": 1424,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 0.562,
+      "non_normalized_pct": 0.702,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.264,
+      "dialog_rejectable_pct": 9.551,
+      "decoy_tokens_mean": 13.04
+    },
+    {
+      "variant": "A2",
+      "messages": 1424,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 0.913,
+      "non_normalized_pct": 0.562,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.475,
+      "dialog_rejectable_pct": 11.236,
+      "decoy_tokens_mean": 14.452
+    },
+    {
+      "variant": "A3",
+      "messages": 1424,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 0.913,
+      "non_normalized_pct": 0.843,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.685,
+      "dialog_rejectable_pct": 12.921,
+      "decoy_tokens_mean": 14.963
+    },
+    {
+      "variant": "A4",
+      "messages": 1424,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 0.702,
+      "non_normalized_pct": 1.053,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.756,
+      "dialog_rejectable_pct": 10.112,
+      "decoy_tokens_mean": 14.238
+    }
+  ],
+  "minutes": 40.94847196333333
+}
