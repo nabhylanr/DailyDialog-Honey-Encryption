@@ -9,7 +9,7 @@ Stages, each resumable (a stage whose output exists is skipped), all results in 
                and its spacy twin. Finalists = best A4 adapter + best adapter of the other start model.
   4. capacity  Per finalist: teacher-forced bits for A1 (the most expensive variant) on all of train and every variant
                on validation. Messages above --screen-bits are re-encoded with the real DTE for their exact interval.
-               Seed length = smallest of 256/384/512 bits that fits every message the
+               Seed length = smallest of 256/384/512/768/1024 bits that fits every message the
                encoder accepts; messages over max_tokens are rejected whatever the seed and reported.
   5. decoy     scripts/eval_dte.py per finalist at the chosen G, extractor and seed length with 300 decoy dialogs.
   6. decide    Adapter with fewer rejectable A4 decoy dialogs if Fisher p < 0.05, otherwise the one with lower A4 bits.
@@ -45,7 +45,7 @@ from sft import build_examples, load_dialogs, message_bits
 
 RUNS = ROOT / "outputs" / "runs"
 GRAPH_SIZES = (5, 10, 20)
-SEED_OPTIONS = (256, 384, 512)
+SEED_OPTIONS = (256, 384, 512, 768, 1024)
 SMOKE_ADAPTERS = ("lora_base_r16_lr0.0001", "lora_instruct_r16_lr0.0002")
 
 
@@ -322,7 +322,7 @@ def main():
     log(f"seed length = {seed_bits} (max need {need:.0f} bits)")
     write_summary(report)
     if seed_bits is None:
-        sys.exit("some message needs more than 512 bits; pick a policy before the decoy stage")
+        sys.exit(f"some message needs more than {SEED_OPTIONS[-1]} bits; pick a policy before the decoy stage")
 
     # 5. Large decoy eval per finalist with the chosen settings (named by them, so a changed choice reruns it).
     def eval_dir(i):
@@ -397,10 +397,11 @@ def write_summary(r):
         L += [f"(second - first: {fmt_ci(r['finalists_a4_paired'])})"]
     if "capacity" in r:
         c = r["capacity"]
-        L += ["", "## Seed length", "", "| Adapter | Messages | Verified with DTE | Max need (bits) | Over 256 | Over 384 | Over 512 |",
-              "|---|---|---|---|---|---|---|"]
-        L += [f"| {a} | {x['messages']} | {x['verified_with_dte']} | {x['max_need_bits']:.0f} | {x['messages_over'][256]} "
-              f"| {x['messages_over'][384]} | {x['messages_over'][512]} |" for a, x in c["per_adapter"].items()]
+        # Capacity files cached before an option was added have no count for it.
+        L += ["", "## Seed length", "", "| Adapter | Messages | Verified with DTE | Max need (bits) | "
+              + " | ".join(f"Over {n}" for n in SEED_OPTIONS) + " |", "|---|---|---|---|" + "---|" * len(SEED_OPTIONS)]
+        L += [f"| {a} | {x['messages']} | {x['verified_with_dte']} | {x['max_need_bits']:.0f} | "
+              + " | ".join(str(x["messages_over"].get(n, "–")) for n in SEED_OPTIONS) + " |" for a, x in c["per_adapter"].items()]
         L += ["", f"Chosen: {c['chosen_seed_bits']} bits (need = DTE bits before the terminal token + 16)."]
         for a, x in c["per_adapter"].items():
             if x["over_max_tokens"] or x["unencodable"]:

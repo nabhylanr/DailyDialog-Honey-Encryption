@@ -1,0 +1,196 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "adapter": "C:\\Users\\s2\\Documents\\honey-encryption\\DailyDialog-Honey-Encryption\\outputs\\runs\\lora_instruct_r16_lr0.0002",
+    "split": "validation",
+    "n_dialogs": 30,
+    "k": 2,
+    "max_entities": 10,
+    "extractor": "spacy",
+    "dte": {
+      "seed_bits": 1024,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256,
+      "saac_delta": null,
+      "saac_topk": 50
+    },
+    "seed": 42,
+    "n_decoy": 300,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "exact_recovery": [
+    {
+      "variant": "A1",
+      "messages": 212,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A2",
+      "messages": 212,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A3",
+      "messages": 212,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A4",
+      "messages": 212,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A5",
+      "messages": 212,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    }
+  ],
+  "cross_process_identical": {
+    "A1": 1.0,
+    "A4": 1.0
+  },
+  "capacity": [
+    {
+      "variant": "A1",
+      "mean_bits": 61.761,
+      "p50": 45.602,
+      "p95": 156.869,
+      "max_bits": 330.499,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A2",
+      "mean_bits": 52.312,
+      "p50": 35.377,
+      "p95": 141.043,
+      "max_bits": 313.345,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A3",
+      "mean_bits": 58.571,
+      "p50": 42.03,
+      "p95": 149.842,
+      "max_bits": 319.056,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A4",
+      "mean_bits": 51.937,
+      "p50": 34.661,
+      "p95": 139.658,
+      "max_bits": 312.476,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A5",
+      "mean_bits": 51.325,
+      "p50": 33.667,
+      "p95": 139.767,
+      "max_bits": 313.345,
+      "real_tokens_mean": 13.774,
+      "msg_fit_256_pct": 99.057,
+      "dialog_fit_256_pct": 93.333,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    }
+  ],
+  "saac_support": {},
+  "decoy": [
+    {
+      "variant": "A1",
+      "messages": 2400,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 0.75,
+      "non_normalized_pct": 0.417,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.125,
+      "dialog_rejectable_pct": 8.667,
+      "decoy_tokens_mean": 11.946
+    },
+    {
+      "variant": "A4",
+      "messages": 2400,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 0.667,
+      "non_normalized_pct": 0.833,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.5,
+      "dialog_rejectable_pct": 11.0,
+      "decoy_tokens_mean": 13.014
+    }
+  ],
+  "latency_ms_per_token": [
+    {
+      "variant": "A1",
+      "ms_enc_tok": 28.516,
+      "ms_dec_tok": 28.42
+    },
+    {
+      "variant": "A2",
+      "ms_enc_tok": 28.302,
+      "ms_dec_tok": 27.923
+    },
+    {
+      "variant": "A3",
+      "ms_enc_tok": 30.076,
+      "ms_dec_tok": 29.363
+    },
+    {
+      "variant": "A4",
+      "ms_enc_tok": 29.116,
+      "ms_dec_tok": 29.245
+    },
+    {
+      "variant": "A5",
+      "ms_enc_tok": 29.174,
+      "ms_dec_tok": 29.877
+    }
+  ],
+  "minutes": 52.83573755333346
+}

@@ -24,3 +24,12 @@
 [2026-10-21 11:23:35] capacity: lora_instruct_r16_lr0.0002
 [2026-10-21 12:04:48] capacity: lora_instruct_r16_lr0.0002 done in 41.2 min, max need 857 bits -> seed None
 [2026-10-21 12:04:48] seed length = None (max need 905 bits)
+[2026-10-27 09:11:49] A4 bits by G (mean over spacy adapters): {5: 50.780765042500356, 10: 50.701992413701916, 20: 50.68281377804075} -> G = 10 (reference lora_base_r16_lr0.0001)
+[2026-10-27 09:11:50] extractor = spacy
+[2026-10-27 09:11:50] finalists: ['lora_base_r16_lr0.0001', 'lora_instruct_r16_lr0.0002']
+[2026-10-27 09:11:50] seed length = 1024 (max need 905 bits)
+[2026-10-27 09:11:50] start decoy eval lora_base_r16_lr0.0001
+[2026-10-27 10:08:49] done decoy eval lora_base_r16_lr0.0001 in 57 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\select\eval_lora_base_r16_lr0.0001_G10_spacy_s1024\stage.log)
+[2026-10-27 10:08:49] start decoy eval lora_instruct_r16_lr0.0002
+[2026-10-27 11:01:44] done decoy eval lora_instruct_r16_lr0.0002 in 53 min (see C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\select\eval_lora_instruct_r16_lr0.0002_G10_spacy_s1024\stage.log)
+[2026-10-27 11:01:44] decision: {'adapter': 'lora_base_r16_lr0.0001', 'reason': 'decoy rejection not significantly different (Fisher p = 0.79); lower A4 bits', 'graph_size': 10, 'extractor': 'spacy', 'seed_bits': 1024, 'k': 2}

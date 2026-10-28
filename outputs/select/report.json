@@ -19,7 +19,9 @@
   "seed_options": [
     256,
     384,
-    512
+    512,
+    768,
+    1024
   ],
   "bits_per_msg": {
     "lora_base_r16_lr0.0001": {
@@ -475,6 +477,92 @@
       }
     },
     "max_need_bits": 904.9993611950972,
-    "chosen_seed_bits": null
+    "chosen_seed_bits": 1024
+  },
+  "decoy": {
+    "lora_base_r16_lr0.0001": {
+      "A1": {
+        "dialogs": 300,
+        "rejectable_dialogs": 30,
+        "dialog_rejectable_pct": 10.0,
+        "ci95": [
+          7.0947465647222945,
+          13.916727835096559
+        ],
+        "turn_rejectable_pct": 1.3333333333333335,
+        "truncated_pct": 0.0,
+        "decoy_tokens_mean": 13.39125
+      },
+      "A4": {
+        "dialogs": 300,
+        "rejectable_dialogs": 30,
+        "dialog_rejectable_pct": 10.0,
+        "ci95": [
+          7.0947465647222945,
+          13.916727835096559
+        ],
+        "turn_rejectable_pct": 1.5416666666666667,
+        "truncated_pct": 0.0,
+        "decoy_tokens_mean": 14.652083333333334
+      }
+    },
+    "lora_instruct_r16_lr0.0002": {
+      "A1": {
+        "dialogs": 300,
+        "rejectable_dialogs": 26,
+        "dialog_rejectable_pct": 8.666666666666666,
+        "ci95": [
+          5.982848995477099,
+          12.395674551002385
+        ],
+        "turn_rejectable_pct": 1.125,
+        "truncated_pct": 0.0,
+        "decoy_tokens_mean": 11.945833333333333
+      },
+      "A4": {
+        "dialogs": 300,
+        "rejectable_dialogs": 33,
+        "dialog_rejectable_pct": 11.0,
+        "ci95": [
+          7.940480726853252,
+          15.045706812970131
+        ],
+        "turn_rejectable_pct": 1.5,
+        "truncated_pct": 0.0,
+        "decoy_tokens_mean": 13.014166666666666
+      }
+    }
+  },
+  "recovery": {
+    "lora_base_r16_lr0.0001": {
+      "exact_recovery_min_pct": 100.0,
+      "cross_process": {
+        "A1": 1.0,
+        "A4": 1.0
+      }
+    },
+    "lora_instruct_r16_lr0.0002": {
+      "exact_recovery_min_pct": 100.0,
+      "cross_process": {
+        "A1": 1.0,
+        "A4": 1.0
+      }
+    }
+  },
+  "decoy_test": {
+    "variant": "A4",
+    "fisher_p": 0.7901797935229571,
+    "adapters": [
+      "lora_base_r16_lr0.0001",
+      "lora_instruct_r16_lr0.0002"
+    ]
+  },
+  "decision": {
+    "adapter": "lora_base_r16_lr0.0001",
+    "reason": "decoy rejection not significantly different (Fisher p = 0.79); lower A4 bits",
+    "graph_size": 10,
+    "extractor": "spacy",
+    "seed_bits": 1024,
+    "k": 2
   }
 }

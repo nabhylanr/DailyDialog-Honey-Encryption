@@ -24,6 +24,7 @@ tokens; the share of cut contexts is reported per source.
 
 Writes <out>/report.json, scores_conditional.csv and scores_reference.csv (one row per conversation) and summary.md.
 Scores are checkpointed to <out>/progress.jsonl as they are computed; rerunning the same command resumes from it.
+--reuse-real takes the real-conversation scores from another run's progress.jsonl (same model, split, n, turns, seed).
 """
 import argparse
 import copy
@@ -195,6 +196,7 @@ def main():
     p.add_argument("--n-real", type=int, default=300)
     p.add_argument("--turns", type=int, default=8)
     p.add_argument("--limit", type=int, default=None, help="conversations per source (smoke tests)")
+    p.add_argument("--reuse-real", default=None, help="progress.jsonl of an earlier run to take real-conversation scores from")
     p.add_argument("--token-budget", type=int, default=8192, help="cached context tokens per follow-up batch")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -233,6 +235,20 @@ def main():
         print(f"resuming: {len(done)} of {len(convs)} conversations already scored", flush=True)
     else:
         progress.write_text(json.dumps({"settings": key}) + "\n", encoding="utf-8")
+
+    # Real conversations do not depend on the decoys, so their scores can come from another run's checkpoint as long as
+    # everything that selects and scores them matches.
+    if a.reuse_real:
+        with open(a.reuse_real, encoding="utf-8") as f:
+            old = [json.loads(l) for l in f.read().splitlines() if l.strip()]
+        same = [k for k in key if k != "decoys"]
+        if any(old[0]["settings"].get(k) != key[k] for k in same):
+            sys.exit(f"{a.reuse_real}: settings differ from this run in {same}")
+        new = [r for r in old[1:] if r["source"] == "real" and ("real", str(r["dialog"])) not in done]
+        with open(progress, "a", encoding="utf-8") as f:
+            f.writelines(json.dumps(r) + "\n" for r in new)
+        done.update({("real", str(r["dialog"])): r for r in new})
+        print(f"reused {len(new)} real conversations from {a.reuse_real}", flush=True)
 
     fed = FED(a.model, a.device, torch.float32, a.token_budget)
     with open(progress, "a", encoding="utf-8") as f:

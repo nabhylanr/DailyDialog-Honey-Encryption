@@ -1,5 +1,13 @@
 # Configuration selection (validation only)
 
+## Decision
+
+- Adapter: `lora_base_r16_lr0.0001` (decoy rejection not significantly different (Fisher p = 0.79); lower A4 bits)
+- Graph size: G = 10
+- Extractor: spacy
+- Seed length: 1024 bits
+- k = 2
+
 ## Teacher-forced bits per message (validation)
 
 | Adapter | A1 | A2 | A3_G10 | A3_G20 | A3_G5 | A4_G10 | A4_G20 | A4_G5 | A5 |
@@ -22,11 +30,24 @@
 
 ## Seed length
 
-| Adapter | Messages | Verified with DTE | Max need (bits) | Over 256 | Over 384 | Over 512 |
-|---|---|---|---|---|---|---|
-| lora_base_r16_lr0.0001 | 107492 | 400 | 905 | 754 | 105 | 17 |
-| lora_instruct_r16_lr0.0002 | 107492 | 400 | 857 | 678 | 92 | 14 |
+| Adapter | Messages | Verified with DTE | Max need (bits) | Over 256 | Over 384 | Over 512 | Over 768 | Over 1024 |
+|---|---|---|---|---|---|---|---|---|
+| lora_base_r16_lr0.0001 | 107492 | 400 | 905 | 754 | 105 | 17 | – | – |
+| lora_instruct_r16_lr0.0002 | 107492 | 400 | 857 | 678 | 92 | 14 | – | – |
 
-Chosen: None bits (need = DTE bits before the terminal token + 16).
+Chosen: 1024 bits (need = DTE bits before the terminal token + 16).
 - lora_base_r16_lr0.0001: excluded, rejected by the encoder: 3 message(s) over max_tokens=256 [('train-03882', 3, 266), ('train-05127', 1, 289), ('train-07427', 3, 266)]
 - lora_instruct_r16_lr0.0002: excluded, rejected by the encoder: 3 message(s) over max_tokens=256 [('train-03882', 3, 266), ('train-05127', 1, 289), ('train-07427', 3, 266)]
+
+## Wrong-key decoys (chosen G, extractor, seed length)
+
+| Adapter | Variant | Dialogs | Rejectable dialogs % [95% CI] | Rejectable turns % | Truncated % | Tokens |
+|---|---|---|---|---|---|---|
+| lora_base_r16_lr0.0001 | A1 | 300 | 10.0 [7.1, 13.9] | 1.3 | 0.0 | 13.4 |
+| lora_base_r16_lr0.0001 | A4 | 300 | 10.0 [7.1, 13.9] | 1.5 | 0.0 | 14.7 |
+| lora_instruct_r16_lr0.0002 | A1 | 300 | 8.7 [6.0, 12.4] | 1.1 | 0.0 | 11.9 |
+| lora_instruct_r16_lr0.0002 | A4 | 300 | 11.0 [7.9, 15.0] | 1.5 | 0.0 | 13.0 |
+
+Fisher exact test on A4 rejectable dialogs: p = 0.79
+
+Exact recovery at the chosen settings: lora_base_r16_lr0.0001 100.0% (cross-process {'A1': 1.0, 'A4': 1.0}), lora_instruct_r16_lr0.0002 100.0% (cross-process {'A1': 1.0, 'A4': 1.0})
