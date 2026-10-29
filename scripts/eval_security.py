@@ -79,18 +79,21 @@ FLUENCY_LM = "gpt2-large"
 
 # ---------------------------------------------------------------- data
 
-def load_sets(turns, sources, limit):
-    """{"real": [(id, utterances)], source: [(id, utterances)]} for one length."""
+def load_sets(turns, sources, limit, decoys=None):
+    """{"real": [(id, utterances)], source: [(id, utterances)]} for one length; `decoys` maps a source to its own file."""
     run, files = RUNS[turns]
     ids = pd.read_csv(ROOT / run / "scores_conditional.csv", dtype={"dialog": str})
     ids = ids.loc[ids["source"] == "real", "dialog"].tolist()
     with open(PROCESSED_DIR / "dialogs_test.jsonl", encoding="utf-8") as f:
         real = {d["id"]: d["utterances"] for d in map(json.loads, f)}
     out = {"real": [(i, real[i][:turns]) for i in ids]}
-    for name in files:
-        with open(ROOT / run / name, encoding="utf-8") as f:
+    decoys = decoys or {}
+    paths = [(ROOT / run / name, [s for s in sources if s not in decoys]) for name in files]
+    paths += [(ROOT / path, [s]) for s, path in decoys.items() if s in sources]
+    for path, want in paths:
+        with open(path, encoding="utf-8") as f:
             for r in map(json.loads, f):
-                if r["variant"] in sources:
+                if r["variant"] in want:
                     out.setdefault(r["variant"], []).append((str(r["dialog"]), r["utterances"]))
     for k, v in out.items():
         if any(len(u) != turns for _, u in v):
@@ -163,15 +166,26 @@ def s4_examples(dialogs, tok, variant, extractor):
     return out
 
 
-@torch.no_grad()
 def s4_bits(model, tok, examples, device, temperature=1.0, max_tokens=8192, chunk=256):
     """(bits, fallback tokens) per example: quantized DTE frequencies of the message tokens given the prompt."""
+    per_token = s4_token_bits(model, tok, examples, device, temperature, max_tokens, chunk)
+    bits, fallback = [0.0] * len(examples), [0] * len(examples)
+    for j, toks in enumerate(per_token):
+        for bi, ok in toks:  # summed in message order, as before
+            bits[j] += bi
+            fallback[j] += not ok
+    return bits, fallback
+
+
+@torch.no_grad()
+def s4_token_bits(model, tok, examples, device, temperature=1.0, max_tokens=8192, chunk=256):
+    """Per example, [(bits, inside the mask)] for each message token in order (see s4_bits)."""
     vocab = MessageVocab(tok, model.get_output_embeddings().weight.shape[0])
     first = torch.tensor(vocab.first, device=device)
     allowed = torch.tensor(vocab.allowed, device=device)
     base = model.model if hasattr(model, "model") else model.transformer
     total = 1 << PRECISION
-    bits, fallback = [0.0] * len(examples), [0] * len(examples)
+    out = [[] for _ in examples]
     for idx in batches(examples, max_tokens):
         ids, attn, target = collate(examples, idx, tok.eos_token_id, device)
         hidden = base(input_ids=ids, attention_mask=attn).last_hidden_state
@@ -196,9 +210,8 @@ def s4_bits(model, tok, examples, device, temperature=1.0, max_tokens=8192, chun
             top = f.argmax(1)
             ft = f.gather(1, t[:, None])[:, 0] + torch.where(top == t, total - f.sum(1), torch.zeros_like(f[:, 0]))
             for r, bi, ok in zip(row[sl].tolist(), (PRECISION - torch.log2(ft)).tolist(), inside.tolist()):
-                bits[idx[r]] += bi
-                fallback[idx[r]] += not ok
-    return bits, fallback
+                out[idx[r]].append((bi, ok))
+    return out
 
 
 # ---------------------------------------------------------------- features
@@ -333,16 +346,19 @@ def divergence(real, decoy, rng, B=1000):
     return out
 
 
-def level0(turns, sources):
+def level0(turns, sources, decoys=None):
     """dialog_rejectable_pct per source from the decoy reports, weighted by dialogs when a set was merged."""
     dirs = {8: [("outputs/fed_final/decoys_a", 300), ("outputs/fed_final/decoys_a_extra", 178),
                 ("outputs/fed_final/decoys_b2", 300), ("outputs/fed_final/decoys_b2_extra", 178)],
             10: [("outputs/fed_t10/decoys_a", 322), ("outputs/fed_t10/decoys_b2", 322)]}[turns]
+    decoys = decoys or {}
+    dirs = [(d, n, [s for s in sources if s not in decoys]) for d, n in dirs]
+    dirs += [(Path(path).parent, 1, [s]) for s, path in decoys.items() if s in sources]  # one report per override
     acc = {}
-    for d, n in dirs:
+    for d, n, want in dirs:
         r = json.loads((ROOT / d / "report.json").read_text(encoding="utf-8"))
         for x in r.get("decoy", r.get("decoys")):
-            if x["variant"] in sources:
+            if x["variant"] in want:
                 s = acc.setdefault(x["variant"], [0.0, 0])
                 s[0] += x["dialog_rejectable_pct"] * n
                 s[1] += n
@@ -363,18 +379,21 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--out", default="outputs/security")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--decoys", default=None,
+                   help="A2=path/decoys.jsonl,...: decoys of these sources from their own file instead of the run's")
     p.add_argument("--temperature", default="1.0",
                    help="DTE temperature S4 scores with: one value for all sources, or A1=0.8,A4=0.75,...")
     a = p.parse_args()
     a.sources = [s for s in a.sources.split(",") if s]
     a.temperature = ({k: float(v) for k, v in (x.split("=") for x in a.temperature.split(","))} if "=" in a.temperature
                      else {s: float(a.temperature) for s in a.sources})
+    a.decoys = dict(x.split("=") for x in a.decoys.split(",")) if a.decoys else {}
     lens = [int(t) for t in a.turns.split(",")]
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     t_all = time.perf_counter()
 
-    sets = {t: load_sets(t, a.sources, a.limit) for t in lens}
+    sets = {t: load_sets(t, a.sources, a.limit, a.decoys) for t in lens}
     cache = out / "features.csv"
     if cache.exists():
         feats = pd.read_csv(cache, dtype={"dialog": str})
@@ -412,6 +431,7 @@ def main():
     h = sum(1 / i for i in range(1, N_CAND + 1)) / N_CAND
     L = ["# Security evaluation: distinguishing and key guessing", "",
          "Label 1 = decoy, 0 = real, balanced classes. Real dialogs are the test dialogs FED scored at that length.",
+         *([f"Decoys of {s} from {p}." for s, p in a.decoys.items()] if a.decoys else []),
          "S1/S2/S4: logistic regression on standardized features, 5-fold stratified CV (seed 42), out-of-fold scores;",
          "95% bootstrap CIs (1000 resamples). Ideal (attacker no better than chance): AUC = accuracy = 0.5.", "",
          "- S1 statistics: " + ", ".join(FEATURES["S1"]),
@@ -459,7 +479,7 @@ def main():
         for s in a.sources:
             L.append(f"| {s} | " + " | ".join(f"{res[t, s, x]['s1']:.3f} | {res[t, s, x]['s10']:.3f} | "
                                                f"{res[t, s, x]['mrr']:.3f}" for x in FEATURES) + " |")
-        lv = level0(t, a.sources)
+        lv = level0(t, a.sources, a.decoys)
         L += ["", "### Level 0 (model-free): rejectable decoy dialogs (%)", "",
               "| Source | Rejectable dialogs % |", "|---|---|"] + [f"| {s} | {lv[s]:.1f} |" for s in a.sources if s in lv]
         L += ["", "### S4 inputs: mean bits per message (real / decoy) and fallback tokens", "",
