@@ -17,6 +17,10 @@ top max(saac_topk, nucleus) allowed tokens, where nucleus is the smallest prefix
 truncated distribution is within delta bits KL of the LM's. A message token outside that set raises OutOfSupportError.
 The original also drops tokens below 1/R; here the integer quantization gives every kept token a nonempty slot instead.
 
+Temperature: with temperature T != 1 the logits are divided by T before masking and quantization, in encode and decode
+alike. T < 1 sharpens the distribution without removing any token: quantize still gives every allowed token frequency
+>= 1, so the support is unchanged (unlike SAAC).
+
 Exact recovery requires the encoder and the decoder to see bit-identical logits. Both run the same incremental loop
 (prefill, then one cached forward per token, batch 1) and quantize on the CPU in float64, so the requirement reduces to
 running the same model on the same software and hardware.
@@ -49,6 +53,7 @@ class DTEConfig:
     max_tokens: int = 256
     saac_delta: float = None  # None: full distribution; else SAAC truncation with this KL bound (bits)
     saac_topk: int = 50       # SAAC keeps at least this many tokens
+    temperature: float = 1.0  # logits / temperature before masking and quantization; every allowed token keeps >= 1
 
 
 @dataclass
@@ -190,6 +195,8 @@ class DTE:
             if R < r_min:
                 return ids, L, R, "exhausted"
             mask = self.vocab.mask(pos)
+            if cfg.temperature != 1.0:  # skipped at 1.0 so the default stays bit-identical to the untempered code
+                logits = logits / cfg.temperature
             if cfg.saac_delta is not None:
                 mask = saac_mask(logits, mask, cfg.saac_delta, cfg.saac_topk)
             cum, freq = quantize(logits, mask, cfg.precision)

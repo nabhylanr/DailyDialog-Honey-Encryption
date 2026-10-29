@@ -164,7 +164,7 @@ def s4_examples(dialogs, tok, variant, extractor):
 
 
 @torch.no_grad()
-def s4_bits(model, tok, examples, device, max_tokens=8192, chunk=256):
+def s4_bits(model, tok, examples, device, temperature=1.0, max_tokens=8192, chunk=256):
     """(bits, fallback tokens) per example: quantized DTE frequencies of the message tokens given the prompt."""
     vocab = MessageVocab(tok, model.get_output_embeddings().weight.shape[0])
     first = torch.tensor(vocab.first, device=device)
@@ -183,7 +183,10 @@ def s4_bits(model, tok, examples, device, max_tokens=8192, chunk=256):
         pos = pred.nonzero()[:, 1] - starts[row]
         for c in range(0, len(tgt), chunk):  # float64 over the vocabulary is large; a few hundred positions at a time
             sl = slice(c, c + chunk)
-            logits, t = model.lm_head(h[sl]).double(), tgt[sl]
+            logits, t = model.lm_head(h[sl]).float(), tgt[sl]
+            if temperature != 1.0:  # same order as DTE._code: float32 logits / T, then float64
+                logits = logits / temperature
+            logits = logits.double()
             mask = torch.where((pos[sl] == 0)[:, None], first[None], allowed[None])
             inside = mask.gather(1, t[:, None])[:, 0]
             mask = torch.where(inside[:, None], mask, torch.ones_like(mask))  # fallback: unmasked distribution
@@ -234,7 +237,7 @@ def compute_features(a, sets_by_len, device):
                 t1 = time.perf_counter()
                 for kind, data in (("real", sets["real"]), ("decoy", sets[s])):
                     ex = s4_examples(data, tok, vs[SCHEMES[s]["variant"]], ext)
-                    bits, fb = s4_bits(model, tok, ex, device)
+                    bits, fb = s4_bits(model, tok, ex, device, a.temperature.get(s, 1.0))
                     agg = {}
                     for e, b, f in zip(ex, bits, fb):
                         x = agg.setdefault(e["key"], [0.0, 0, 0, 0])
@@ -360,8 +363,12 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--out", default="outputs/security")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--temperature", default="1.0",
+                   help="DTE temperature S4 scores with: one value for all sources, or A1=0.8,A4=0.75,...")
     a = p.parse_args()
     a.sources = [s for s in a.sources.split(",") if s]
+    a.temperature = ({k: float(v) for k, v in (x.split("=") for x in a.temperature.split(","))} if "=" in a.temperature
+                     else {s: float(a.temperature) for s in a.sources})
     lens = [int(t) for t in a.turns.split(",")]
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
@@ -413,7 +420,8 @@ def main():
          "  vocabulary. KL is a corpus-level measure, so it is compared against a null distribution, not given a CI.",
          "- S4 DTE likelihood (attacker knows the scheme): bits per message and per token under the attacked scheme's",
          "  model and context, built from the candidate's own history. A1-A4: Qwen2.5-0.5B + "
-         f"{Path(ADAPTER).name}, k = 2, G = 10, spaCy. B2: gpt2-medium without context.",
+         f"{Path(ADAPTER).name}, k = 2, G = 10, spaCy. B2: gpt2-medium without context. DTE temperature: "
+         + ", ".join(f"{s} {a.temperature.get(s, 1.0):g}" for s in a.sources) + ".",
          "  **B2 approximation:** S4 scores B2 under gpt2-medium *without* SAAC truncation, not the truncated distribution",
          f"  B2 actually encodes with. Existing SAAC support (validation, outputs/runs/eval_b2_saac): "
          f"{saac['msg_in_support_pct']:.1f}% of {saac['messages']} real messages and {saac['dialog_in_support_pct']:.1f}% "

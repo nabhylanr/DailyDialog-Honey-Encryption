@@ -39,7 +39,8 @@ from sft import load_dialogs
 def setup(a):
     tok = AutoTokenizer.from_pretrained(a.model)
     model = load_model(a.model, a.adapter, device=a.device)
-    dte = DTE(HFCausalLM(model), tok, DTEConfig(seed_bits=a.seed_bits, saac_delta=a.saac_delta, saac_topk=a.saac_topk))
+    dte = DTE(HFCausalLM(model), tok, DTEConfig(seed_bits=a.seed_bits, saac_delta=a.saac_delta, saac_topk=a.saac_topk,
+                                                 temperature=a.temperature))
     ext, vs = EXTRACTORS[a.extractor](), variants(a.k)
     return tok, model, dte, lambda v: DialogueState(vs[v], tok, ext, max_entities=a.max_entities)
 
@@ -152,6 +153,7 @@ def main():
     p.add_argument("--seed-bits", type=int, default=256)
     p.add_argument("--saac-delta", type=float, default=None, help="SAAC truncation (KL bound in bits); default: none")
     p.add_argument("--saac-topk", type=int, default=50)
+    p.add_argument("--temperature", type=float, default=1.0, help="DTE logit temperature (part of the scheme)")
     p.add_argument("--k", type=int, default=2)
     p.add_argument("--max-entities", type=int, default=10)
     p.add_argument("--extractor", default="spacy", choices=sorted(EXTRACTORS))
@@ -222,6 +224,8 @@ def main():
             cmd += ["--adapter", a.adapter]
         if a.saac_delta is not None:
             cmd += ["--saac-delta", str(a.saac_delta)]
+        if a.temperature != 1.0:
+            cmd += ["--temperature", repr(a.temperature)]
         subprocess.run(cmd, check=True)
         by_id = {d["id"]: d["utterances"] for d in sample}
         other = json.loads(df.read_text(encoding="utf-8"))
