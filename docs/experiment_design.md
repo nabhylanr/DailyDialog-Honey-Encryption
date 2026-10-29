@@ -186,6 +186,11 @@ sekali per percakapan. Semua 18 kualitas disimpan; yang dilaporkan di bab hasil 
   decoy per sumber yang sama: *n* = 478 (`outputs/fed_478`) dan 322 (`outputs/fed_t10`). Decoy 10 giliran dibuat dengan
   `--seed 42` dan pengaturan lain sama dengan 8 giliran. Selisih A4 − A2 per panjang ada di
   `outputs/length_analysis` (`scripts/length_analysis.py`).
+- **Beda lain dengan referensi:** percakapan dijalankan sekali dan KV cache-nya dipakai bersama oleh semua follow-up
+  (loss referensi identik dengan perhitungan string penuh di smoke test). Konteks yang tidak muat 1024 token bersama
+  follow-up terpanjang dipotong dari kiri. Persentase konteks terpotong dilaporkan per sumber.
+- **Uji statistik:** rata-rata per sumber dengan CI 95% bootstrap, dan selisih decoy − asli dengan CI 95% bootstrap
+  (tidak berpasangan).
 
 ### Metrik leksikal jarak jauh (eksploratif)
 
@@ -206,11 +211,47 @@ graf. Dihitung per dialog oleh `scripts/lexical_longrange.py`:
 Dialog asli adalah dialog yang sama dengan yang dinilai FED pada panjang itu, dipotong ke panjang yang sama. Yang
 dilaporkan adalah rata-rata per sumber dan selisih A4 − A2, A2 − asli, A4 − asli dengan CI 95% bootstrap (5000
 resample, tidak berpasangan, seed tetap).
-- **Beda lain dengan referensi:** percakapan dijalankan sekali dan KV cache-nya dipakai bersama oleh semua follow-up
-  (loss referensi identik dengan perhitungan string penuh di smoke test). Konteks yang tidak muat 1024 token bersama
-  follow-up terpanjang dipotong dari kiri. Persentase konteks terpotong dilaporkan per sumber.
-- **Uji statistik:** rata-rata per sumber dengan CI 95% bootstrap, dan selisih decoy − asli dengan CI 95% bootstrap
-  (tidak berpasangan).
+
+### Evaluasi keamanan (RQ2, bagian keamanan RQ3)
+
+`scripts/eval_security.py`, hasil di `outputs/security` (`summary.md`, `scores.csv` skor per dialog per penyerang,
+`kg.csv` rank per percakapan asli). Penyerang mengoperasionalkan tiga strategi Liu et al. (2025) ditambah satu
+penyerang yang mengetahui skema (prinsip Kerckhoffs; Juels & Ristenpart, 2014). Tidak ada data baru: yang diserang
+adalah decoy A1–A4 dan B2 yang sama dengan evaluasi FED, pada 8 giliran (utama, *n* = 478) dan 10 giliran (*n* = 322),
+melawan dialog asli `test` yang sama dengan FED pada panjang itu. Daftar sumber adalah argumen (`--sources`), jadi B1
+bisa ditambahkan setelah diimplementasi.
+
+- **S1 statistik (Liu #1):** kata per giliran, distinct-1, distinct-2, proporsi giliran berakhiran "?", rata-rata
+  panjang kata (karakter), proporsi tanda baca.
+- **S2 kelancaran (Liu #2):** log-perplexity dialog menurut `gpt2-large` (LM independen) atas transkrip
+  "A: …\nB: …", NLL dirata-rata atas token isi pesan saja.
+- **S3 divergensi (Liu #3):** D_KL distribusi unigram (token huruf kecil) korpus asli vs korpus decoy per sumber,
+  add-one smoothing atas vocab gabungan, kedua arah. D_KL adalah ukuran korpus, jadi dibandingkan terhadap distribusi
+  nol, bukan diberi CI. Distribusi nol didapat dari uji permutasi: dialog asli dan decoy digabung, label diacak 1000 kali
+  dengan ukuran kelompok tetap. Yang dilaporkan adalah D_KL observasi, persentil 95% distribusi nol, dan p-value
+  (1 + #nol ≥ observasi) / 1001. Lantai noise: D_KL antara dua belahan acak berukuran sama dari dialog asli, dirata-rata
+  atas 1000 pembagian, dengan vocab dan smoothing yang sama. Tiap belahan berisi setengah jumlah dialog kelompok
+  observasi. CI bootstrap tidak dipakai karena D_KL plug-in bias ke atas saat dialog di-resample dengan pengembalian.
+  S3 bukan penyerang per kandidat, jadi tidak dipakai untuk key-guessing.
+- **S4 likelihood DTE (penyerang tahu skema):** rata-rata bits per pesan dan bits per token kandidat menurut model dan
+  konteks skema yang diserang (A1–A4: Qwen2.5-0.5B + LoRA `lora_base_r16_lr0.0001`, konteks varian masing-masing, k = 2,
+  G = 10, spaCy; B2: `gpt2-medium` tanpa konteks). Konteks dibangun dari riwayat kandidat itu sendiri, dan percakapan
+  asli diskor ulang di bawah konteks tiap varian. Bits memakai mask pesan dan kuantisasi 2^-32 yang sama dengan
+  `src/dte.py`, dengan logits dari satu forward pass per pesan (selisih terhadap `DTE.encode` < 0,001 bit pada sampel).
+  Untuk B2, distribusinya `gpt2-medium` *tanpa* truncation SAAC. Ini pendekatan, dan dicatat di summary bersama
+  persentase SAAC support yang sudah ada.
+- **Distinguisher (S1, S2, S4):** logistic regression dengan standardisasi fitur, 5-fold stratified CV (seed 42),
+  kelas seimbang (label 1 = decoy). Scaler dan model hanya di-fit di fold latih, dan semua skor yang dilaporkan adalah
+  prediksi out-of-fold. Metrik: ROC-AUC dan akurasi, masing-masing dengan CI 95% bootstrap (1000 resample). Nilai ideal
+  0,5, sesuai metrik akurasi dengan ideal 50% di Xu et al. (2025, *Computers & Security* 157:104592).
+- **Key-guessing (S1, S2, S4):** untuk setiap percakapan asli, kandidatnya adalah percakapan itu ditambah 99 decoy dari
+  sumber yang sama, diambil acak dari pool (seed 42 + indeks). Pool bersama sah karena decoy tidak bergantung pada
+  plaintext (seed kunci salah seragam). Kandidat diurutkan menurut probabilitas out-of-fold "asli", dan nilai seri
+  dihitung merugikan penyerang. Metrik: Success@1, Success@10 dan MRR, dengan nilai penyerang acak untuk N = 100:
+  0,01, 0,10 dan H_100/100 ≈ 0,052. Asumsi: semua kunci kandidat sama mungkin.
+- **Tingkat 0 (tanpa model):** persentase dialog decoy yang bisa ditolak (`dialog_rejectable_pct` dari `report.json`
+  decoy), untuk 8 dan 10 giliran.
+- **Pekerjaan lanjutan:** distinguisher classifier fine-tuned (dilatih pada `attack_train`) dan serangan terhadap B1.
 
 Validasi implementasi (bukan RQ, tetapi wajib lolos): exact recovery 100% dengan kunci benar, latency encode/decode, dan
 cakupan panjang seed.
@@ -224,8 +265,11 @@ cakupan panjang seed.
 - [ ] Panjang seed final (base: 256 bit mencakup 99,06%, 384 bit 100% sampel validation), dipilih ulang setelah LoRA
 - [ ] Penanganan decoy yang kehabisan seed (terpotong): ukur ulang setelah LoRA; opsi *n* lebih besar atau aturan terminasi lain
 - [x] Mode AES dan derivasi kunci (lihat *DTE*: AES-256-CTR, Argon2id)
-- [ ] *N* kandidat kunci untuk key-guessing, dan skor ranking attacker (likelihood LM, output distinguisher)
-- [ ] Arsitektur distinguisher (fitur statistik, MGT detector, classifier fine-tuned) dan rasio real:decoy di `attack_train`
+- [x] *N* kandidat kunci untuk key-guessing, dan skor ranking attacker (likelihood LM, output distinguisher): N = 100,
+  ranking menurut probabilitas out-of-fold "asli" dari S1, S2 dan S4 (lihat *Evaluasi keamanan*)
+- [x] Arsitektur distinguisher (fitur statistik, MGT detector, classifier fine-tuned) dan rasio real:decoy di `attack_train`:
+  logistic regression atas fitur S1, S2 dan S4, dengan 5-fold CV dan kelas seimbang 1:1 pada dialog `test`.
+  Classifier fine-tuned di `attack_train` menjadi pekerjaan lanjutan
 - [ ] Human eval: jumlah dialog dan evaluator, skala (Likert 1–5?), blind dan acak (asli dicampur decoy), inter-rater agreement (Krippendorff's α)
 - [ ] Detail implementasi B1 dan B2 dari paper aslinya (bahasa data, hyperparameter, kode tersedia atau tidak)
 - [ ] Adapter format transkrip ke input FED/DialoGPT (separator `<|endoftext|>`)
