@@ -155,7 +155,7 @@ yang sama dengan Liu et al.
 | Key-guessing attack | Success@1, MRR, Success@k (rank kunci benar di antara *N* kandidat) | Semua A dan B |
 | Leakage | Plaintext distinguishability, context leakage, key recovery | Semua A dan B |
 
-Semua hasil dilaporkan keseluruhan **dan** per kelompok panjang dialog: pendek (≤ 6 giliran) vs panjang (≥ 10 giliran).
+Semua hasil dilaporkan keseluruhan **dan** per kelompok panjang dialog: 8 giliran vs 10 giliran.
 Efek graf diharapkan baru terlihat pada dialog panjang.
 
 ### Implementasi FED
@@ -176,12 +176,36 @@ sekali per percakapan. Semua 18 kualitas disimpan; yang dilaporkan di bab hasil 
 - **Input:** decoy dari `scripts/eval_dte.py` (`decoys.jsonl`, termasuk `--decoys-only`) dan percakapan asli `test`
   dengan ≥ *n* giliran yang dipotong menjadi *n* giliran. Skor FED bergantung pada panjang, jadi yang dibandingkan
   selalu percakapan dengan jumlah giliran sama (`--turns`, default 8, sama dengan `--decoy-turns`). Untuk kelompok
-  pendek/panjang, decoy dan referensi dibuat ulang dengan `--decoy-turns 6` dan `10`.
+  10 giliran, decoy dan referensi dibuat ulang dengan `--decoy-turns 10` dan `--turns 10`.
 - **Ukuran sampel:** *n* = semua dialog `test` yang memenuhi syarat panjang (478 untuk 8 giliran), dan jumlah decoy per
   sumber disamakan dengan *n*. Hasil 8 giliran ada di `outputs/fed_478`. Run ini memperluas `outputs/fed_final`
   (300 per sumber) tanpa menghitung ulang: decoy 0–299 dibuat dengan `--seed 42` dan decoy 300–477 dengan
   `--seed 1042` (`decoys_*_extra`). Decoy tambahan dibuat terpisah karena `eval_dte.py` mengambil seed semua varian dari
   satu RNG, sehingga `--n-decoy 478` akan mengubah decoy A2–A4 lama. Penggabungan ada di `scripts/merge_fed_478.py`.
+- **Kelompok panjang:** 8 dan 10 giliran, masing-masing dengan semua dialog `test` yang memenuhi syarat dan jumlah
+  decoy per sumber yang sama: *n* = 478 (`outputs/fed_478`) dan 322 (`outputs/fed_t10`). Decoy 10 giliran dibuat dengan
+  `--seed 42` dan pengaturan lain sama dengan 8 giliran. Selisih A4 − A2 per panjang ada di
+  `outputs/length_analysis` (`scripts/length_analysis.py`).
+
+### Metrik leksikal jarak jauh (eksploratif)
+
+Ditambahkan setelah hasil FED 8 giliran, jadi bersifat eksploratif, bukan bagian dari rencana awal. Tujuannya mengukur
+tanpa model apakah decoy merujuk kembali ke isi yang sudah keluar dari jendela teks k = 2, yang hanya bisa dibawa oleh
+graf. Dihitung per dialog oleh `scripts/lexical_longrange.py`:
+
+- **Content word:** token huruf kecil `[a-z']+`, panjang > 2, bukan stopword (`ENGLISH_STOP_WORDS` sklearn), sebagai
+  himpunan per giliran.
+- **adj:** proporsi giliran i ≥ 2 (1-based) yang berbagi ≥ 1 content word dengan giliran i − 1.
+- **lr_any:** proporsi giliran i ≥ 4 yang memuat content word yang tidak ada di giliran i − 1 dan i − 2 tetapi ada di
+  salah satu giliran ≤ i − 3 (rujukan di luar jendela k = 2).
+- **lr_share:** untuk tiap giliran i ≥ 4 yang punya content word, proporsi content word-nya yang memenuhi syarat lr_any;
+  dirata-rata per dialog.
+- **Pelengkap:** kata per giliran, distinct-1, distinct-2 (bigram di dalam giliran), dan proporsi giliran yang diakhiri
+  "?".
+
+Dialog asli adalah dialog yang sama dengan yang dinilai FED pada panjang itu, dipotong ke panjang yang sama. Yang
+dilaporkan adalah rata-rata per sumber dan selisih A4 − A2, A2 − asli, A4 − asli dengan CI 95% bootstrap (5000
+resample, tidak berpasangan, seed tetap).
 - **Beda lain dengan referensi:** percakapan dijalankan sekali dan KV cache-nya dipakai bersama oleh semua follow-up
   (loss referensi identik dengan perhitungan string penuh di smoke test). Konteks yang tidak muat 1024 token bersama
   follow-up terpanjang dipotong dari kiri. Persentase konteks terpotong dilaporkan per sumber.
