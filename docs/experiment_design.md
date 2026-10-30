@@ -256,6 +256,32 @@ bisa ditambahkan setelah diimplementasi.
 Validasi implementasi (bukan RQ, tetapi wajib lolos): exact recovery 100% dengan kunci benar, latency encode/decode, dan
 cakupan panjang seed.
 
+### Kalibrasi temperatur
+
+Hipotesis: decoy mudah dibedakan karena distribusi DTE terlalu datar, sehingga T < 1 (logits / T sebelum mask dan
+kuantisasi, `DTEConfig.temperature`, di encode dan decode) membuat decoy lebih sulit dibedakan. Support tidak berubah
+(`quantize` tetap memberi setiap token yang diizinkan frekuensi ≥ 1). T dipilih di `validation` saja; `test` hanya untuk
+evaluasi akhir. Semua output di `outputs/temperature/` (ringkasan angka di `summary.md`); hasil lama tidak diubah.
+
+- **Cek implementasi:** T = 0,8 exact recovery 100% (A1, A4, 30 dialog `validation`, termasuk decode di proses baru);
+  T = 1,0 bit-identik dengan kode tanpa temperatur.
+- **Kriteria level token (ditolak sebagai pemilih):** `scripts/temperature_select.py`, teacher-forced pada pesan asli
+  `validation`, T* di mana entropi q_T = NLL token asli. Hasilnya T* ≈ 1 (A2–A4 0,997–0,998; A1 tanpa titik potong di
+  [0,60; 1,00]): per token, dengan konteks asli, model sudah terkalibrasi.
+- **Diagnosis (test, T = 1, A1 dan A4):** `scripts/temperature_decoy.py diag`, bits/token DTE asli vs decoy per posisi
+  token di dalam pesan dan per indeks giliran (`diag/by_position.csv`, `diag/by_turn.csv`).
+- **Kriteria level decoy (dipakai):** `scripts/temperature_decoy.py select`, 200 decoy `validation` per T ∈ {1,0; 0,9;
+  0,8; 0,7} untuk A2 dan A4 (seed sama di setiap T). T* = T di mana rata-rata bits/token decoy menurut DTE pada T itu
+  sama dengan rata-rata bits/token 490 dialog `validation` asli (≥ 8 giliran, dipotong 8), interpolasi linear. Kriteria
+  ini ditetapkan sebelum seleksi: A2 T* = 0,925, A4 T* = 0,922. Titik potong log-PPL `gpt2-large` (sekitar 0,87)
+  dicatat sebagai pengecekan saja. A1 dan A3 tetap T = 1 untuk sekarang.
+- **Evaluasi test (8 giliran):** 478 decoy per varian pada T* (`outputs/temperature/decoys_a`, seed 42, pengaturan lain
+  sama dengan `outputs/fed_478`), `eval_security.py --decoys … --temperature A2=0.925,A4=0.922` dengan S4 pada T yang
+  sama (`outputs/temperature/security`). Perbandingan dengan T = 1 (`scripts/temperature_compare.py`): AUC S1/S2/S4 dengan
+  CI, selisih AUC (T* − T = 1) dengan CI bootstrap 2000 resample (dialog asli dipasangkan antar-run, decoy di-resample
+  terpisah), key-guessing S@1 dan MRR, D_KL S3, panjang decoy (token per pesan) vs asli, dan `dialog_rejectable_pct`.
+- **Langkah berikutnya:** FED decoy T*, analisis 10 giliran pada T*, kriteria level decoy untuk A1 dan A3.
+
 ## Keputusan yang masih terbuka
 
 - [x] Format graf di prompt LM dan cara ekstraksinya dari pesan hasil dekode (lihat *Dialogue graph*)

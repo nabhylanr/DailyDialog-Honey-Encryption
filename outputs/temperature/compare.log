@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\temperature_compare.py", line 162, in <module>
+    main()
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\temperature_compare.py", line 158, in main
+    print("\n".join(L))
+  File "C:\Users\s2\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2016' in position 3710: character maps to <undefined>

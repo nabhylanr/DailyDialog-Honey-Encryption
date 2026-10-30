@@ -28,6 +28,7 @@ scripts/
   eval_fed.py           FED (DialoGPT-large) on decoys vs real test conversations
   eval_security.py      distinguishing and key-guessing attacks (S1-S4) on decoys vs real test conversations
   lexical_longrange.py, length_analysis.py   lexical long-range measures and A4 - A2 by dialog length
+  temperature_select.py, temperature_decoy.py, temperature_compare.py   DTE temperature: choice on validation, test comparison with T = 1
   select_config.py, train_lora.py, overnight.py   config selection and LoRA fine-tuning
 outputs/
   eda/                  EDA caches (LM bit estimates)
