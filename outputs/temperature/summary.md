@@ -1,7 +1,7 @@
 # DTE temperature calibration
 
 T is applied as logits / T before the DTE mask and quantization (src/dte.py), in encode and decode alike.
-T is chosen on validation only; the test set is used only for the comparison below. A1 and A3 stay at T = 1.
+T is chosen on validation only; the test set is used only for the comparisons below.
 
 ## Implementation checks (validation, 30 dialogs)
 
@@ -21,50 +21,78 @@ Full grid: select/grid.csv.
 
 ## Decoy-level criterion (validation): T* used for the test
 
-**T\* is chosen on validation with the DTE bits/token criterion:** pooled bits/token of 200 wrong-key decoys (8 turns, seed 2042, same seeds at every T) under the DTE at T equals that of the 490 validation dialogs with >= 8 turns cut to 8, linear interpolation between grid points. The crossing of gpt2-large log-PPL (decoy = real) is recorded as a check only.
+**T\* is chosen on validation with the DTE bits/token criterion:** pooled bits/token of 200 wrong-key decoys (8 turns, seed 2042, same seeds at every T; A2/A4 in one run, A1/A3 in another) under the DTE at T equals that of the 490 validation dialogs with >= 8 turns cut to 8, linear interpolation between grid points; without a crossing in the grid, T = 1 (no extrapolation). The crossing of gpt2-large log-PPL (decoy = real) is recorded as a check only.
 
 | Variant | T | Real bits/token | Decoy bits/token | Real log-PPL | Decoy log-PPL |
 |---|---|---|---|---|---|
+| A1 | 1.0 | 4.2714 | 4.5378 | 2.6974 | 3.7450 |
+| A1 | 0.9 | 4.3099 | 3.7824 | 2.6974 | 3.2700 |
+| A1 | 0.8 | 4.4355 | 3.1548 | 2.6974 | 2.8832 |
+| A1 | 0.7 | 4.6753 | 2.6858 | 2.6974 | 2.6362 |
 | A2 | 1.0 | 3.5719 | 4.3185 | 2.6974 | 3.4265 |
 | A2 | 0.9 | 3.6012 | 3.3471 | 2.6974 | 2.8322 |
 | A2 | 0.8 | 3.7036 | 2.7351 | 2.6974 | 2.4453 |
 | A2 | 0.7 | 3.9011 | 2.2061 | 2.6974 | 2.1729 |
+| A3 | 1.0 | 4.0579 | 4.5273 | 2.6974 | 3.6800 |
+| A3 | 0.9 | 4.0901 | 3.7637 | 2.6974 | 3.1908 |
+| A3 | 0.8 | 4.2045 | 3.1192 | 2.6974 | 2.8133 |
+| A3 | 0.7 | 4.4265 | 2.6041 | 2.6974 | 2.5316 |
 | A4 | 1.0 | 3.5218 | 4.3064 | 2.6974 | 3.3868 |
 | A4 | 0.9 | 3.5512 | 3.3349 | 2.6974 | 2.8031 |
 | A4 | 0.8 | 3.6527 | 2.6903 | 2.6974 | 2.4067 |
 | A4 | 0.7 | 3.8481 | 2.1697 | 2.6974 | 2.1584 |
 
-| Variant | T* (bits/token, used) | log-PPL crossing (check) |
-|---|---|---|
-| A2 | 0.9254 | 0.8652 |
-| A4 | 0.9216 | 0.8733 |
-
-Rounded for the test run: A2 T* = 0.925, A4 T* = 0.922.
+| Variant | T* crossing (bits/token) | log-PPL crossing (check) | T used for the test |
+|---|---|---|---|
+| A1 | 0.9664 | 0.7248 | 0.966 |
+| A2 | 0.9254 | 0.8652 | 0.925 |
+| A3 | 0.9410 | 0.7588 | 0.941 |
+| A4 | 0.9216 | 0.8733 | 0.922 |
 
 Within-message and per-turn bits/token of real vs decoy at T = 1 (test, A1 and A4): diag/by_position.csv, diag/by_turn.csv.
 
 ## Test, 8 turns: T* vs T = 1
 
-478 real test dialogs (the FED set) and 478 decoys per source. T = 1: outputs/security, decoys of outputs/fed_478. T*: outputs/temperature/security, decoys of outputs/temperature/decoys_a (seed 42, 1024-bit seed, other settings as outputs/fed_478), S4 scored at the same T*. AUC 95% CIs and the difference: 2000 bootstrap resamples, real dialogs paired across the two runs, decoys resampled independently.
+478 real test dialogs (the FED set) and 478 decoys per source. T = 1: decoys of outputs/fed_478. T*: decoys of outputs/temperature/decoys_a (seed 42, 1024-bit seed, other settings as outputs/fed_478), S4 scored at the same T*. T* used: A1 0.966, A2 0.925, A3 0.941, A4 0.922. AUC 95% CIs and all AUC differences: one set of 2000 bootstrap draws, real dialogs paired across runs and schemes, decoys resampled independently.
 
 ### Distinguishing AUC
 
 | Source | Attacker | T = 1 | T* | T* - (T = 1) |
 |---|---|---|---|---|
-| A2 | S1 | 0.741 [0.710, 0.773] | 0.674 [0.641, 0.708] | -0.067 [-0.104, -0.030] |
-| A2 | S2 | 0.912 [0.895, 0.930] | 0.713 [0.679, 0.746] | -0.199 [-0.229, -0.170] |
-| A2 | S4 | 0.811 [0.785, 0.838] | 0.546 [0.509, 0.580] | -0.265 [-0.316, -0.220] |
-| A4 | S1 | 0.668 [0.634, 0.703] | 0.654 [0.619, 0.688] | -0.013 [-0.056, 0.027] |
-| A4 | S2 | 0.889 [0.868, 0.910] | 0.695 [0.660, 0.729] | -0.194 [-0.225, -0.164] |
-| A4 | S4 | 0.791 [0.763, 0.820] | 0.557 [0.521, 0.595] | -0.234 [-0.284, -0.186] |
+| A1 | S1 | 0.902 [0.883, 0.921] | 0.871 [0.847, 0.893] | -0.031 [-0.050, -0.014] |
+| A1 | S2 | 0.983 [0.976, 0.990] | 0.964 [0.952, 0.975] | -0.020 [-0.028, -0.013] |
+| A1 | S4 | 0.679 [0.643, 0.713] | 0.562 [0.524, 0.598] | -0.118 [-0.167, -0.070] |
+| A2 | S1 | 0.741 [0.710, 0.771] | 0.674 [0.640, 0.707] | -0.067 [-0.101, -0.032] |
+| A2 | S2 | 0.912 [0.893, 0.930] | 0.713 [0.679, 0.745] | -0.199 [-0.230, -0.171] |
+| A2 | S4 | 0.811 [0.783, 0.840] | 0.546 [0.508, 0.582] | -0.265 [-0.315, -0.215] |
+| A3 | S1 | 0.869 [0.846, 0.892] | 0.821 [0.793, 0.847] | -0.048 [-0.070, -0.026] |
+| A3 | S2 | 0.974 [0.965, 0.983] | 0.934 [0.917, 0.949] | -0.041 [-0.052, -0.030] |
+| A3 | S4 | 0.737 [0.706, 0.767] | 0.502 [0.466, 0.538] | -0.235 [-0.290, -0.178] |
+| A4 | S1 | 0.668 [0.634, 0.701] | 0.654 [0.620, 0.687] | -0.013 [-0.055, +0.027] |
+| A4 | S2 | 0.889 [0.868, 0.909] | 0.695 [0.662, 0.728] | -0.194 [-0.225, -0.165] |
+| A4 | S4 | 0.791 [0.765, 0.819] | 0.557 [0.519, 0.592] | -0.234 [-0.283, -0.189] |
+
+### AUC differences between schemes at T*
+
+| Contrast | S1 | S2 | S4 |
+|---|---|---|---|
+| A4 - A2 | -0.019 [-0.055, +0.017] | -0.018 [-0.047, +0.016] | +0.012 [-0.024, +0.045] |
+| A2 - A1 | -0.197 [-0.231, -0.162] | -0.251 [-0.282, -0.223] | -0.016 [-0.049, +0.016] |
+| A4 - A3 | -0.166 [-0.205, -0.128] | -0.239 [-0.268, -0.210] | +0.055 [+0.020, +0.091] |
 
 ### Key guessing (N = 100; random S@1 = 0.010, MRR = 0.052)
 
 | Source | Attacker | S@1 T = 1 | S@1 T* | MRR T = 1 | MRR T* |
 |---|---|---|---|---|---|
+| A1 | S1 | 0.220 | 0.232 | 0.410 | 0.370 |
+| A1 | S2 | 0.805 | 0.665 | 0.866 | 0.750 |
+| A1 | S4 | 0.079 | 0.052 | 0.165 | 0.116 |
 | A2 | S1 | 0.069 | 0.033 | 0.164 | 0.114 |
 | A2 | S2 | 0.266 | 0.073 | 0.411 | 0.160 |
 | A2 | S4 | 0.092 | 0.010 | 0.198 | 0.066 |
+| A3 | S1 | 0.241 | 0.192 | 0.368 | 0.313 |
+| A3 | S2 | 0.751 | 0.498 | 0.813 | 0.620 |
+| A3 | S4 | 0.111 | 0.029 | 0.193 | 0.084 |
 | A4 | S1 | 0.050 | 0.015 | 0.122 | 0.094 |
 | A4 | S2 | 0.220 | 0.040 | 0.368 | 0.134 |
 | A4 | S4 | 0.094 | 0.008 | 0.204 | 0.062 |
@@ -73,8 +101,12 @@ Within-message and per-turn bits/token of real vs decoy at T = 1 (test, A1 and A
 
 | Source | T | KL(real ‖ decoy) | null 95th pct | p | KL(decoy ‖ real) | null 95th pct | p | Noise floor |
 |---|---|---|---|---|---|---|---|---|
+| A1 | T=1 | 0.141 | 0.134 | 0.0010 | 0.146 | 0.134 | 0.0010 | 0.163 |
+| A1 | T* | 0.141 | 0.130 | 0.0010 | 0.143 | 0.130 | 0.0010 | 0.165 |
 | A2 | T=1 | 0.157 | 0.141 | 0.0010 | 0.156 | 0.141 | 0.0010 | 0.160 |
 | A2 | T* | 0.151 | 0.133 | 0.0010 | 0.144 | 0.134 | 0.0010 | 0.167 |
+| A3 | T=1 | 0.143 | 0.136 | 0.0010 | 0.143 | 0.136 | 0.0010 | 0.161 |
+| A3 | T* | 0.144 | 0.130 | 0.0010 | 0.140 | 0.131 | 0.0010 | 0.165 |
 | A4 | T=1 | 0.155 | 0.143 | 0.0010 | 0.156 | 0.143 | 0.0010 | 0.162 |
 | A4 | T* | 0.151 | 0.139 | 0.0010 | 0.147 | 0.139 | 0.0010 | 0.167 |
 
@@ -84,13 +116,59 @@ Real test messages: 14.51 tokens per message.
 
 | Source | T | Decoy tokens/message | Rejectable dialogs % |
 |---|---|---|---|
+| A1 | T=1 | 13.26 | 9.8 |
+| A1 | T* | 13.08 | 5.9 |
 | A2 | T=1 | 14.57 | 11.5 |
 | A2 | T* | 13.54 | 3.8 |
+| A3 | T=1 | 14.64 | 12.1 |
+| A3 | T* | 13.98 | 4.2 |
 | A4 | T=1 | 14.27 | 10.0 |
 | A4 | T* | 13.40 | 4.4 |
 
+### FED (DialoGPT-large, conditional): decoy - real, 95% bootstrap CI
+
+T = 1: outputs/fed_478. T*: outputs/temperature/fed (real scores reused from outputs/fed_478/progress.jsonl, B2 = the same outputs/fed_478 decoys). Real means: turn/relevant 8.254, turn/understandable 1.214, turn/correct 8.662, turn/fluent 1.408, dialog/coherent 7.602, dialog/error recovery 6.484, dialog/depth 8.706, dialog/diverse 10.035.
+
+| Quality | A1 T = 1 | A1 T* | A2 T = 1 | A2 T* | A3 T = 1 | A3 T* | A4 T = 1 | A4 T* | B2 (T* run) |
+|---|---|---|---|---|---|---|---|---|---|
+| turn/relevant | -0.142 [-0.184, -0.100] | -0.155 [-0.200, -0.112] | -0.058 [-0.106, -0.008] | -0.033 [-0.081, +0.016] | -0.087 [-0.134, -0.043] | -0.069 [-0.112, -0.025] | -0.053 [-0.098, -0.006] | -0.049 [-0.095, -0.001] | +0.689 [+0.625, +0.748] |
+| turn/understandable | -0.091 [-0.109, -0.073] | -0.089 [-0.109, -0.071] | -0.026 [-0.046, -0.005] | -0.017 [-0.038, +0.004] | -0.042 [-0.060, -0.022] | -0.045 [-0.066, -0.025] | -0.033 [-0.053, -0.012] | -0.017 [-0.039, +0.005] | +0.254 [+0.226, +0.282] |
+| turn/correct | -0.140 [-0.190, -0.090] | -0.156 [-0.206, -0.103] | -0.055 [-0.109, +0.001] | -0.029 [-0.083, +0.024] | -0.093 [-0.142, -0.041] | -0.074 [-0.125, -0.025] | -0.062 [-0.115, -0.010] | -0.044 [-0.097, +0.010] | +0.715 [+0.640, +0.791] |
+| turn/fluent | -0.078 [-0.095, -0.061] | -0.073 [-0.090, -0.056] | -0.008 [-0.028, +0.011] | -0.006 [-0.026, +0.013] | -0.019 [-0.038, -0.001] | -0.026 [-0.045, -0.008] | -0.020 [-0.040, -0.001] | -0.007 [-0.027, +0.014] | +0.252 [+0.224, +0.279] |
+| dialog/coherent | -0.167 [-0.263, -0.071] | -0.099 [-0.198, +0.003] | -0.097 [-0.200, +0.005] | -0.092 [-0.195, +0.013] | -0.185 [-0.287, -0.082] | -0.083 [-0.187, +0.026] | -0.146 [-0.249, -0.046] | -0.018 [-0.122, +0.087] | +0.815 [+0.715, +0.914] |
+| dialog/error recovery | -0.210 [-0.331, -0.089] | -0.152 [-0.272, -0.032] | -0.013 [-0.137, +0.112] | -0.085 [-0.210, +0.036] | -0.222 [-0.354, -0.096] | -0.154 [-0.280, -0.029] | -0.131 [-0.250, -0.015] | -0.017 [-0.145, +0.115] | +1.518 [+1.393, +1.641] |
+| dialog/depth | -0.172 [-0.272, -0.075] | -0.099 [-0.207, +0.001] | -0.078 [-0.183, +0.024] | -0.088 [-0.190, +0.020] | -0.147 [-0.251, -0.045] | -0.062 [-0.169, +0.036] | -0.126 [-0.231, -0.024] | -0.040 [-0.141, +0.064] | +0.717 [+0.612, +0.819] |
+| dialog/diverse | -0.212 [-0.319, -0.103] | -0.138 [-0.240, -0.034] | -0.088 [-0.199, +0.032] | -0.117 [-0.229, -0.004] | -0.165 [-0.273, -0.058] | -0.083 [-0.194, +0.022] | -0.140 [-0.248, -0.030] | -0.060 [-0.174, +0.048] | +0.755 [+0.641, +0.856] |
+
+Contexts cut to fit 1024 tokens (T* run): real 0.00%, A1 0.00%, A2 0.00%, A3 0.00%, A4 0.00%, B2 0.34%.
+
+### Lexical long-range measures (scripts/lexical_longrange.py): mean per dialog
+
+T* - (T = 1): unpaired, 95% bootstrap CI (5000 resamples).
+
+| Measure | Source | real | T = 1 | T* | T* - (T = 1) |
+|---|---|---|---|---|---|
+| lr_any | A1 | 0.262 | 0.098 | 0.101 | +0.003 [-0.015, +0.020] |
+| lr_any | A2 | 0.262 | 0.120 | 0.143 | +0.023 [+0.002, +0.043] |
+| lr_any | A3 | 0.262 | 0.179 | 0.193 | +0.014 [-0.008, +0.036] |
+| lr_any | A4 | 0.262 | 0.164 | 0.204 | +0.040 [+0.017, +0.062] |
+| lr_share | A1 | 0.075 | 0.029 | 0.028 | -0.001 [-0.007, +0.005] |
+| lr_share | A2 | 0.075 | 0.029 | 0.040 | +0.011 [+0.004, +0.017] |
+| lr_share | A3 | 0.075 | 0.046 | 0.054 | +0.008 [-0.000, +0.016] |
+| lr_share | A4 | 0.075 | 0.048 | 0.061 | +0.012 [+0.004, +0.021] |
+| adj | A1 | 0.276 | 0.039 | 0.049 | +0.010 [+0.001, +0.020] |
+| adj | A2 | 0.276 | 0.209 | 0.228 | +0.019 [-0.004, +0.042] |
+| adj | A3 | 0.276 | 0.074 | 0.093 | +0.019 [+0.003, +0.034] |
+| adj | A4 | 0.276 | 0.238 | 0.254 | +0.016 [-0.009, +0.040] |
+| words per message | A1 | 11.395 | 10.298 | 10.190 | -0.108 [-0.504, +0.289] |
+| words per message | A2 | 11.395 | 11.458 | 10.653 | -0.805 [-1.432, -0.175] |
+| words per message | A3 | 11.395 | 11.455 | 10.909 | -0.546 [-1.027, -0.053] |
+| words per message | A4 | 11.395 | 11.221 | 10.491 | -0.730 [-1.343, -0.139] |
+| distinct-2 | A1 | 0.946 | 0.986 | 0.983 | -0.003 [-0.006, -0.001] |
+| distinct-2 | A2 | 0.946 | 0.968 | 0.956 | -0.012 [-0.017, -0.008] |
+| distinct-2 | A3 | 0.946 | 0.983 | 0.979 | -0.005 [-0.007, -0.002] |
+| distinct-2 | A4 | 0.946 | 0.963 | 0.949 | -0.014 [-0.019, -0.009] |
+
 ## Next steps
 
-- FED of the T* decoys (A2, A4).
 - 10-turn analysis at T*.
-- Decoy-level criterion for A1 and A3.

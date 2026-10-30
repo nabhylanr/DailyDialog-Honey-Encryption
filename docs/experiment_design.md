@@ -271,16 +271,27 @@ evaluasi akhir. Semua output di `outputs/temperature/` (ringkasan angka di `summ
 - **Diagnosis (test, T = 1, A1 dan A4):** `scripts/temperature_decoy.py diag`, bits/token DTE asli vs decoy per posisi
   token di dalam pesan dan per indeks giliran (`diag/by_position.csv`, `diag/by_turn.csv`).
 - **Kriteria level decoy (dipakai):** `scripts/temperature_decoy.py select`, 200 decoy `validation` per T ∈ {1,0; 0,9;
-  0,8; 0,7} untuk A2 dan A4 (seed sama di setiap T). T* = T di mana rata-rata bits/token decoy menurut DTE pada T itu
-  sama dengan rata-rata bits/token 490 dialog `validation` asli (≥ 8 giliran, dipotong 8), interpolasi linear. Kriteria
-  ini ditetapkan sebelum seleksi: A2 T* = 0,925, A4 T* = 0,922. Titik potong log-PPL `gpt2-large` (sekitar 0,87)
-  dicatat sebagai pengecekan saja. A1 dan A3 tetap T = 1 untuk sekarang.
-- **Evaluasi test (8 giliran):** 478 decoy per varian pada T* (`outputs/temperature/decoys_a`, seed 42, pengaturan lain
-  sama dengan `outputs/fed_478`), `eval_security.py --decoys … --temperature A2=0.925,A4=0.922` dengan S4 pada T yang
-  sama (`outputs/temperature/security`). Perbandingan dengan T = 1 (`scripts/temperature_compare.py`): AUC S1/S2/S4 dengan
-  CI, selisih AUC (T* − T = 1) dengan CI bootstrap 2000 resample (dialog asli dipasangkan antar-run, decoy di-resample
-  terpisah), key-guessing S@1 dan MRR, D_KL S3, panjang decoy (token per pesan) vs asli, dan `dialog_rejectable_pct`.
-- **Langkah berikutnya:** FED decoy T*, analisis 10 giliran pada T*, kriteria level decoy untuk A1 dan A3.
+  0,8; 0,7} per varian (seed 2042, sama di setiap T; A2/A4 dalam satu run, A1/A3 dalam run lain di
+  `decoy_select/a1a3`). T* = T di mana rata-rata bits/token decoy menurut DTE pada T itu sama dengan rata-rata
+  bits/token 490 dialog `validation` asli (≥ 8 giliran, dipotong 8), interpolasi linear; tanpa titik potong di grid
+  dipakai T = 1 (tanpa ekstrapolasi). Kriteria ini ditetapkan sebelum seleksi. Hasil (dibulatkan 3 desimal untuk test):
+  A1 0,966, A2 0,925, A3 0,941, A4 0,922; keempatnya punya titik potong di grid. Titik potong log-PPL `gpt2-large`
+  dicatat sebagai pengecekan saja (A1 0,725, A2 0,865, A3 0,759, A4 0,873).
+- **Evaluasi keamanan test (8 giliran):** 478 decoy per varian pada T* (`outputs/temperature/decoys_a/{A1..A4}`, seed 42,
+  pengaturan lain sama dengan `outputs/fed_478`), `eval_security.py --decoys … --temperature …` dengan S4 pada T yang
+  sama (`outputs/temperature/security` untuk A2/A4, `security_a1a3` untuk A1/A3). Perbandingan dengan T = 1
+  (`scripts/temperature_compare.py`): AUC S1/S2/S4 dengan CI, selisih AUC (T* − T = 1) dan selisih antar-skenario pada
+  T* (A4 − A2, A2 − A1, A4 − A3) dari satu set 2000 resample bootstrap (dialog asli dipasangkan antar-run dan
+  antar-skema, decoy di-resample terpisah), key-guessing S@1 dan MRR, D_KL S3, panjang decoy (token per pesan) vs asli,
+  dan `dialog_rejectable_pct`.
+- **FED test:** decoy T* A1–A4 ditambah decoy B2 lama, 478 per sumber, `eval_fed.py --reuse-real
+  outputs/fed_478/progress.jsonl` (skor 478 percakapan asli dipakai ulang), output `outputs/temperature/fed`. Skor
+  asli dan B2 identik dengan `outputs/fed_478`. Tabel selisih terhadap asli (CI 95% seperti summary FED lama) untuk
+  turn/relevant, turn/understandable, turn/correct, turn/fluent, dialog/coherent, dialog/error recovery, dialog/depth,
+  dialog/diverse.
+- **Metrik leksikal:** `lexical_longrange.py --run outputs/temperature/fed …`, output `outputs/temperature/lexical`;
+  tabel T = 1 vs T* untuk lr_any, lr_share, adj, kata per pesan dan distinct-2.
+- **Langkah berikutnya:** analisis 10 giliran pada T*.
 
 ## Keputusan yang masih terbuka
 

@@ -14,7 +14,9 @@ Real dialogs are exactly the ones FED scored at that length (scores_conditional.
 Writes outputs/length_analysis/lexical.csv (one row per dialog) and lexical.md (means and differences with 95% CIs).
 
     python scripts/lexical_longrange.py
+    python scripts/lexical_longrange.py --turns 8 --run outputs/temperature/fed --files ../decoys_a/A1/decoys.jsonl ...         --out outputs/temperature/lexical     # one other run; files are relative to --run
 """
+import argparse
 import json
 import re
 import sys
@@ -37,7 +39,7 @@ RUNS = {
 SOURCES = ["real", "A1", "A2", "A3", "A4", "B2"]
 METRICS = ["adj", "lr_any", "lr_share", "words", "distinct_1", "distinct_2", "question"]
 CONTRASTS = [("A4", "A2"), ("A2", "real"), ("A4", "real")]
-OUT = ROOT / "outputs" / "length_analysis"
+OUT = ROOT / "outputs" / "length_analysis"  # default output; --out for another run
 TOKEN = re.compile(r"[a-z']+")
 
 
@@ -92,6 +94,18 @@ def dialogs(turns):
 
 
 def main():
+    global OUT
+    p = argparse.ArgumentParser()
+    p.add_argument("--turns", type=int, default=None, help="with --run and --files: score that run instead of RUNS")
+    p.add_argument("--run", default=None)
+    p.add_argument("--files", nargs="+", default=None)
+    p.add_argument("--out", default=None)
+    a = p.parse_args()
+    if a.run:
+        RUNS.clear()
+        RUNS[a.turns] = (a.run, a.files)
+    if a.out:
+        OUT = ROOT / a.out
     OUT.mkdir(parents=True, exist_ok=True)
     rows = [{"turns": t, "source": s, "dialog": d, **measures(u)} for t in RUNS for s, d, u in dialogs(t)]
     df = pd.DataFrame(rows)

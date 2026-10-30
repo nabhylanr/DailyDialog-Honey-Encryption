@@ -1,0 +1,51 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "adapter": "outputs/runs/lora_base_r16_lr0.0001",
+    "split": "validation",
+    "n_dialogs": 30,
+    "k": 2,
+    "max_entities": 10,
+    "extractor": "spacy",
+    "dte": {
+      "seed_bits": 1024,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256,
+      "saac_delta": null,
+      "saac_topk": 50,
+      "temperature": 1.0
+    },
+    "seed": 2042,
+    "n_decoy": 200,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "decoy": [
+    {
+      "variant": "A1",
+      "messages": 1600,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 1.188,
+      "non_normalized_pct": 0.562,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.688,
+      "dialog_rejectable_pct": 13.0,
+      "decoy_tokens_mean": 13.457
+    },
+    {
+      "variant": "A3",
+      "messages": 1600,
+      "truncated_pct": 0.0,
+      "non_canonical_pct": 1.062,
+      "non_normalized_pct": 0.625,
+      "empty_pct": 0.0,
+      "rejectable_pct": 1.562,
+      "dialog_rejectable_pct": 12.0,
+      "decoy_tokens_mean": 14.699
+    }
+  ],
+  "minutes": 83.90598088166735
+}

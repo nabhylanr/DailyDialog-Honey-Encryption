@@ -6,18 +6,19 @@ DTE mask and 2^-32 quantization). Tables by token position inside the message (1
 at its position and also on its own) and by turn index (1..8). Means pool tokens; the 95% CI of decoy - real resamples
 dialogs (1000 bootstrap resamples of real and decoy dialogs separately, seed 42).
 
-select: for A2 and A4, 200 validation decoys per T in {1.0, 0.9, 0.8, 0.7}, made beforehand with
+select: for --variants (default A2 and A4), 200 validation decoys per T in {1.0, 0.9, 0.8, 0.7}, made beforehand with
     python scripts/eval_dte.py --decoys-only --model Qwen/Qwen2.5-0.5B --adapter outputs/runs/lora_base_r16_lr0.0001 \
         --seed-bits 1024 --decoy-variants A2,A4 --n-decoy 200 --seed 2042 --temperature T --out outputs/temperature/decoy_select/tNNN
-(same seeds at every T). Real messages: the validation dialogs with at least 8 turns, cut to 8. Bits per token of both
+(same seeds at every T; for other variants --decoy-variants and --out under --dir). Real messages: the validation dialogs with at least 8 turns, cut to 8. Bits per token of both
 under the DTE at the same T; T* is where pooled decoy bits/token = pooled real bits/token, linear between grid points.
 gpt2-large log-PPL (attacker S2) of decoys and real dialogs per T as a check.
 
     python scripts/temperature_decoy.py diag
     python scripts/temperature_decoy.py select
+    python scripts/temperature_decoy.py select --variants A1,A3 --dir outputs/temperature/decoy_select/a1a3
 
 Writes outputs/temperature/diag/{tokens.csv.gz, by_position.csv, by_turn.csv} and
-outputs/temperature/decoy_select/{scores.csv, select.csv, tstar.json}.
+<dir>/{scores.csv, select.csv, tstar.json} (default dir outputs/temperature/decoy_select).
 """
 import argparse
 import json
@@ -111,8 +112,8 @@ def validation_real():
     return [(d["id"], d["utterances"][:TURNS]) for d in ds if len(d["utterances"]) >= TURNS]
 
 
-def load_decoys(T, variant):
-    with open(OUT / "decoy_select" / f"t{round(T * 100):03d}" / "decoys.jsonl", encoding="utf-8") as f:
+def load_decoys(d, T, variant):
+    with open(d / f"t{round(T * 100):03d}" / "decoys.jsonl", encoding="utf-8") as f:
         return [(str(r["dialog"]), r["utterances"]) for r in map(json.loads, f) if r["variant"] == variant]
 
 
@@ -129,14 +130,14 @@ def crossing(T, d):
 
 
 def select(a):
-    out = OUT / "decoy_select"
+    out, vs = ROOT / a.dir, a.variants.split(",")
     real = validation_real()
-    dec = {(v, T): load_decoys(T, v) for v in ("A2", "A4") for T in TEMPS}
+    dec = {(v, T): load_decoys(out, T, v) for v in vs for T in TEMPS}
     rows = []  # per dialog: variant, T, kind, dialog, bits, tokens, logppl
     tok = AutoTokenizer.from_pretrained(MODEL)
     model = load_model(MODEL, str(ROOT / ADAPTER), device=a.device)
     ext = Memo(EXTRACTORS["spacy"]())
-    for v in ("A2", "A4"):
+    for v in vs:
         for T in TEMPS:
             t0 = time.perf_counter()
             for kind, data in (("real", real), ("decoy", dec[v, T])):
@@ -190,6 +191,8 @@ def select(a):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=("diag", "select"))
+    p.add_argument("--variants", default="A2,A4", help="select: variants to choose T* for")
+    p.add_argument("--dir", default="outputs/temperature/decoy_select", help="select: decoy dirs t100, ... and output")
     p.add_argument("--device", default="cuda")
     a = p.parse_args()
     t0 = time.perf_counter()
