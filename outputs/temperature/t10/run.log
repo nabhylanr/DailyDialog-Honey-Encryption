@@ -1,0 +1,53 @@
+[2026-10-31 15:29:25] start decoys A2 T=0.925
+decoys done in 21.5 min
+[2026-10-31 15:51:11] start decoys A4 T=0.922
+decoys done in 23.8 min
+[2026-10-31 16:15:04] start decoys A1 T=0.966
+decoys done in 22.0 min
+[2026-10-31 16:37:07] start decoys A3 T=0.941
+decoys done in 24.5 min
+[2026-10-31 17:01:43] start security
+S2 done (2.9 min)
+S4 A1 10 turns done (0.8 min)
+S4 A2 10 turns done (1.2 min)
+S4 A3 10 turns done (1.1 min)
+S4 A4 10 turns done (2.5 min)
+S4 B2 10 turns done (0.8 min)
+done in 11.5 min
+[2026-10-31 17:13:22] start FED
+reused 322 real conversations from outputs/fed_t10/progress.jsonl
+350/1932 (1.0 min)
+400/1932 (3.2 min)
+450/1932 (8.8 min)
+500/1932 (14.5 min)
+550/1932 (20.1 min)
+600/1932 (25.7 min)
+650/1932 (31.3 min)
+700/1932 (36.8 min)
+750/1932 (42.5 min)
+800/1932 (48.3 min)
+850/1932 (54.1 min)
+900/1932 (60.0 min)
+950/1932 (65.9 min)
+1000/1932 (72.4 min)
+1050/1932 (78.9 min)
+1100/1932 (84.6 min)
+1150/1932 (90.4 min)
+1200/1932 (96.2 min)
+1250/1932 (101.8 min)
+1300/1932 (107.2 min)
+1350/1932 (112.6 min)
+1400/1932 (118.2 min)
+1450/1932 (123.8 min)
+1500/1932 (129.4 min)
+1550/1932 (134.9 min)
+1600/1932 (140.6 min)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1149 > 1024). Running this sequence through the model will result in indexing errors
+1650/1932 (155.3 min)
+1700/1932 (171.8 min)
+1750/1932 (187.8 min)
+1800/1932 (206.0 min)
+1850/1932 (225.2 min)
+1900/1932 (244.9 min)
+done in 257.8 min
+[2026-10-31 21:31:16] ALL DONE

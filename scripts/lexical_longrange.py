@@ -15,6 +15,8 @@ Writes outputs/length_analysis/lexical.csv (one row per dialog) and lexical.md (
 
     python scripts/lexical_longrange.py
     python scripts/lexical_longrange.py --turns 8 --run outputs/temperature/fed --files ../decoys_a/A1/decoys.jsonl ...         --out outputs/temperature/lexical     # one other run; files are relative to --run
+    python scripts/lexical_longrange.py --runs 8 outputs/temperature/fed ../decoys_a/A1/decoys.jsonl ... \\
+        --runs 10 outputs/temperature/t10/fed ../decoys_a/A1/decoys.jsonl ... --out outputs/temperature/length_analysis
 """
 import argparse
 import json
@@ -99,11 +101,16 @@ def main():
     p.add_argument("--turns", type=int, default=None, help="with --run and --files: score that run instead of RUNS")
     p.add_argument("--run", default=None)
     p.add_argument("--files", nargs="+", default=None)
+    p.add_argument("--runs", nargs="+", action="append", default=None, metavar="TURNS RUN FILE",
+                   help="repeatable: score these runs instead of RUNS; files are relative to RUN")
     p.add_argument("--out", default=None)
     a = p.parse_args()
     if a.run:
         RUNS.clear()
         RUNS[a.turns] = (a.run, a.files)
+    if a.runs:
+        RUNS.clear()
+        RUNS.update({int(t): (run, files) for t, run, *files in a.runs})
     if a.out:
         OUT = ROOT / a.out
     OUT.mkdir(parents=True, exist_ok=True)

@@ -185,7 +185,8 @@ sekali per percakapan. Semua 18 kualitas disimpan; yang dilaporkan di bab hasil 
 - **Kelompok panjang:** 8 dan 10 giliran, masing-masing dengan semua dialog `test` yang memenuhi syarat dan jumlah
   decoy per sumber yang sama: *n* = 478 (`outputs/fed_478`) dan 322 (`outputs/fed_t10`). Decoy 10 giliran dibuat dengan
   `--seed 42` dan pengaturan lain sama dengan 8 giliran. Selisih A4 − A2 per panjang ada di
-  `outputs/length_analysis` (`scripts/length_analysis.py`).
+  `outputs/length_analysis` (`scripts/length_analysis.py`, T = 1) dan `outputs/temperature/length_analysis` (pada T*,
+  metode akhir; ditambah selisih AUC S1/S2/S4, lihat *Kalibrasi temperatur*).
 - **Beda lain dengan referensi:** percakapan dijalankan sekali dan KV cache-nya dipakai bersama oleh semua follow-up
   (loss referensi identik dengan perhitungan string penuh di smoke test). Konteks yang tidak muat 1024 token bersama
   follow-up terpanjang dipotong dari kiri. Persentase konteks terpotong dilaporkan per sumber.
@@ -243,7 +244,11 @@ bisa ditambahkan setelah diimplementasi.
 - **Distinguisher (S1, S2, S4):** logistic regression dengan standardisasi fitur, 5-fold stratified CV (seed 42),
   kelas seimbang (label 1 = decoy). Scaler dan model hanya di-fit di fold latih, dan semua skor yang dilaporkan adalah
   prediksi out-of-fold. Metrik: ROC-AUC dan akurasi, masing-masing dengan CI 95% bootstrap (1000 resample). Nilai ideal
-  0,5, sesuai metrik akurasi dengan ideal 50% di Xu et al. (2025, *Computers & Security* 157:104592).
+  0,5, sesuai metrik akurasi dengan ideal 50% di Xu et al. (2025, *Computers & Security* 157:104592). Ditambah
+  balanced accuracy dan adversarial advantage = TPR − FPR pada ambang 0,5 dari probabilitas out-of-fold
+  (= 2 × balanced accuracy − 1, ideal 0), serta advantage maksimum (Youden, ambang terbaik di data yang dievaluasi)
+  sebagai batas atas, semuanya dengan CI 95% bootstrap (generator terpisah, jadi CI metrik lain tidak berubah;
+  `distinguish.csv`).
 - **Key-guessing (S1, S2, S4):** untuk setiap percakapan asli, kandidatnya adalah percakapan itu ditambah 99 decoy dari
   sumber yang sama, diambil acak dari pool (seed 42 + indeks). Pool bersama sah karena decoy tidak bergantung pada
   plaintext (seed kunci salah seragam). Kandidat diurutkan menurut probabilitas out-of-fold "asli", dan nilai seri
@@ -289,9 +294,17 @@ evaluasi akhir. Semua output di `outputs/temperature/` (ringkasan angka di `summ
   asli dan B2 identik dengan `outputs/fed_478`. Tabel selisih terhadap asli (CI 95% seperti summary FED lama) untuk
   turn/relevant, turn/understandable, turn/correct, turn/fluent, dialog/coherent, dialog/error recovery, dialog/depth,
   dialog/diverse.
-- **Metrik leksikal:** `lexical_longrange.py --run outputs/temperature/fed …`, output `outputs/temperature/lexical`;
+- **Metrik leksikal (8 giliran):** `lexical_longrange.py --run outputs/temperature/fed …`, output `outputs/temperature/lexical`;
   tabel T = 1 vs T* untuk lr_any, lr_share, adj, kata per pesan dan distinct-2.
-- **Langkah berikutnya:** analisis 10 giliran pada T*.
+- **10 giliran:** T* hasil seleksi 8 giliran dipakai apa adanya (tidak dipilih ulang). 322 decoy per varian pada T*
+  (`outputs/temperature/t10/decoys_a/{A1..A4}`, `--decoy-turns 10`, seed 42, pengaturan lain sama dengan
+  `outputs/temperature/decoys_a`); B2 memakai decoy `outputs/fed_t10` (tidak dibuat ulang). Dialog asli = ID
+  `outputs/fed_t10`. Keamanan A1–A4 (S4 pada T*) dan B2 di `outputs/temperature/t10/security`: AUC, balanced
+  accuracy, advantage dan advantage maksimum dengan CI, key-guessing, tingkat 0; T = 1 vs T* (pembanding
+  `outputs/security`) dan selisih antar-skenario dengan 2000 resample bootstrap seperti 8 giliran. FED di
+  `outputs/temperature/t10/fed` (`--reuse-real outputs/fed_t10/progress.jsonl --turns 10 --n-real 322`). Metrik
+  leksikal 8 dan 10 giliran pada T* dan tabel A4 − A2 per panjang (8 dimensi FED, lr_any, lr_share, adj, AUC
+  S1/S2/S4; plot lr_any dan AUC S2) di `outputs/temperature/length_analysis`.
 
 ## Keputusan yang masih terbuka
 

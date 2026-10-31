@@ -19,7 +19,8 @@ Ristenpart 2014). Every attacker sees one candidate dialog at a time; label 1 = 
 
 S1, S2 and S4 are logistic regressions on standardized features with 5-fold stratified CV (seed 42); scaler and model
 are fit on the training folds only, and every reported score is out-of-fold. Distinguishing: ROC-AUC and accuracy
-(threshold 0.5) with 95% bootstrap CIs (1000 resamples); ideal 0.5. Key guessing: for each real dialog, the candidates
+(threshold 0.5) with 95% bootstrap CIs (1000 resamples); ideal 0.5. Adversarial advantage: TPR - FPR at threshold 0.5
+(= 2 x balanced accuracy - 1; ideal 0) and its maximum over thresholds (Youden, an upper bound). Key guessing: for each real dialog, the candidates
 are it and 99 decoys of the same source drawn from the pool (seed 42 + index); decoys do not depend on the plaintext
 since wrong-key seeds are uniform, so a shared pool is valid. Candidates are ranked by out-of-fold P(real), ties
 counted against the attacker, assuming all candidate keys are equally likely.
@@ -29,7 +30,9 @@ Real dialogs are exactly the ones FED scored at that length (scores_conditional.
     python scripts/eval_security.py                      # all sources, 8 and 10 turns
     python scripts/eval_security.py --limit 20 --out outputs/security_smoke
 
-Writes <out>/features.csv (cache of per-dialog features; delete it to recompute), scores.csv, kg.csv and summary.md.
+Writes <out>/features.csv (cache of per-dialog features; delete it to recompute), scores.csv, kg.csv,
+distinguish.csv (AUC, accuracy, balanced accuracy, advantage TPR - FPR at 0.5 and maximum advantage, with CIs) and
+summary.md.
 """
 import argparse
 import json
@@ -47,7 +50,7 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import roc_auc_score, roc_curve
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -298,6 +301,25 @@ def distinguish(y, p, rng):
             "acc": acc, "acc_ci": boot_ci(lambda i: float(np.mean((p[i] >= .5) == y[i])), len(y), rng)}
 
 
+def advantage(y, p):
+    """Balanced accuracy and advantage TPR - FPR at threshold 0.5, and the maximum advantage over thresholds (Youden)."""
+    tpr, fpr = np.mean(p[y == 1] >= .5), np.mean(p[y == 0] >= .5)
+    f, t, _ = roc_curve(y, p)
+    return [float((tpr + 1 - fpr) / 2), float(tpr - fpr), float(np.max(t - f))]
+
+
+def advantage_ci(y, p, rng, B=1000):
+    """advantage() with 95% bootstrap CIs (candidates resampled as in boot_ci, one draw for all three values)."""
+    vals = []
+    for _ in range(B):
+        i = rng.integers(0, len(y), len(y))
+        if 0 < y[i].sum() < len(i):
+            vals.append(advantage(y[i], p[i]))
+    lo, hi = np.quantile(vals, [.025, .975], axis=0)
+    return {k: v for j, n in enumerate(("ba", "adv", "adv_max"))
+            for k, v in ((n, advantage(y, p)[j]), (n + "_ci", [float(lo[j]), float(hi[j])]))}
+
+
 def key_guessing(real_score, decoy_score, seed):
     """Rank of each real dialog among itself and N_CAND - 1 pool decoys, by P(real); ties count against the attacker."""
     ranks = []
@@ -413,6 +435,9 @@ def main():
                 pr = oof_proba(g[cols].to_numpy(float), y, a.seed)
                 sc[att] = pr
                 res[t, s, att] = distinguish(y, pr, rng)
+                # own generator, so adding the advantage does not shift the bootstrap draws above
+                res[t, s, att] |= advantage_ci(y, pr, np.random.default_rng(
+                    [a.seed, t, a.sources.index(s), list(FEATURES).index(att)]))
                 real_p, dec_p = 1 - pr[y == 0], 1 - pr[y == 1]
                 ranks = key_guessing(real_p, dec_p, a.seed)
                 res[t, s, att] |= {"s1": float(np.mean(ranks == 1)), "s10": float(np.mean(ranks <= 10)),
@@ -426,6 +451,16 @@ def main():
     scores = pd.concat(score_rows).merge(feats, on=["turns", "scheme", "kind", "dialog"])
     scores.to_csv(out / "scores.csv", index=False)
     pd.DataFrame(kg_rows).to_csv(out / "kg.csv", index=False)
+    dist = []
+    for (t, s, att), r in res.items():
+        row = {"turns": t, "scheme": s, "attacker": att}
+        for k, v in r.items():
+            if k.endswith("_ci"):
+                row[k[:-3] + "_lo"], row[k[:-3] + "_hi"] = v
+            else:
+                row[k] = v
+        dist.append(row)
+    pd.DataFrame(dist).to_csv(out / "distinguish.csv", index=False)
 
     saac = json.loads((ROOT / "outputs/runs/eval_b2_saac/report.json").read_text(encoding="utf-8"))["saac_support"]["B2"]
     h = sum(1 / i for i in range(1, N_CAND + 1)) / N_CAND
@@ -459,6 +494,15 @@ def main():
         for s in a.sources:
             L.append(f"| {s} | " + " | ".join(f"{fmt(res[t, s, x]['auc'], res[t, s, x]['auc_ci'])} | "
                                                f"{fmt(res[t, s, x]['acc'], res[t, s, x]['acc_ci'])}" for x in FEATURES) + " |")
+        L += ["", "### Adversarial advantage (S1, S2, S4)", "",
+              "Balanced accuracy and advantage = TPR - FPR at threshold 0.5 of the out-of-fold P(decoy) "
+              "(= 2 x balanced accuracy - 1); maximum advantage = max over thresholds of TPR - FPR (Youden, threshold "
+              "chosen on the evaluated data, an upper bound). 95% bootstrap CIs (1000 resamples). Ideal: 0.5, 0, 0.", "",
+              "| Source | " + " | ".join(f"{x} balanced acc. | {x} advantage | {x} max advantage" for x in FEATURES) + " |",
+              "|---|" + "---|---|---|" * len(FEATURES)]
+        for s in a.sources:
+            L.append(f"| {s} | " + " | ".join(" | ".join(fmt(res[t, s, x][k], res[t, s, x][k + "_ci"])
+                                                         for k in ("ba", "adv", "adv_max")) for x in FEATURES) + " |")
         L += ["", "### S3 divergence (bits)", "",
               "D_KL is a corpus-level measure: the observed value is compared with its null distribution (real and "
               "decoy dialogs pooled, labels permuted 1000 times with group sizes fixed; p = (1 + #null >= observed) / "
