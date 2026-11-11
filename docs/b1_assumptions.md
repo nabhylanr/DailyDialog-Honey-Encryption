@@ -12,22 +12,18 @@ ablation variants A1–A4 of `docs/experiment_design.md`.
 
 ## Summary: paper vs. reimplementation
 
-| Component | Stated in paper | Our assumption | Expected effect on B1 |
-|---|---|---|---|
-| Tokenization (A1) | Words of a chat message | Lowercase, `[a-z0-9]+` runs and single punctuation characters; `don't` = `don ' t` | Neutral for the round trip; lowercase real side (A10) removes casing as a tell |
-| Clitics (D6) | Not addressed | `'t 's 've 're 'll 'm 'd` copied in clear (role `c`, in the identifier); the host is drawn from a table filtered to valid hosts of that clitic | Favorable: removes broken contractions (`aren of`, `didn 2009`); costs structural leakage (clitic positions and types are public) |
-| Keyword detection (A2) | KeyBERT | all-MiniLM-L6-v2, unigrams, English stop words, top_n = max(1, round(0.4 × content tokens)); clitic tokens and n't hosts never keywords (D6) | Neutral; the 0.4 ratio is a guess |
-| Alternative keyword mapping (A3) | Keyword replaced by an alternative from a context relation; Table 1 shows **semantically related** alternatives | One context per conversation = its keyword set; public list C of all train (and evaluated) conversations' keyword sets; a wrong key picks **another conversation's** set | **Unfavorable, likely underestimates B1**: decoy keywords are topically consistent across turns but unrelated to the real topic and to the surrounding generated words; a related-word mapping as in Table 1 could look more natural |
-| Context list content (D2) | Not specified | C contains the evaluated dialogs' own keyword sets | Leakage reported; no effect on the decoy-vs-real attacks beyond the keyword source |
-| General seed table (A4, D5, D8) | ELECTRA masked LM over the masked sentence | google/electra-base-generator, left-to-right filling; table = top-K single wordpieces that are ASCII, not on the LDNOOBW bad-word list, not `'`; host positions filtered (D6); **K calibrated on validation** (D8) | Favorable: removes non-ASCII punctuation and profanity tells; K is tuned for fluency matching |
-| Out-of-table words (A5) | Not addressed | Forced to keyword status, message re-encoded | Unfavorable side: forced keywords are copied from another context in decoys; larger K forces fewer |
-| Yes/No table (A6) | Yes/No question first word from a table | 20 auxiliaries; only if the message has `?`, token 0 is not a keyword and not a clitic host | Neutral |
-| Pronoun table (A7, D3, D7) | Pronoun table, presence and type in the identifier | Three cases (subject / object / possessive) from spaCy en_core_web_sm; resampled within the case; consistency bit = 1 iff the case-aware pair map of the previous message's pronoun reproduces the real one; clitic hosts filtered | Favorable: no case errors (`thank they`); costs 1 extra bit of leakage per pronoun |
-| Seed encoding (A8, D4) | 16 bits per word, seed 0 for keywords | i + n·r over the actual table size; 32-bit context ID; no seed for clitic tokens | Neutral (near-uniform decoding); shorter wire size |
-| Cipher (A9) | AES with the user's key; identifier sent with the ciphertext | Argon2id + AES-256-CTR, no MAC, identifier in clear | Neutral for indistinguishability |
-| Real side (A10) | — | B1_real = B1-normalized plaintext | Favorable: like-for-like comparison |
-| Temperature (A11) | — | None (uniform table choice) | — |
-| Attacker (D1) | — | A_DTE degenerate; A_rank (ELECTRA rank / log-prob) is the scheme-aware attacker | Unfavorable but correct: real tokens sit at the top of their tables, decoy tokens are uniform |
+| Component | Final assumption | Rationale |
+|---|---|---|
+| Tokenization | Lowercase, punctuation split; the genuine side is normalized the same way | Prevents casing from revealing the genuine message |
+| KeyBERT | `all-MiniLM-L6-v2`, unigrams, English stop words removed, ≈40% of content words (at least one) | The paper's example marks 2 of 5 words |
+| Alternative keywords (context) | One 32-bit context ID per conversation; a wrong key draws the keyword set of another conversation from a public list, so keywords stay consistent across turns | The paper claims a context relation between messages but does not specify the mapping |
+| General seed table | ELECTRA-base generator, top-K candidates, masks filled left to right; ASCII tokens only, profanity removed | Keeps encryption and decryption tables identical; filters are not in the paper, so the option favorable to B1 is taken |
+| Table size K | K = 5, selected on validation from {5, 10, 20, 50} with the criterion used for T* | Not specified in the paper; B1 remains distinguishable at every K |
+| Words outside the table | Treated as keywords (forced keywords, 22.8% of tokens, reported) | Required for exact recovery |
+| Contractions | `'t 's 've 're 'll 'm 'd` copied as is; the preceding word is drawn from the valid hosts of that contraction | Prevents broken forms such as "aren of" |
+| Yes/No table | 20 auxiliaries (am, is, are, was, were, do, does, did, have, has, had, can, could, will, would, shall, should, may, might, must); used only if the message contains "?" | Standard English list |
+| Pronoun table | Subject (i, you, we, he, she, they), object (me, you, us, him, her, them), possessive (my, your, our, his, her, their, mine, yours, ours, theirs); pairs i↔you, my↔your, etc.; the identifier carries only presence, case and a consistency bit | Follows the paper; the genuine pronoun is not transmitted |
+| Cryptography | Argon2id + AES-256-CTR, as in the proposed scheme; identifier sent in clear, as in the paper | Fair comparison |
 
 **Note on A3.** Firza & Barmawi's Table 1 shows alternative keywords that are semantically related to the real
 keyword (a decoy keeps the topic). Our A3 draws the decoy keyword set from another conversation of the public list,
