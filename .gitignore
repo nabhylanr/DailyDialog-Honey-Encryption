@@ -33,3 +33,9 @@ lora_adapters/
 .vscode/
 .idea/
 .DS_Store
+
+# B1 large caches (regenerable with scripts/run_b1.sh)
+outputs/b1/**/progress.jsonl
+outputs/b1/**/structures.jsonl
+outputs/b1/**/contexts_train_v2_k5.jsonl
+outputs/b1/**/cand_features.*

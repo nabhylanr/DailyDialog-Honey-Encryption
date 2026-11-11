@@ -1,0 +1,22 @@
+[   0.2 min] 322 dialogs, 10 turns, K = 5, device cuda -> C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\t10
+[   0.2 min] train contexts from C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\contexts_train_v2_k5.jsonl (8779 dialogs)
+[   2.7 min] structures 50/322
+[   5.0 min] structures 100/322
+[   7.3 min] structures 150/322
+[   9.3 min] structures 200/322
+[  11.5 min] structures 250/322
+[  13.3 min] structures 300/322
+[  14.2 min] evaluated structures done
+[  20.2 min] dialogs 25/322
+[  26.6 min] dialogs 50/322
+[  32.4 min] dialogs 75/322
+[  38.7 min] dialogs 100/322
+[  44.2 min] dialogs 125/322
+[  50.9 min] dialogs 150/322
+[  57.2 min] dialogs 175/322
+[  62.5 min] dialogs 200/322
+[  68.8 min] dialogs 225/322
+[  74.3 min] dialogs 250/322
+[  79.3 min] dialogs 275/322
+[  85.7 min] dialogs 300/322
+[  91.0 min] done; round trip exact on 3220 messages; outputs in C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\t10

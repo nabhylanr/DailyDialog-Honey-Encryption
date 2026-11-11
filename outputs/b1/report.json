@@ -1,0 +1,93 @@
+{
+  "config": {
+    "turns": 8,
+    "out": null,
+    "out_root": "C:\\Users\\s2\\Documents\\honey-encryption\\DailyDialog-Honey-Encryption\\outputs\\b1",
+    "n_keys": 100,
+    "k": 5,
+    "seed": 42,
+    "mlm": "google/electra-base-generator",
+    "keybert": "all-MiniLM-L6-v2",
+    "batch": 256,
+    "train_limit": null,
+    "limit": null,
+    "smoke": null,
+    "stub": false,
+    "device": null,
+    "C": 9056,
+    "kdf": {
+      "time_cost": 3,
+      "memory_cost": 65536,
+      "parallelism": 4
+    },
+    "aes": "AES-256-CTR, 16-byte nonce, no MAC",
+    "wrong_keys": "uniform 32-byte keys from random.Random(sha256(seed|dialog|'wrong-keys'))",
+    "correct_key": "Argon2id(random 16-char password, random 16-byte salt)"
+  },
+  "decoy": [
+    {
+      "variant": "B1",
+      "messages": 3824,
+      "non_normalized_pct": 0.0,
+      "empty_pct": 0.0,
+      "unk_pct": 0.0,
+      "rejectable_pct": 0.0,
+      "dialog_rejectable_pct": 0.0,
+      "decoy_tokens_mean": 14.731171548117155
+    }
+  ],
+  "diagnostics": {
+    "tokens": 56332,
+    "messages": 3824,
+    "forced_keyword_pct_of_tokens": 22.78456294823546,
+    "forced_keyword_pct_of_non_keybert_tokens": 26.449738284630918,
+    "messages_with_forced_pct": 88.8336820083682,
+    "keybert_keyword_pct": 13.857132713200313,
+    "keyword_pct_total": 36.641695661435776,
+    "role_pct": {
+      "kw": 36.641695661435776,
+      "gen": 45.46794006958745,
+      "pron": 10.706170560249946,
+      "c": 6.628559255840375,
+      "yn": 0.5556344528864589
+    },
+    "yes_no_messages_pct": 8.185146443514645,
+    "pronouns": 6031,
+    "pronoun_consistency_1_pct": 28.13795390482507,
+    "pronoun_case_pct": {
+      "subject": 71.24854916265959,
+      "possessive": 13.579837506217874,
+      "object": 15.171613331122533
+    },
+    "clitics": 1867,
+    "messages_with_clitic_pct": 38.25836820083682,
+    "clitic_hosts": 1867,
+    "clitic_hosts_forced_pct": 7.820032137118372,
+    "train_forced_keyword_pct": 22.99158579728019,
+    "message_bytes": {
+      "mean": 61.16919456066945,
+      "p50": 52.0,
+      "p95": 124.84999999999991,
+      "min": 21,
+      "max": 366,
+      "ours_fixed": 144,
+      "share_above_ours_pct": 2.8242677824267783
+    },
+    "context_header_bytes": 20,
+    "length_leak_spearman_bytes_vs_words": 0.9799904206104755,
+    "anonymity_set": {
+      "train_messages": 68452,
+      "median": 0.0,
+      "unique_in_train_pct": 64.93200836820083,
+      "le_10_pct": 81.85146443514645
+    },
+    "context_list": {
+      "size": 9056,
+      "train_dialogs": 8779,
+      "evaluated_dialogs": 478,
+      "evaluated_context_size_mean": 36.49372384937239
+    },
+    "round_trip_exact_messages": 3824
+  },
+  "minutes": 186.61145129166545
+}

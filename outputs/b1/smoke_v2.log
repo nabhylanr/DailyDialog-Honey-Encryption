@@ -1,0 +1,255 @@
+[   0.2 min] 5 dialogs, 8 turns, K = 5, device cuda -> C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\smoke
+[   0.2 min] train contexts from C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\k_calibration\contexts_train_v2_k5_500.jsonl (500 dialogs)
+[   0.3 min] evaluated structures done
+
+=== test-00651  context |38|  round trip: True
+--- turn 1  roles Kggs0ggKg  forced [6]  bytes 40
+  plaintext  : honey, do you have a second?
+  correct key: honey, do you have a second?
+  wrong key 1: straight ahead as we set that style "
+  wrong key 2: dancing and singing you say " oh.
+  wrong key 3: , of course we will go searching?
+--- turn 2  roles KKgs0Kgs0KggKggccgq0Kg  forced [0, 1, 4, 7]  bytes 71
+  plaintext  : sure! are you okay? you seem a bit worried. what's on your mind?
+  correct key: sure! are you okay? you seem a bit worried. what's on your mind?
+  wrong key 1: straight straight is he about as he pants? that plumber of who's following her is?
+  wrong key 2: song happy, we happy and she that i loved it. let's be ours good "
+  wrong key 3: , journalists? you see is she there when we think that that's really my something!
+--- turn 3  roles s0KgKg  forced [1]  bytes 33
+  plaintext  : we need to talk.
+  correct key: we need to talk.
+  wrong key 1: you down the invitation.
+  wrong key 2: you listen too.!
+  wrong key 3: i call your net:
+--- turn 4  roles Kggg  forced []  bytes 28
+  plaintext  : okay...
+  correct key: okay...
+  wrong key 1: which i won?
+  wrong key 2: good for me "
+  wrong key 3: different of people!
+--- turn 5  roles s0ccgKKgKgs0Ks0KggKKgg  forced [5, 7, 12, 16]  bytes 73
+  plaintext  : i've been thinking, and well, i think we need to start seeing other people.
+  correct key: i've been thinking, and well, i think we need to start seeing other people.
+  wrong key 1: they've decided what about them? did they pull she fashionable clothing to wear about time?
+  wrong key 2: you've agreed. rest, happy for she that they requested you go dancing say hello!
+  wrong key 3: you've seen mike things which irritates, you irritates i got this is quite knowledgeable here?
+--- turn 6  roles Kgggs0ggs0ccgq0Kggggs0gKKKggs0ccKKggccs0g  forced [0, 12, 19, 20, 28]  bytes 105
+  plaintext  : what? why? i mean, we've had our ups and downs, and we have the occasional disagreement, but we're happy together, aren't we?
+  correct key: what? why? i mean, we've had our ups and downs, and we have the occasional disagreement, but we're happy together, aren't we?
+  wrong key 1: boxers. i love you guys. we've gotten yours walking and we can walk you, which walking nobody does when they're pants fashionable-don't we-
+  wrong key 2: rest and rest as we go until you've found mine band. thank everyone, you are cheers year good luck and they're making remembering memories hasn't he.
+  wrong key 3: welcome, welcome, i understand. they've kept mine knowledgeable, so, do i say crackers totally then. because they're irritates keys, shouldn't i-
+--- turn 7  roles gccKKgs0ccgKKgKggccgo0ggcco0gs0ggs0KgKgKgggs1gggKgs1ggKgKggKgKgg  forced [3, 4, 11, 30, 32, 34, 47]  bytes 166
+  plaintext  : that's just it, i'm not happy anymore, tim. it's not you, it's me. i know that i can be hard to deal with, and you are a great guy! you are the type of guy that any woman would kill for!
+  correct key: that's just it, i'm not happy anymore, tim. it's not you, it's me. i know that i can be hard to deal with, and you are a great guy! you are the type of guy that any woman would kill for!
+  wrong key 1: she's down legs when i'm pushing someone down their legs, he's holding me. that's him! she never told she what they got. really? no, i mean old school fashioned, i know exactly what people walking with their jeans and pants do "
+  wrong key 2: he's thanks yes and i'm wondering what thanks and cheers? it's only me, it's you that i can get you dancing, first. rest the case, you know, yes yes yes you always can. yes yes, well yes, always have "
+  wrong key 3: here's a something. i'm this is what we got because that's who you say there's him, you see. we fooled that net and break up that net you had been hacked into because you used your computers for speaking in the basic languages very well.
+--- turn 8  roles ggggs1Kgs1ccKggo1Ks0ccKg  forced [10, 14, 18]  bytes 66
+  plaintext  : so, what are you saying? you're breaking up with me because i'm perfect?
+  correct key: so, what are you saying? you're breaking up with me because i'm perfect?
+  wrong key 1: i know how old you then, you're! what were you about i'm just?
+  wrong key 2: " when we show you many, you're say no. you always i'm..
+  wrong key 3: i know you have you computers but you're being like for me security i'm being!
+
+=== test-00121  context |45|  round trip: True
+--- turn 1  roles KgKs0ccggKgKgggg  forced [2, 8]  bytes 57
+  plaintext  : hello! tomorrow i'm going to need a wake-up call.
+  correct key: hello! tomorrow i'm going to need a wake-up call.
+  wrong key 1: excellent and stiff i'm a sort of " giving a look up:
+  wrong key 2: also i understand i'm sure i may be what i can do >
+  wrong key 3: finds i abstain i'm sorry, sworn after dinner and no remorse.
+--- turn 2  roles KgKgKKKs0go0g  forced [0, 2, 4, 6]  bytes 53
+  plaintext  : not a problem. what time shall we call you?
+  correct key: not a problem. what time shall we call you?
+  wrong key 1: of his performance were scared words of we like her "
+  wrong key 2: read a check up or want allowed she read her.
+  wrong key 3: big will finally be improved like finds she got him.
+--- turn 3  roles s0KKgKggKgo1KKgKKKgggKKg  forced [1, 2, 7, 10, 13, 14, 15, 19, 20]  bytes 92
+  plaintext  : i always hit the snooze button, so give me two calls, one at 7 and another at 7 fifteen.
+  correct key: i always hit the snooze button, so give me two calls, one at 7 and another at 7 fifteen.
+  wrong key 1: she scared performance, scared, scary performance, her stiff scared and kindly giving stiff in her mouth of words "
+  wrong key 2: i need help with check, she also makes her video allowed but may here help with my screen allowed videos!
+  wrong key 3: we dumped episode of marry, but abstain with him need episode about dumped doing feels more akin an indulge friend.
+--- turn 4  roles gccgq0Kgs0ccKo1KKKKKKKg  forced [10, 12, 13, 14, 15, 16, 17, 18]  bytes 76
+  plaintext  : it'll be our pleasure. we'll call you at 7 and then at 7 fifteen.
+  correct key: it'll be our pleasure. we'll call you at 7 and then at 7 fifteen.
+  wrong key 1: she'll be our kindly; he'll performance her of words excellent of performance of giving.
+  wrong key 2: we'll see my check and we'll understand her check understand books this help allowed weird.
+  wrong key 3: you'll enjoy my freedom but we'll appreciates him episode next not proud helped not headspace:
+--- turn 5  roles KgKKgKgKKgKKKs1Kgg  forced [0, 3, 5, 7, 8, 10, 12, 14]  bytes 77
+  plaintext  : oops, cancel that. change the second call to 7 thirty will you, please?
+  correct key: oops, cancel that. change the second call to 7 thirty will you, please?
+  wrong key 1: words great performance scared, giving you words stiff. excellent words excellent he scared it?
+  wrong key 2: check out weird may. video. video read is allowed only only you read video "
+  wrong key 3: big brother proud helped the feels you marry happy that episode drastically doing you finally together?
+--- turn 6  roles gKKKgKKs1go0gKgg  forced [2, 3, 5, 6, 11]  bytes 63
+  plaintext  : no sooner said than done. can i help you with anything else?
+  correct key: no sooner said than done. can i help you with anything else?
+  wrong key 1: without words words giving the words stiff he made her get scared off!
+  wrong key 2: you may here what are also weird i saw them in video clips!
+  wrong key 3: everyone appreciates wants gratitude for doing come i owe them this big deal,
+--- turn 7  roles KggccKgKggKg  forced [0, 5, 7]  bytes 49
+  plaintext  : no, that's about it for now. thanks.
+  correct key: no, that's about it for now. thanks.
+  wrong key 1: of course there's stiff-stiff and strong performance:
+  wrong key 2: help! who's here i want what to need-
+  wrong key 3: sunday. he's finds himself how he and why:
+--- turn 8  roles KgKgggKKg  forced [0, 2]  bytes 46
+  plaintext  : okay, sir. have a pleasant evening.
+  correct key: okay, sir. have a pleasant evening.
+  wrong key 1: words of giving to god were kindly scared?
+  wrong key 2: may we want this, but also may:
+  wrong key 3: why his boyfriend, when you come appreciates!
+
+=== test-00023  context |21|  round trip: True
+--- turn 1  roles s0KgggKKg  forced [1]  bytes 42
+  plaintext  : i really need to start eating healthier.
+  correct key: i really need to start eating healthier.
+  wrong key 1: she benefit d, but oh heavy-
+  wrong key 2: they depends, their decisions depends depends.
+  wrong key 3: we then took a few ages cooking!
+--- turn 2  roles s0KggKKKg  forced [1, 5, 6]  bytes 44
+  plaintext  : i have to start eating better too.
+  correct key: i have to start eating better too.
+  wrong key 1: we its our full schedule lunch office!
+  wrong key 2: she depends today and depends tonight depends:
+  wrong key 3: we study more what food long did:
+--- turn 3  roles gggKgs1KKg  forced [6]  bytes 44
+  plaintext  : what kind of food do you usually eat?
+  correct key: what kind of food do you usually eat?
+  wrong key 1: 5 pm, 5am and you heard benefit "
+  wrong key 2: so, that depends upon she tonight tonight:
+  wrong key 3: you have to study for you long head?
+--- turn 4  roles s1Kq0ggKKKgKggKg  forced [1, 5, 6, 12]  bytes 63
+  plaintext  : i try my best to eat only fruits, vegetables, and chicken.
+  correct key: i try my best to eat only fruits, vegetables, and chicken.
+  wrong key 1: i, theirs and $45 insurance its to see here for lunch.
+  wrong key 2: she free her today. tonight free free. depends about tomorrow free tomorrow
+  wrong key 3: i school our kids hate school hated stay schools hate school, california.
+--- turn 5  roles YgKKgs1Kg  forced [2, 3]  bytes 42
+  plaintext  : is that really all that you eat?
+  correct key: is that really all that you eat?
+  wrong key 1: is it everyday 5am tells you so:
+  wrong key 2: might he tonight tonight might she tonight-
+  wrong key 3: may you before really change you mind >
+--- turn 6  roles gccKgg  forced []  bytes 29
+  plaintext  : that's basically it.
+  correct key: that's basically it.
+  wrong key 1: he's wanted to!
+  wrong key 2: it's tonight tonight:
+  wrong key 3: that's so cute!
+--- turn 7  roles Kgs0KgKgKg  forced [0, 3, 5]  bytes 46
+  plaintext  : how do you stick to only those foods?
+  correct key: how do you stick to only those foods?
+  wrong key 1: see if we apply for government help got?
+  wrong key 2: tonight when she depends. free, free "
+  wrong key 3: french is you chef? after four ages?
+--- turn 8  roles KgKgKggggo0g  forced [0]  bytes 49
+  plaintext  : actually, fruits and veggies are really good for you.
+  correct key: actually, fruits and veggies are really good for you.
+  wrong key 1: report of benefits for judy, not to blame her:
+  wrong key 2: tonight for free, free will have come to us "
+  wrong key 3: hated that there the cook would have been for her "
+
+=== test-00786  context |42|  round trip: True
+--- turn 1  roles Kgggs0Kq0KKg  forced [0, 5]  bytes 49
+  plaintext  : well, how did you enjoy your seaside trip?
+  correct key: well, how did you enjoy your seaside trip?
+  wrong key 1: party is always where i party your come come:
+  wrong key 2: public and private, he kept her today wow!
+  wrong key 3: nephew, how do you parents ours mum eyes.
+--- turn 2  roles ggKg  forced []  bytes 28
+  plaintext  : it was funny.
+  correct key: it was funny.
+  wrong key 1: and a party?
+  wrong key 2: that worked well!
+  wrong key 3: not good though?
+--- turn 3  roles Ko0KKggs0g  forced [2, 3]  bytes 42
+  plaintext  : tell me about it, will you?
+  correct key: tell me about it, will you?
+  wrong key 1: shame me shame party! should i.
+  wrong key 2: yes her public wow! am i "
+  wrong key 3: right you oh does he? he!
+--- turn 4  roles Kgs0KggKKq0gKgggggggKgg  forced [0, 7, 10, 18]  bytes 79
+  plaintext  : well, we drove through the valley on our way there in the morning. it was a magnificent sight.
+  correct key: well, we drove through the valley on our way there in the morning. it was a magnificent sight.
+  wrong key 1: party party you shame the parties party party their people shame their party, their parties have not come out!
+  wrong key 2: few were they driving with the ball but our target range was very low, and we set traps early (
+  wrong key 3: in reality he eyes the universe like baby our mother right away in front to our mother! yes please-
+--- turn 5  roles Ys1KggKKgKg  forced [2, 5]  bytes 49
+  plaintext  : did you stop at the big waterfall for pictures?
+  correct key: did you stop at the big waterfall for pictures?
+  wrong key 1: have i shame you? shame shame to come-
+  wrong key 2: might they ball the parking fees few $5.
+  wrong key 3: should he and he? oh than not excited-
+--- turn 6  roles Kgs0KccKgKKgKggs0KggKggKgggKgKggs0KKgKgggg  forced [0, 3, 8, 9, 11, 15, 18, 25, 31, 32, 34]  bytes 135
+  plaintext  : sure, we wouldn't miss it for anything. after that, we took a short cut to the park. there was very little traffic, so we got there in less than an hour.
+  correct key: sure, we wouldn't miss it for anything. after that, we took a short cut to the park. there was very little traffic, so we got there in less than an hour.
+  wrong key 1: come see she come't shame her come come to party see her he party and they come into he party. he can shame his party. if he party party and party party party vote.
+  wrong key 2: how could he wow't but i unfortunately vary as to which player he play is the terrible one. correct. not. wow!.. but we fees kept coming, and we paid!
+  wrong key 3: comparing, he comparing't just a mum. my mum is a i true to happy grandchild with my children that do you resemble my shy, will you children true, excited, and proud!
+--- turn 7  roles s1gKKgKgs1gKgg  forced [3, 5, 9]  bytes 54
+  plaintext  : you were lucky then. what did you do after that?
+  correct key: you were lucky then. what did you do after that?
+  wrong key 1: she would come come the party, she should come again;
+  wrong key 2: he sent congratulations 78, thousands. he will play well?
+  wrong key 3: he keeps comparing right the look that he gets excited about:
+--- turn 8  roles s0KggKggKgKggggggKgKKgq0KKg  forced [1, 9, 18, 19, 22]  bytes 95
+  plaintext  : we went for a swim in the sea. that was the best part of the day. just look at my nice tan.
+  correct key: we went for a swim in the sea. that was the best part of the day. just look at my nice tan.
+  wrong key 1: we party. you come in the shame, shame shame. i say in your shame our party come into his shame shame.
+  wrong key 2: they slicing up so much of our club (driving), they only got the 5-driving join in our wow game.
+  wrong key 3: you than not, in fact, excited, than are they excited? but it does give a in to yours oh just?
+
+=== test-00287  context |21|  round trip: True
+--- turn 1  roles gccKgKKg  forced [3, 5]  bytes 38
+  plaintext  : it's such a nice day.
+  correct key: it's such a nice day.
+  wrong key 1: it's about telling everyone the truth
+  wrong key 2: what's!-in how.
+  wrong key 3: that's rose. right a?
+--- turn 2  roles Kgggg  forced []  bytes 30
+  plaintext  : yes, it is.
+  correct key: yes, it is.
+  wrong key 1: chosen for your choosing:
+  wrong key 2: have you done something?
+  wrong key 3: headache: a nightmare:
+--- turn 3  roles gggggKKg  forced []  bytes 40
+  plaintext  : it looks like it may rain soon.
+  correct key: it looks like it may rain soon.
+  wrong key 1: the next few days get there going "
+  wrong key 2: it can only wonder. what how-
+  wrong key 3: but that would keep his market fourth "
+--- turn 4  roles Kggs0gggKg  forced [0]  bytes 42
+  plaintext  : yes, and i hope that it does.
+  correct key: yes, and i hope that it does.
+  wrong key 1: days were where i was going, going,
+  wrong key 2: hello there! she says she is in "
+  wrong key 3: property, to you. to our right.
+--- turn 5  roles KKgg  forced [0, 1]  bytes 30
+  plaintext  : why is that?
+  correct key: why is that?
+  wrong key 1: been five months!
+  wrong key 2: same hello folks!
+  wrong key 3: . serves purpose!
+--- turn 6  roles s0KKgKKgKg  forced [1, 2, 5]  bytes 48
+  plaintext  : i really love how rain clears the air.
+  correct key: i really love how rain clears the air.
+  wrong key 1: he the five is just there for going.
+  wrong key 2: we zhang yes i keep hi with life?
+  wrong key 3: he fastest of people says does the news!
+--- turn 7  roles o0KgKKKgKggKg  forced [1, 3, 4, 5, 7]  bytes 57
+  plaintext  : me too. it always smells so fresh after it rains.
+  correct key: me too. it always smells so fresh after it rains.
+  wrong key 1: her chosen is alone this. and going through their reunions!
+  wrong key 2: her the little lin pretty going so what looks exactly same?
+  wrong key 3: them at a government says rose to december, saying yes?
+--- turn 8  roles Kggs0ggKKKgKg  forced [0, 6, 8]  bytes 55
+  plaintext  : yes, but i love the night air after it rains.
+  correct key: yes, but i love the night air after it rains.
+  wrong key 1: and the way they will be will four how. yep.
+  wrong key 2: same day that we shared our life hi tao, lin!
+  wrong key 3: property buyers feel they should never make a ending to prices:
+
+smoke test: 5 dialogs, round trip exact on all 40 messages; |C| = 501 (train limited to 500 dialogs, so decoys differ from the full run)

@@ -1,0 +1,295 @@
+C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\.venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\s2\.cache\huggingface\hub\models--google--electra-base-generator. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\.venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\s2\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+[   0.4 min] 5 dialogs, 8 turns -> C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\smoke
+[   0.7 min] train turn 1 done (500 messages)
+[   1.1 min] train turn 2 done (500 messages)
+[   1.4 min] train turn 3 done (460 messages)
+[   1.9 min] train turn 4 done (436 messages)
+[   2.1 min] train turn 5 done (335 messages)
+[   2.6 min] train turn 6 done (296 messages)
+[   2.8 min] train turn 7 done (241 messages)
+[   3.0 min] train turn 8 done (200 messages)
+[   3.1 min] train turn 9 done (152 messages)
+[   3.2 min] train turn 10 done (125 messages)
+[   3.3 min] train turn 11 done (100 messages)
+[   3.4 min] train turn 12 done (81 messages)
+[   3.4 min] train turn 13 done (47 messages)
+[   3.5 min] train turn 14 done (33 messages)
+[   3.5 min] train turn 15 done (23 messages)
+[   3.5 min] train turn 16 done (15 messages)
+[   3.5 min] train turn 17 done (7 messages)
+[   3.5 min] train turn 18 done (6 messages)
+[   3.6 min] train turn 19 done (4 messages)
+[   3.6 min] train turn 20 done (3 messages)
+[   3.6 min] train turn 21 done (2 messages)
+[   3.6 min] train turn 22 done (2 messages)
+[   3.6 min] train turn 23 done (2 messages)
+[   3.6 min] train turn 24 done (2 messages)
+[   3.6 min] train turn 25 done (2 messages)
+[   3.6 min] train turn 26 done (2 messages)
+[   3.6 min] train turn 27 done (2 messages)
+[   3.6 min] train turn 28 done (2 messages)
+[   3.6 min] train turn 29 done (2 messages)
+[   3.6 min] train turn 30 done (1 messages)
+[   3.6 min] train turn 31 done (1 messages)
+[   3.6 min] train contexts written to C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\contexts_train_500.jsonl
+[   3.8 min] evaluated structures done
+
+=== test-00651  context |22|  round trip: True
+--- turn 1  roles Kggp0gggg  forced []  bytes 37
+  plaintext  : honey, do you have a second?
+  correct key: honey, do you have a second?
+  wrong key 1: college taught to me at all sizes "
+  wrong key 2: only yesterday where i got an shot turned
+  wrong key 3: degrees allowed that she'more'but
+--- turn 2  roles Kggp0ggp0gggKgggggq0Kg  forced [0]  bytes 66
+  plaintext  : sure! are you okay? you seem a bit worried. what's on your mind?
+  correct key: sure! are you okay? you seem a bit worried. what's on your mind?
+  wrong key 1: let us think he knew just her father, how tango won all time. love his beautifully jesus
+  wrong key 2: imbalance itself and he started helping them expand away for expanding so that i started finding mine really (
+  wrong key 3: sea has hit him.. you aren of doubt supposed all three. we bring ours water let
+--- turn 3  roles p0ggKg  forced []  bytes 30
+  plaintext  : we need to talk.
+  correct key: we need to talk.
+  wrong key 1: i need black band <
+  wrong key 2: we got them touting.
+  wrong key 3: us into holy sea –
+--- turn 4  roles Kggg  forced []  bytes 28
+  plaintext  : okay...
+  correct key: okay...
+  wrong key 1: dancing does something god
+  wrong key 2: imbalance also grew in
+  wrong key 3: water to continue)
+--- turn 5  roles p0gggKggKgp0Kp0gggKggg  forced [7]  bytes 68
+  plaintext  : i've been thinking, and well, i think we need to start seeing other people.
+  correct key: i've been thinking, and well, i think we need to start seeing other people.
+  wrong key 1: him shared my tender pleasure watching as band taught me beautifully i just liked other favorite things today all
+  wrong key 2: them even and infinite universe, none withstanding down him? i look too of myths it looks it
+  wrong key 3: she made love of heaven what sea transformed how we sea she raised hearts before heaven all water over
+--- turn 6  roles ggggp0ggp0gggq0Kggggp0gggKggp0ggKggKggp0g  forced [12]  bytes 105
+  plaintext  : what? why? i mean, we've had our ups and downs, and we have the occasional disagreement, but we're happy together, aren't we?
+  correct key: what? why? i mean, we've had our ups and downs, and we have the occasional disagreement, but we're happy together, aren't we?
+  wrong key 1: for more depth: them both from her house of the ours ((more!! her room though everything depends was mostly me dancing like music for christmas favorite was by us]
+  wrong key 2: but on mission six we got onto her ground ready making their stuff up like mom threw us all kinds damn physics crap with us trying another lesson of what killer kid gets him ha
+  wrong key 3: thank anyone thanks so them come greet them? tell grandma your minerals know now here gives us all blessings: but he gives her of essential minerals (as heaven bless as i "
+--- turn 7  roles ggggggp0gggKggKgggggp1ggggp0gp0ggp0ggggKgggp1gggKgp1ggggKggKgKgg  forced [34]  bytes 161
+  plaintext  : that's just it, i'm not happy anymore, tim. it's not you, it's me. i know that i can be hard to deal with, and you are a great guy! you are the type of guy that any woman would kill for!
+  correct key: that's just it, i'm not happy anymore, tim. it's not you, it's me. i know that i can be hard to deal with, and you are a great guy! you are the type of guy that any woman would kill for!
+  wrong key 1: no man. like god gave him one bit'music as two dance dance lessons then even showed them every step to get her into we relationship as i could put and as band and other women them learned she too hip at them that my pussy goes beautifully. yes don a don p just
+  wrong key 2: one-page read back let me guess in whatever evidence that it equivocate her for those few days you want them then help her convince me with signs she had the feeling a advancing in all about you; that should really put you off-a long arcs of pure math are all nonsense you
+  wrong key 3: today this place passed not wherever we knew its secrets but even for heaven itself too deeply that saw them'ing-maybe she felt we forgot or me when asked those bad minerals: if about them are some water supposed under them: all they cause heaven have them but after 34 bc {
+--- turn 8  roles ggggp1Kgp1ggKggp0gp0ggKg  forced [10, 18]  bytes 69
+  plaintext  : so, what are you saying? you're breaking up with me because i'm perfect?
+  correct key: so, what are you saying? you're breaking up with me because i'm perfect?
+  wrong key 1: so he almost wanted him tango doing him talking the dancing floor until they insisted he hadn all stopped why
+  wrong key 2: thus he wrote before you particles behind you! all thus said: i planted them not clear evidence for
+  wrong key 3: one woman had let you really let you try new minerals next step her, i turned a 34 thing
+
+=== test-00121  context |23|  round trip: True
+--- turn 1  roles Kggp0ggggggKgggg  forced []  bytes 55
+  plaintext  : hello! tomorrow i'm going to need a wake-up call.
+  correct key: hello! tomorrow i'm going to need a wake-up call.
+  wrong key 1: fruitless but, they were from behind to attack this bush against this monster all
+  wrong key 2: bring tears beneath me after this little morning is in chuck creek every mile <
+  wrong key 3: writing that about he came fresh a long throat ready feel at that end but
+--- turn 2  roles gggggKgp0gp1g  forced []  bytes 44
+  plaintext  : not a problem. what time shall we call you?
+  correct key: not a problem. what time shall we call you?
+  wrong key 1: my gaze focuses against gray mists whereas she considers they are
+  wrong key 2: did someone care someone ever did until they discovered you or
+  wrong key 3: look up!-thank lisa love you how he oh
+--- turn 3  roles p0gKgKggggp0gKgggKgggKKg  forced [2, 15, 19, 20]  bytes 79
+  plaintext  : i always hit the snooze button, so give me two calls, one at 7 and another at 7 fifteen.
+  correct key: i always hit the snooze button, so give me two calls, one at 7 and another at 7 fifteen.
+  wrong key 1: us boys beat with trying without one arm making you smile trying even as much fruitless punishment as even clear trying if
+  wrong key 2: they every night play poor and miserable concerts if they must join or just just ok can put all songs easy over
+  wrong key 3: me the honey eye speech-what much it we am writing and such and heart i just just feel a (
+--- turn 4  roles ggggq0Kgp0gggp1gggggKKg  forced [17, 18]  bytes 68
+  plaintext  : it'll be our pleasure. we'll call you at 7 and then at 7 fifteen.
+  correct key: it'll be our pleasure. we'll call you at 7 and then at 7 fifteen.
+  wrong key 1: we ’ hope it their trying over you for fear in you isn an enemy between which mists talk!
+  wrong key 2: i had friends that ours sure felt her had read though they might tell an old and downloaded achievement that
+  wrong key 3: so with you reading my frustrated news she looked, and you heard these girls to feeling really frustrated called
+--- turn 5  roles KgKggKggKgKKKp1Kgg  forced [0, 5, 8, 10, 12, 14]  bytes 71
+  plaintext  : oops, cancel that. change the second call to 7 thirty will you, please?
+  correct key: oops, cancel that. change the second call to 7 thirty will you, please?
+  wrong key 1: talk of high temperature is bush food time beat bad about bush table i runaround too can
+  wrong key 2: sure the start that gives the children sound songs but learning folk sense her downloaded techniques one
+  wrong key 3: contest two try like all wonderful places an lisa. impossible a willing she confused anyone just
+--- turn 6  roles gKKggggp1gp0gggg  forced [2]  bytes 53
+  plaintext  : no sooner said than done. can i help you with anything else?
+  correct key: no sooner said than done. can i help you with anything else?
+  wrong key 1: my runaround beat. to see how you think you are out loud my
+  wrong key 2: make it dictionary the way of all her friends you like is right that
+  wrong key 3: where confident a great. he and she know i felt her side just
+--- turn 7  roles ggggggggggKg  forced []  bytes 46
+  plaintext  : no, that's about it for now. thanks.
+  correct key: no, that's about it for now. thanks.
+  wrong key 1: one thing is really simple right about being in that table said
+  wrong key 2: what have others really going to consider over doing from listening a
+  wrong key 3: the last 1 of this three four innings turned together fine;
+--- turn 8  roles KgKgggKKg  forced [0, 2]  bytes 45
+  plaintext  : okay, sir. have a pleasant evening.
+  correct key: okay, sir. have a pleasant evening.
+  wrong key 1: talk about clear results have you beat high expectations
+  wrong key 2: run directly through and follow chinese chinese learning!
+  wrong key 3: nothing seems confident he knows their mom disappointed the
+
+=== test-00023  context |13|  round trip: True
+--- turn 1  roles p0ggggKKg  forced []  bytes 39
+  plaintext  : i really need to start eating healthier.
+  correct key: i really need to start eating healthier.
+  wrong key 1: you wouldn — t'let much;
+  wrong key 2: he decided we got real job job in
+  wrong key 3: she could help on your hours shift may
+--- turn 2  roles p0gggKggg  forced []  bytes 37
+  plaintext  : i have to start eating better too.
+  correct key: i have to start eating better too.
+  wrong key 1: them want free air let men roam more
+  wrong key 2: they could talk " how! oh ’
+  wrong key 3: we slept throughout that night that winter where
+--- turn 3  roles gggKgp1gKg  forced []  bytes 41
+  plaintext  : what kind of food do you usually eat?
+  correct key: what kind of food do you usually eat?
+  wrong key 1: to me so let suck them hard again (
+  wrong key 2: my kids. nearly here they having been "
+  wrong key 3: six and a eight help you burn hours)
+--- turn 4  roles p1Kq0ggggKgKggKg  forced [1, 12]  bytes 57
+  plaintext  : i try my best to eat only fruits, vegetables, and chicken.
+  correct key: i try my best to eat only fruits, vegetables, and chicken.
+  wrong key 1: them shanghai his big ass with looks um if imagine like people imagine of
+  wrong key 2: they working their hardest now but neither feel their here are my feel as
+  wrong key 3: i shift ours overnight until they start shift later hours, even better tonight
+--- turn 5  roles Yggggp1Kg  forced []  bytes 37
+  plaintext  : is that really all that you eat?
+  correct key: is that really all that you eat?
+  wrong key 1: should time allow or keep them again or
+  wrong key 2: is everyone in college but they job best
+  wrong key 3: do that before not on you afternoon again
+--- turn 6  roles gggKgg  forced []  bytes 32
+  plaintext  : that's basically it.
+  correct key: that's basically it.
+  wrong key 1: there could few seat consoles if
+  wrong key 2: now they win strong positions back
+  wrong key 3: she ’ had fixed on “
+--- turn 7  roles ggp0KgggKg  forced [3]  bytes 41
+  plaintext  : how do you stick to only those foods?
+  correct key: how do you stick to only those foods?
+  wrong key 1: no thing i modern and contemporary still say \
+  wrong key 2: until now we been one group seeking survival alone
+  wrong key 3: what got him aren today are some better >
+--- turn 8  roles KgKgKggggp0g  forced [0]  bytes 48
+  plaintext  : actually, fruits and veggies are really good for you.
+  correct key: actually, fruits and veggies are really good for you.
+  wrong key 1: feel significantly quieter-originally an alternative, said her >
+  wrong key 2: work or busy as skill sets come forward telling you may
+  wrong key 3: eight; night. night, twelve year til i get
+
+=== test-00786  context |22|  round trip: True
+--- turn 1  roles Kgggp0gq0KKg  forced [0]  bytes 46
+  plaintext  : well, how did you enjoy your seaside trip?
+  correct key: well, how did you enjoy your seaside trip?
+  wrong key 1: pacific, japan has i and yours register pavilion "
+  wrong key 2: memorial fans actually cheered us upon their kickoff bring-
+  wrong key 3: great britain was among us since ours sense clearly all
+--- turn 2  roles ggKg  forced []  bytes 28
+  plaintext  : it was funny.
+  correct key: it was funny.
+  wrong key 1: o – oh god
+  wrong key 2: and to taiwan just
+  wrong key 3: why music singer:
+--- turn 3  roles Kp0ggggp0g  forced []  bytes 37
+  plaintext  : tell me about it, will you?
+  correct key: tell me about it, will you?
+  wrong key 1: white you know and am beyond you o
+  wrong key 2: kickoff us our new version after them)
+  wrong key 3: dictionary you don. nor speak i thought
+--- turn 4  roles ggp0KggKgq0gggggggggKgg  forced [18]  bytes 70
+  plaintext  : well, we drove through the valley on our way there in the morning. it was a magnificent sight.
+  correct key: well, we drove through the valley on our way there in the morning. it was a magnificent sight.
+  wrong key 1: just gave him yeah? those thanks — theirs they went there-'so a long and white thing ”
+  wrong key 2: one pole she buns about fried potato " ours and mine, but none other a'old barbecue bag my
+  wrong key 3: of mine you song often happens through and our voice almost will fade into his singing with us singer jim ha
+--- turn 5  roles Yp1KgggKgKg  forced [2]  bytes 45
+  plaintext  : did you stop at the big waterfall for pictures?
+  correct key: did you stop at the big waterfall for pictures?
+  wrong key 1: have him yeah good on some pacific (oh;
+  wrong key 2: should she sounds very sweet then invited/bring ‘
+  wrong key 3: could i ok out from getting it and the go
+--- turn 6  roles ggp0KggKgggggggp0ggggggKgggggKggp0gggKgggg  forced [34]  bytes 115
+  plaintext  : sure, we wouldn't miss it for anything. after that, we took a short cut to the park. there was very little traffic, so we got there in less than an hour.
+  correct key: sure, we wouldn't miss it for anything. after that, we took a short cut to the park. there was very little traffic, so we got there in less than an hour.
+  wrong key 1: after climbing her building on blue pavilion he passed about the mountain bridge below him so her roof that had the pacific islands topped, would reveal white floor and you would love; oh good-ha _
+  wrong key 2: no one us need. whole salad would work on both a man while he walked walking off shore away during taiwan (yes what what can park and make us all comfortable than taiwan do otherwise here;
+  wrong key 3: still through her pale face, great breasts covered his body where women met them as our lord cried. and did they realize of something important achievement now like her song from pop singer gloria bra lopez,
+--- turn 7  roles p1gKKgggp1gggg  forced [3]  bytes 48
+  plaintext  : you were lucky then. what did you do after that?
+  correct key: you were lucky then. what did you do after that?
+  wrong key 1: her credit register pacific plan offers the her year before payment one
+  wrong key 2: you eat buns barbecue sandwiches instead while you ’ fl crow,
+  wrong key 3: her major characters dictionary essay came upon her first student address]
+--- turn 8  roles p0gggKggKggggggggKggggq0gKg  forced []  bytes 81
+  plaintext  : we went for a swim in the sea. that was the best part of the day. just look at my nice tan.
+  correct key: we went for a swim in the sea. that was the best part of the day. just look at my nice tan.
+  wrong key 1: us the american super white women/pacific star the russian hero her dad uses up pavilion ’ the power after her is yeah fucking
+  wrong key 2: i eat our baked potato. make grill chips just because " fried sauce! chicken sounds bad i love laying my tiny grill'
+  wrong key 3: us members have had singer like chuck sing along when anyone sings they sing them like chuck sounds you get, your love does when
+
+=== test-00287  context |10|  round trip: True
+--- turn 1  roles ggggggKg  forced []  bytes 37
+  plaintext  : it's such a nice day.
+  correct key: it's such a nice day.
+  wrong key 1: the problem arises more effectively through cat cells
+  wrong key 2: once new zealand won and faded away-
+  wrong key 3: (t have 3 days the player.
+--- turn 2  roles Kgggg  forced []  bytes 30
+  plaintext  : yes, it is.
+  correct key: yes, it is.
+  wrong key 1: cat (the kitty/
+  wrong key 2: away from and near-
+  wrong key 3: fun is beyond exciting around
+--- turn 3  roles gggggKKg  forced []  bytes 39
+  plaintext  : it looks like it may rain soon.
+  correct key: it looks like it may rain soon.
+  wrong key 1: what you learn as well broke born so
+  wrong key 2: his left ear exhibits another fonder absence ~
+  wrong key 3: my sound just reminded other old sounds maybe
+--- turn 4  roles gggp0gggKg  forced []  bytes 39
+  plaintext  : yes, and i hope that it does.
+  correct key: yes, and i hope that it does.
+  wrong key 1: now he makes him that kind of peter o
+  wrong key 2: i realized there i really wasted the time-
+  wrong key 3: why? and they was like crazy party about
+--- turn 5  roles Kggg  forced [0]  bytes 28
+  plaintext  : why is that?
+  correct key: why is that?
+  wrong key 1: yesterday didn 2009 said
+  wrong key 2: absence the truth <
+  wrong key 3: where and ever what
+--- turn 6  roles p0gggKggKg  forced []  bytes 41
+  plaintext  : i really love how rain clears the air.
+  correct key: i really love how rain clears the air.
+  wrong key 1: they might sense their must work elsewhere either'
+  wrong key 2: her group also gives trips worth your time thanks
+  wrong key 3: we hit an australian lps world amateur record yesterday
+--- turn 7  roles p0gggKgggggKg  forced [4]  bytes 48
+  plaintext  : me too. it always smells so fresh after it rains.
+  correct key: me too. it always smells so fresh after it rains.
+  wrong key 1: me as one girl mum says the english class that must is
+  wrong key 2: i also knew technology has really defined this when digital has because
+  wrong key 3: him who asked will bring in something good when asked anything though
+--- turn 8  roles gggp0ggKKggKg  forced [6]  bytes 50
+  plaintext  : yes, but i love the night air after it rains.
+  correct key: yes, but i love the night air after it rains.
+  wrong key 1: at their visit we had noticed mum peter is british mum!
+  wrong key 2: and sometimes something we ve recently spent apart has given no'
+  wrong key 3: this up till he brought home fun record music on lps i
+
+smoke test: 5 dialogs, round trip exact on all 40 messages; |C| = 499 (train limited to 500 dialogs, so decoys differ from the full run)
