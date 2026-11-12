@@ -1,0 +1,27 @@
+DTE bits A1 T=1.0 done (1.0 min)
+DTE bits A1 T=0.9 done (1.0 min)
+DTE bits A1 T=0.8 done (1.0 min)
+DTE bits A1 T=0.7 done (1.0 min)
+DTE bits A2 T=1.0 done (1.6 min)
+DTE bits A2 T=0.9 done (1.6 min)
+DTE bits A2 T=0.8 done (1.6 min)
+DTE bits A2 T=0.7 done (1.6 min)
+DTE bits A4 T=1.0 done (3.5 min)
+DTE bits A4 T=0.9 done (3.2 min)
+DTE bits A4 T=0.8 done (3.2 min)
+DTE bits A4 T=0.7 done (3.2 min)
+variant  temperature  real_dialogs  real_bits_per_token  real_bits_per_token_dialog_mean  real_logppl  real_fallback_tokens  decoy_dialogs  decoy_bits_per_token  decoy_bits_per_token_dialog_mean  decoy_logppl  decoy_fallback_tokens  diff_bits_per_token  diff_logppl
+     A1          0.7           466               4.6235                           4.6882        3.054                     0            100                2.2189                            2.2348        2.6406                      0              -2.4046      -0.4134
+     A1          0.8           466               4.3557                           4.4167        3.054                     0            100                2.7959                            2.8113        2.9948                      0              -1.5597      -0.0592
+     A1          0.9           466               4.2119                           4.2715        3.054                     0            100                3.5816                            3.6144        3.5020                      0              -0.6303       0.4481
+     A1          1.0           466               4.1629                           4.2225        3.054                     0            100                4.4937                            4.5280        4.0948                      0               0.3308       1.0408
+     A2          0.7           466               3.9518                           4.0053        3.054                     0            100                1.7436                            1.7827        2.1237                      0              -2.2082      -0.9303
+     A2          0.8           466               3.7280                           3.7784        3.054                     0            100                2.3673                            2.4124        2.5324                      0              -1.3606      -0.5216
+     A2          0.9           466               3.6095                           3.6586        3.054                     0            100                3.2615                            3.2914        3.1024                      0              -0.3481       0.0484
+     A2          1.0           466               3.5729                           3.6221        3.054                     0            100                4.6246                            4.6311        3.9296                      0               1.0517       0.8756
+     A4          0.7           466               3.8992                           3.9522        3.054                     0            100                1.7096                            1.7817        2.1068                      0              -2.1896      -0.9472
+     A4          0.8           466               3.6783                           3.7281        3.054                     0            100                2.3407                            2.4401        2.5334                      0              -1.3377      -0.5206
+     A4          0.9           466               3.5614                           3.6098        3.054                     0            100                3.2493                            3.3107        3.0591                      0              -0.3121       0.0051
+     A4          1.0           466               3.5252                           3.5737        3.054                     0            100                4.7129                            4.7633        3.9921                      0               1.1877       0.9381
+T* (bits/token): {'A1': 0.9655823987016035, 'A2': 0.9248658840125747, 'A4': 0.9208110744154314}  crossing of log-PPL (check): {'A1': 0.8116692663963204, 'A2': 0.8915127496136431, 'A4': 0.8990210279494292}
+done in 25.8 min

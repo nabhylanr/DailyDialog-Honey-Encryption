@@ -1,0 +1,68 @@
+[2026-11-11 21:17:50] start train
+[2026-11-11 21:59:20] done train
+[2026-11-11 21:59:21] start tsel_t100
+[2026-11-11 22:38:35] done tsel_t100
+[2026-11-11 22:38:36] start tsel_t090
+[2026-11-11 23:15:42] done tsel_t090
+[2026-11-11 23:15:42] start tsel_t080
+[2026-11-11 23:51:50] done tsel_t080
+[2026-11-11 23:51:51] start tsel_t070
+[2026-11-12 00:26:38] done tsel_t070
+[2026-11-12 00:26:38] start tsel_select
+[2026-11-12 09:53:46] resume after unexpected shutdown during tsel_select (partial log removed)
+[2026-11-12 09:53:46] skip train (outputs/cord19/runs/lora_r16_lr0.0001/metrics.json exists)
+[2026-11-12 09:53:47] skip tsel_t100 (outputs/cord19/tsel/t100/report.json exists)
+[2026-11-12 09:53:47] skip tsel_t090 (outputs/cord19/tsel/t090/report.json exists)
+[2026-11-12 09:53:47] skip tsel_t080 (outputs/cord19/tsel/t080/report.json exists)
+[2026-11-12 09:53:47] skip tsel_t070 (outputs/cord19/tsel/t070/report.json exists)
+[2026-11-12 09:53:48] start tsel_select
+[2026-11-12 10:19:46] done tsel_select
+[2026-11-12 10:19:47] T* = A1=0.9655823987016035,A2=0.9248658840125747,A4=0.9208110744154314
+[2026-11-12 10:19:47] start capacity_final
+[2026-11-12 10:23:54] done capacity_final
+{
+  "seed_bits": 1024,
+  "b2": 1024,
+  "a1_a2_a4_at_tstar": 1024,
+  "tstar": "A1=0.9655823987016035,A2=0.9248658840125747,A4=0.9208110744154314"
+}
+[2026-11-12 10:23:55] stopped after T* and the seed length (tstar mode)
+[2026-11-12 10:52:14] skip train (outputs/cord19/runs/lora_r16_lr0.0001/metrics.json exists)
+[2026-11-12 10:52:14] skip tsel_t100 (outputs/cord19/tsel/t100/report.json exists)
+[2026-11-12 10:52:14] skip tsel_t090 (outputs/cord19/tsel/t090/report.json exists)
+[2026-11-12 10:52:15] skip tsel_t080 (outputs/cord19/tsel/t080/report.json exists)
+[2026-11-12 10:52:15] skip tsel_t070 (outputs/cord19/tsel/t070/report.json exists)
+[2026-11-12 10:52:15] skip tsel_select (outputs/cord19/tsel/tstar.json exists)
+[2026-11-12 10:52:15] T* = A1=0.9655823987016035,A2=0.9248658840125747,A4=0.9208110744154314
+[2026-11-12 10:52:15] skip capacity_final (outputs/cord19/capacity/final.json exists)
+{
+  "seed_bits": 1024,
+  "b2": 1024,
+  "a1_a2_a4_at_tstar": 1024,
+  "tstar": "A1=0.9655823987016035,A2=0.9248658840125747,A4=0.9208110744154314"
+}
+[2026-11-12 10:52:16] start b2_test
+[2026-11-12 11:35:54] done b2_test
+[2026-11-12 11:35:54] start recovery_A1
+[2026-11-12 12:08:00] done recovery_A1
+[2026-11-12 12:08:00] start recovery_A2
+[2026-11-12 12:36:39] done recovery_A2
+[2026-11-12 12:36:39] start recovery_A4
+[2026-11-12 13:05:56] done recovery_A4
+[2026-11-12 13:05:56] start recovery_B2
+[2026-11-12 13:26:30] done recovery_B2
+[2026-11-12 13:26:30] start decoys_A1
+[2026-11-12 14:29:36] done decoys_A1
+[2026-11-12 14:29:36] start decoys_A2
+[2026-11-12 15:31:25] done decoys_A2
+[2026-11-12 15:31:25] start decoys_A4
+[2026-11-12 16:36:00] done decoys_A4
+[2026-11-12 16:36:00] start decoys_B2
+[2026-11-12 18:19:19] done decoys_B2
+[2026-11-12 18:19:19] start decoys_single_A1
+[2026-11-12 18:37:24] done decoys_single_A1
+[2026-11-12 18:37:24] start decoys_single_B2
+[2026-11-12 19:02:17] done decoys_single_B2
+[2026-11-12 19:02:17] start eval
+[2026-11-12 19:39:50] done eval
+[2026-11-12 19:39:50] all done: outputs/cord19/summary.md

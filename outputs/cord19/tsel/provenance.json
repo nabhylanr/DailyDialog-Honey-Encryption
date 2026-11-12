@@ -1,0 +1,10 @@
+{
+  "note": "tstar.json (written by temperature_decoy.select) does not record its inputs; this file does.",
+  "adapter": "outputs/cord19/runs/lora_r16_lr0.0001",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "real_side": "data/processed/cord19/dialogs_validation.jsonl (466 abstracts, 8 sentences)",
+  "decoys": "outputs/cord19/tsel/t{100,090,080,070}/decoys.jsonl (report.json config.adapter = outputs/cord19/runs/lora_r16_lr0.0001)",
+  "check": {"A1_T1.0_real_bits_per_token_select_csv": 4.1629,
+            "recomputed_with_cord19_adapter": 4.1629,
+            "recomputed_with_dailydialog_adapter_outputs_runs_lora_base_r16_lr0.0001": 5.4648}
+}

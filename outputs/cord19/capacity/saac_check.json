@@ -1,0 +1,290 @@
+{
+  "examples": [
+    {
+      "text": "The assay also detected SARS-CoV-2 South African (Beta, β), Brazilian/Japanese variant P.1 (Gamma, γ), and Californian (Epsilon, ε), variants of concern or interest (VoC).",
+      "n_tokens": 53,
+      "pos": 1,
+      "token": " assay",
+      "context": " The",
+      "rank": 26974,
+      "p_full": 1.2121223445595455e-06,
+      "p_allowed": 1.212170217728559e-06,
+      "truncation_size": 25537,
+      "kept_mass": 0.9930939227978581,
+      "allowed_size": 50253
+    },
+    {
+      "text": "In a panel of 60 low positives with only the N gene detectable at Ct values > 30, the detection rate was 76.7% with PK vs 53.3% without it and the invalid rate fell off from 18.3% to 0%.",
+      "n_tokens": 51,
+      "pos": 6,
+      "token": " positives",
+      "context": " In a panel of 60 low",
+      "rank": 37296,
+      "p_full": 2.0593571705620285e-09,
+      "p_allowed": 2.0593585126197306e-09,
+      "truncation_size": 1253,
+      "kept_mass": 0.9930944127585095,
+      "allowed_size": 50253
+    },
+    {
+      "text": "Main Outcomes and Measures Nationwide changes in the frequency of billing for urgent or emergent vitreoretinal surgical procedures during the COVID-19 pandemic.",
+      "n_tokens": 33,
+      "pos": 17,
+      "token": " vit",
+      "context": " Main Outcomes and Measures Nationwide changes in the frequency of billing for urgent or emergent",
+      "rank": 2875,
+      "p_full": 3.012858417585857e-06,
+      "p_allowed": 3.0128744582470434e-06,
+      "truncation_size": 2804,
+      "kept_mass": 0.993092981669802,
+      "allowed_size": 50253
+    },
+    {
+      "text": "An electronic questionnaire was administered nationally to health educators to assess the effect of the pandemic on their professional responsibilities, the challenges they are facing, and their fears about the future.",
+      "n_tokens": 36,
+      "pos": 5,
+      "token": " nationally",
+      "context": " An electronic questionnaire was administered",
+      "rank": 211,
+      "p_full": 1.9171350042855202e-05,
+      "p_allowed": 1.9171393990175805e-05,
+      "truncation_size": 149,
+      "kept_mass": 0.9931279785959454,
+      "allowed_size": 50253
+    },
+    {
+      "text": "Practical implications: The research suggests that managers can adopt stakeholder engagement, flexible proactiveness and democratic durability as CSR strategic postures in order to integrate CSR practises into the company's DNA and overcome periods of crisis.",
+      "n_tokens": 48,
+      "pos": 21,
+      "token": " durability",
+      "context": " Practical implications: The research suggests that managers can adopt stakeholder engagement, flexible proactiveness and democratic",
+      "rank": 6035,
+      "p_full": 8.10613212550392e-07,
+      "p_allowed": 8.106151573087354e-07,
+      "truncation_size": 3378,
+      "kept_mass": 0.9930926486906881,
+      "allowed_size": 50253
+    },
+    {
+      "text": "In India, country-wide immunization drive was initiated in January 2021.Methods: To assess immune response of health-care-workers to COVISHIELD(n=187) and COVAXIN(n=21), blood samples collected pre-vaccination and 1month-post-1/post-2 dose, administered 28days apart, were tested for IgG-anti-SARS-CoV-2 (ELISA) and neutralizing (Nab, PRNT50) antibodies.",
+      "n_tokens": 105,
+      "pos": 13,
+      "token": " 2021",
+      "context": " In India, country-wide immunization drive was initiated in January",
+      "rank": 338,
+      "p_full": 1.1679698465283728e-05,
+      "p_allowed": 1.1680042026261065e-05,
+      "truncation_size": 228,
+      "kept_mass": 0.9931146324513387,
+      "allowed_size": 50253
+    },
+    {
+      "text": "Based on the recently revealed crystal structures of SARS-CoV-2 Mpro, we herein describe a multi-stage virtual screening protocol including pharmacophore screening, molecular docking and protein-ligand interaction fingerprints (PLIF) post-docking filtration for efficient enrichment of potent SARS-CoV-2 Mpro inhibitors.",
+      "n_tokens": 71,
+      "pos": 16,
+      "token": "pro",
+      "context": " Based on the recently revealed crystal structures of SARS-CoV-2 M",
+      "rank": 13333,
+      "p_full": 4.2184585212896513e-07,
+      "p_allowed": 4.218516547109611e-07,
+      "truncation_size": 7884,
+      "kept_mass": 0.9930936020390122,
+      "allowed_size": 50253
+    },
+    {
+      "text": "In analogy to the cytokine release syndrome (CRS) after CAR-T cell therapy, the therapeutic activity of the IL-6 receptor antibody tocilizumab is investigated in clinical studies.",
+      "n_tokens": 41,
+      "pos": 30,
+      "token": "cil",
+      "context": " In analogy to the cytokine release syndrome (CRS) after CAR-T cell therapy, the therapeutic activity of the IL-6 receptor antibody to",
+      "rank": 19041,
+      "p_full": 3.174116745853805e-07,
+      "p_allowed": 3.174141118841732e-07,
+      "truncation_size": 11299,
+      "kept_mass": 0.993093182100791,
+      "allowed_size": 50253
+    },
+    {
+      "text": "The survey included demographics and measures of experiences of COVID-19 testing, self-isolation, shielding, perceived risk, mental health and indices capturing related psychological responses to the pandemic.",
+      "n_tokens": 39,
+      "pos": 29,
+      "token": " capturing",
+      "context": " The survey included demographics and measures of experiences of COVID-19 testing, self-isolation, shielding, perceived risk, mental health and indices",
+      "rank": 359,
+      "p_full": 8.985039565387089e-06,
+      "p_allowed": 8.98507791377033e-06,
+      "truncation_size": 187,
+      "kept_mass": 0.9931179503192797,
+      "allowed_size": 50253
+    },
+    {
+      "text": "We present an automated general purpose hypothesis generation systems AGATHA-C and AGATHA-GP for COVID-19 research.",
+      "n_tokens": 28,
+      "pos": 9,
+      "token": " AG",
+      "context": " We present an automated general purpose hypothesis generation systems",
+      "rank": 3337,
+      "p_full": 2.0687559658591085e-06,
+      "p_allowed": 2.0688437907632155e-06,
+      "truncation_size": 2890,
+      "kept_mass": 0.9930928494089485,
+      "allowed_size": 50253
+    }
+  ],
+  "tokenization": {
+    "b2_prompt_ids": [
+      50256
+    ],
+    "bos_is_endoftext": true,
+    "examples": [
+      {
+        "source": "cord19",
+        "text": "The assay also detected SARS-CoV-2 South African (Beta, β), Brazilian/Japanese variant P.1 (Gamma, γ), and Californian (Epsilon, ε), variants of concern or interest (VoC).",
+        "first_tokens": [
+          "ĠThe",
+          "Ġassay",
+          "Ġalso",
+          "Ġdetected"
+        ],
+        "first_starts_with_space": true
+      },
+      {
+        "source": "cord19",
+        "text": "In a panel of 60 low positives with only the N gene detectable at Ct values > 30, the detection rate was 76.7% with PK vs 53.3% without it and the invalid rate fell off from 18.3% to 0%.",
+        "first_tokens": [
+          "ĠIn",
+          "Ġa",
+          "Ġpanel",
+          "Ġof"
+        ],
+        "first_starts_with_space": true
+      },
+      {
+        "source": "cord19",
+        "text": "Main Outcomes and Measures Nationwide changes in the frequency of billing for urgent or emergent vitreoretinal surgical procedures during the COVID-19 pandemic.",
+        "first_tokens": [
+          "ĠMain",
+          "ĠOut",
+          "comes",
+          "Ġand"
+        ],
+        "first_starts_with_space": true
+      },
+      {
+        "source": "dailydialog",
+        "text": "Good afternoon Miss, would you be interested in buying more life insurance? You know, you can never get enough.",
+        "first_tokens": [
+          "ĠGood",
+          "Ġafternoon",
+          "ĠMiss",
+          ","
+        ],
+        "first_starts_with_space": true
+      },
+      {
+        "source": "dailydialog",
+        "text": "I think my husband has some.",
+        "first_tokens": [
+          "ĠI",
+          "Ġthink",
+          "Ġmy",
+          "Ġhusband"
+        ],
+        "first_starts_with_space": true
+      },
+      {
+        "source": "dailydialog",
+        "text": "Are you sure he's purchased enough insurance for both of you? If something terrible happened with your husband, and he doesn't have sufficient insurance, my company does have a policy that could cover you and your husband if something happened to either of you.",
+        "first_tokens": [
+          "ĠAre",
+          "Ġyou",
+          "Ġsure",
+          "Ġhe"
+        ],
+        "first_starts_with_space": true
+      }
+    ]
+  },
+  "all_first_tokens_start_with_space": true,
+  "dailydialog_reproduced": {
+    "messages": 212,
+    "in_support": 205,
+    "rejected_pct": 3.301886792452835,
+    "reference": "outputs/runs/eval_b2_saac: 96.7% in support of 212"
+  },
+  "cord19_validation": {
+    "messages": 3728,
+    "rejected": 968,
+    "rejected_pct": 25.9656652360515
+  },
+  "by_position": {
+    "1st": {
+      "messages": 466,
+      "rejected_pct": 31.759656652360512
+    },
+    "2-8": {
+      "messages": 3262,
+      "rejected_pct": 25.137952176578786
+    }
+  },
+  "by_turn": {
+    "1": {
+      "messages": 466,
+      "rejected_pct": 31.759656652360512
+    },
+    "2": {
+      "messages": 466,
+      "rejected_pct": 23.17596566523605
+    },
+    "3": {
+      "messages": 466,
+      "rejected_pct": 25.321888412017167
+    },
+    "4": {
+      "messages": 466,
+      "rejected_pct": 27.253218884120173
+    },
+    "5": {
+      "messages": 466,
+      "rejected_pct": 29.184549356223176
+    },
+    "6": {
+      "messages": 466,
+      "rejected_pct": 24.463519313304722
+    },
+    "7": {
+      "messages": 466,
+      "rejected_pct": 24.678111587982833
+    },
+    "8": {
+      "messages": 466,
+      "rejected_pct": 21.888412017167383
+    }
+  },
+  "by_words": {
+    "8-12": {
+      "messages": 512,
+      "rejected_pct": 15.234375
+    },
+    "13-17": {
+      "messages": 909,
+      "rejected_pct": 22.33223322332233
+    },
+    "18-22": {
+      "messages": 907,
+      "rejected_pct": 25.57883131201764
+    },
+    "23-27": {
+      "messages": 680,
+      "rejected_pct": 29.705882352941178
+    },
+    "28-32": {
+      "messages": 421,
+      "rejected_pct": 35.15439429928741
+    },
+    "33-40": {
+      "messages": 299,
+      "rejected_pct": 35.11705685618729
+    }
+  }
+}

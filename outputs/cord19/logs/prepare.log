@@ -1,0 +1,95 @@
+[17:44:52] filter: 100000 rows read, 9916 kept
+[17:44:58] filter: 200000 rows read, 31383 kept
+[17:45:10] filter: 300000 rows read, 94021 kept
+[17:45:19] filter: 400000 rows read, 138634 kept
+[17:45:28] filter: 500000 rows read, 183527 kept
+[17:45:37] filter: 600000 rows read, 228505 kept
+[17:45:46] filter: 700000 rows read, 272791 kept
+[17:45:55] filter: 800000 rows read, 315959 kept
+[17:46:05] filter: 900000 rows read, 358366 kept
+[17:46:15] filter: 1000000 rows read, 399134 kept
+[17:46:20] filter: 1056660 rows read, 421474 kept
+[17:46:55] filter done: {'rows': 1056660, 'with_abstract': 821121, 'year_ge_2020': 737226, 'covid_mention': 505960, 'english': 497378, 'deduplicated': 421474}
+[17:47:12] split: 500 abstracts examined, 157 eligible
+[17:47:17] split: 1000 abstracts examined, 315 eligible
+[17:47:23] split: 1500 abstracts examined, 467 eligible
+[17:47:28] split: 2000 abstracts examined, 612 eligible
+[17:47:34] split: 2500 abstracts examined, 769 eligible
+[17:47:39] split: 3000 abstracts examined, 920 eligible
+[17:47:45] split: 3500 abstracts examined, 1054 eligible
+[17:47:50] split: 4000 abstracts examined, 1194 eligible
+[17:47:55] split: 4500 abstracts examined, 1337 eligible
+[17:48:01] split: 5000 abstracts examined, 1486 eligible
+[17:48:06] split: 5500 abstracts examined, 1624 eligible
+[17:48:12] split: 6000 abstracts examined, 1783 eligible
+[17:48:17] split: 6500 abstracts examined, 1939 eligible
+[17:48:23] split: 7000 abstracts examined, 2078 eligible
+[17:48:28] split: 7500 abstracts examined, 2224 eligible
+[17:48:34] split: 8000 abstracts examined, 2364 eligible
+[17:48:39] split: 8500 abstracts examined, 2509 eligible
+[17:48:45] split: 9000 abstracts examined, 2650 eligible
+[17:48:51] split: 9500 abstracts examined, 2801 eligible
+[17:48:56] split: 10000 abstracts examined, 2964 eligible
+[17:49:02] split: 10500 abstracts examined, 3127 eligible
+[17:49:07] split: 11000 abstracts examined, 3274 eligible
+[17:49:12] split: 11500 abstracts examined, 3424 eligible
+[17:49:18] split: 12000 abstracts examined, 3560 eligible
+[17:49:23] split: 12500 abstracts examined, 3699 eligible
+[17:49:29] split: 13000 abstracts examined, 3858 eligible
+[17:49:34] split: 13500 abstracts examined, 4005 eligible
+[17:49:39] split: 14000 abstracts examined, 4132 eligible
+[17:49:45] split: 14500 abstracts examined, 4298 eligible
+[17:49:51] split: 15000 abstracts examined, 4455 eligible
+[17:49:56] split: 15500 abstracts examined, 4605 eligible
+[17:50:02] split: 16000 abstracts examined, 4759 eligible
+[17:50:07] split: 16500 abstracts examined, 4894 eligible
+[17:50:13] split: 17000 abstracts examined, 5046 eligible
+[17:50:18] split: 17500 abstracts examined, 5187 eligible
+[17:50:24] split: 18000 abstracts examined, 5347 eligible
+[17:50:29] split: 18500 abstracts examined, 5520 eligible
+[17:50:34] split: 18867 abstracts examined, 5621 eligible
+[17:50:34] split done: {'train': 4213, 'attack_train': 464, 'validation': 466, 'test': 478}
+[17:51:39] graph train done
+[17:51:46] graph attack_train done
+[17:51:53] graph validation done
+[17:52:00] graph test done
+# CORD-19 COVID-19 subset: data report
+
+Source: https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/2022-06-02/metadata.csv (1,648,942,196 bytes, SHA-256 ec2e3c55f698f01f2faa2bf7d80fd72d488bb762270565c9967b54f82bf31ae5).
+
+## Filter
+
+| Step | Abstracts |
+|---|---|
+| rows | 1,056,660 |
+| with_abstract | 821,121 |
+| year_ge_2020 | 737,226 |
+| covid_mention | 505,960 |
+| english | 497,378 |
+| deduplicated | 421,474 |
+
+## Sentences
+
+Abstracts examined (shuffled, seed 42) until the splits were filled: 18,867; eligible (8 consecutive kept sentences): 5,621 (29.8%).
+
+| Sentence outcome (examined abstracts) | Sentences |
+|---|---|
+| kept | 143,987 |
+| boilerplate | 2,276 |
+| control_char | 234 |
+| too_short | 14,624 |
+| too_long | 12,728 |
+| grammar_qwen | 0 |
+| grammar_gpt2 | 0 |
+
+## Splits (8 sentences per abstract)
+
+| Split | Abstracts | Sentences | Words / sentence | Qwen tokens / message | GPT-2 tokens / message |
+|---|---|---|---|---|---|
+| train | 4,213 | 33,704 | 20.6 ± 7.6 (p5 10, median 20, p95 35, max 40) | 30.7 ± 14.1 (p5 13, median 28, p95 56, max 185) | 30.7 ± 12.9 (p5 14, median 29, p95 54, max 194) |
+| attack_train | 464 | 3,712 | 20.6 ± 7.5 (p5 10, median 20, p95 34, max 40) | 30.5 ± 13.5 (p5 14, median 28, p95 56, max 124) | 30.7 ± 12.5 (p5 15, median 29, p95 53, max 120) |
+| validation | 466 | 3,728 | 20.7 ± 7.4 (p5 10, median 20, p95 35, max 40) | 30.8 ± 14.0 (p5 13, median 28, p95 55, max 135) | 31.0 ± 13.0 (p5 14, median 29, p95 54, max 116) |
+| test | 478 | 3,824 | 20.8 ± 7.6 (p5 10, median 20, p95 35, max 40) | 30.7 ± 13.9 (p5 13, median 28, p95 56, max 140) | 30.8 ± 12.7 (p5 14, median 29, p95 54, max 121) |
+
+Single-message test set: 1000 messages (478 first sentences); words / sentence 21.0 ± 7.6 (p5 10, median 20, p95 35, max 40).
+Sentences also in train: attack_train 32, validation 42, test 24.
