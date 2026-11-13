@@ -1,0 +1,14 @@
+{
+  "torch": "1.8.1+cu111",
+  "cuda": "11.1",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "context_tokens": [
+    50256
+  ],
+  "delta": 0.01,
+  "nucleus": 0.9930924954370359,
+  "topk": 50,
+  "precision": 26,
+  "temp": 1.0,
+  "tf32": false
+}

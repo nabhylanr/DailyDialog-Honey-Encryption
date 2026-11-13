@@ -1,0 +1,2005 @@
+{
+ "rows": [
+  {
+   "n_tokens": 19,
+   "off_bits": 176,
+   "n2_bits": 162.53312081234162,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 176,
+   "id": "cnn_dm:1865"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 126,
+   "n2_bits": 114.17583972218699,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 126,
+   "id": "cnn_dm:502"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 112,
+   "n2_bits": 97.60592016286319,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 112,
+   "id": "cnn_dm:4611"
+  },
+  {
+   "n_tokens": 173,
+   "off_bits": 1256,
+   "n2_bits": 1239.3534021242203,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 1256,
+   "id": "drug:1182"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 149,
+   "n2_bits": 131.27503704141782,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 149,
+   "id": "cnn_dm:1461"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 145,
+   "n2_bits": 133.88061346948825,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 145,
+   "id": "cnn_dm:5565"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 165,
+   "n2_bits": 142.0397353450694,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 165,
+   "id": "drug:431"
+  },
+  {
+   "n_tokens": 44,
+   "off_bits": 275,
+   "n2_bits": 257.5202945957185,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 275,
+   "id": "covid_19:986"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 109,
+   "n2_bits": 90.83889403630519,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 109,
+   "id": "cnn_dm:6433"
+  },
+  {
+   "n_tokens": 9,
+   "off_bits": 83,
+   "n2_bits": 63.37282101477649,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 83,
+   "id": "drug:1584"
+  },
+  {
+   "n_tokens": 21,
+   "off_bits": 177,
+   "n2_bits": 160.24689056132183,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 27,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 177,
+   "id": "cnn_dm:1268"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 119,
+   "n2_bits": 102.46855542272215,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 119,
+   "id": "cnn_dm:490"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 156,
+   "n2_bits": 143.00728116141136,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 156,
+   "id": "cnn_dm:897"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 138,
+   "n2_bits": 123.81703309525119,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 138,
+   "id": "cnn_dm:2125"
+  },
+  {
+   "n_tokens": 35,
+   "off_bits": 286,
+   "n2_bits": 267.2046006364262,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 286,
+   "id": "covid_19:379"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 123,
+   "n2_bits": 106.81239627977038,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 123,
+   "id": "cnn_dm:2140"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 126,
+   "n2_bits": 110.8060705542639,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 126,
+   "id": "cnn_dm:4035"
+  },
+  {
+   "n_tokens": 25,
+   "off_bits": 181,
+   "n2_bits": 164.8803259317301,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 181,
+   "id": "cnn_dm:3952"
+  },
+  {
+   "n_tokens": 23,
+   "off_bits": 200,
+   "n2_bits": 176.24313892669716,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 200,
+   "id": "drug:1306"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 111,
+   "n2_bits": 98.14753709750175,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 111,
+   "id": "cnn_dm:4664"
+  },
+  {
+   "n_tokens": 9,
+   "off_bits": 79,
+   "n2_bits": 62.09982690914558,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 28,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 79,
+   "id": "cnn_dm:1665"
+  },
+  {
+   "n_tokens": 24,
+   "off_bits": 211,
+   "n2_bits": 188.9110955390688,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 211,
+   "id": "drug:1512"
+  },
+  {
+   "n_tokens": 23,
+   "off_bits": 177,
+   "n2_bits": 158.5128357643357,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 177,
+   "id": "cnn_dm:3107"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 126,
+   "n2_bits": 109.34135634136828,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 126,
+   "id": "cnn_dm:5152"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 138,
+   "n2_bits": 123.14926319943925,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 138,
+   "id": "cnn_dm:4114"
+  },
+  {
+   "n_tokens": 21,
+   "off_bits": 235,
+   "n2_bits": 214.2335844506697,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 235,
+   "id": "drug:1998"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 143,
+   "n2_bits": 127.72118091424181,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 143,
+   "id": "drug:3280"
+  },
+  {
+   "n_tokens": 37,
+   "off_bits": 259,
+   "n2_bits": 237.15393253962975,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 259,
+   "id": "drug:3021"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 122,
+   "n2_bits": 107.59752491224708,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 122,
+   "id": "cnn_dm:6167"
+  },
+  {
+   "n_tokens": 9,
+   "off_bits": 81,
+   "n2_bits": 60.230109339101546,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 81,
+   "id": "drug:3523"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 211,
+   "n2_bits": 188.28467174927982,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 211,
+   "id": "covid_19:563"
+  },
+  {
+   "n_tokens": 19,
+   "off_bits": 162,
+   "n2_bits": 147.92656080214647,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 162,
+   "id": "cnn_dm:645"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 80,
+   "n2_bits": 65.24084999619208,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 80,
+   "id": "cnn_dm:642"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 188,
+   "n2_bits": 168.26314888881234,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 188,
+   "id": "cnn_dm:327"
+  },
+  {
+   "n_tokens": 7,
+   "off_bits": 85,
+   "n2_bits": 67.43457827915427,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 85,
+   "id": "drug:2639"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 137,
+   "n2_bits": 124.07803963526112,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 137,
+   "id": "cnn_dm:2123"
+  },
+  {
+   "n_tokens": 42,
+   "off_bits": 228,
+   "n2_bits": 210.72588016064856,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 16,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 228,
+   "id": "covid_19:1556"
+  },
+  {
+   "n_tokens": 7,
+   "off_bits": 85,
+   "n2_bits": 67.43457827915427,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 85,
+   "id": "drug:2239"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 85,
+   "n2_bits": 66.70759179564675,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 85,
+   "id": "cnn_dm:775"
+  },
+  {
+   "n_tokens": 19,
+   "off_bits": 156,
+   "n2_bits": 142.3406784591266,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 156,
+   "id": "cnn_dm:2170"
+  },
+  {
+   "n_tokens": 26,
+   "off_bits": 206,
+   "n2_bits": 189.69612744454935,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 206,
+   "id": "cnn_dm:2391"
+  },
+  {
+   "n_tokens": 7,
+   "off_bits": 89,
+   "n2_bits": 66.55643225143058,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 89,
+   "id": "drug:1288"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 110,
+   "n2_bits": 89.16671626143352,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 110,
+   "id": "covid_19:1104"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 148,
+   "n2_bits": 134.69894597129087,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 148,
+   "id": "cnn_dm:990"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 131,
+   "n2_bits": 113.60316491218009,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 131,
+   "id": "cnn_dm:4034"
+  },
+  {
+   "n_tokens": 67,
+   "off_bits": 486,
+   "n2_bits": 463.50199834190926,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 486,
+   "id": "drug:1518"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 170,
+   "n2_bits": 154.30367296203076,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 170,
+   "id": "cnn_dm:463"
+  },
+  {
+   "n_tokens": 6,
+   "off_bits": 89,
+   "n2_bits": 65.23873787837965,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 89,
+   "id": "drug:248"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 115,
+   "n2_bits": 100.2135149713381,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 115,
+   "id": "cnn_dm:2965"
+  },
+  {
+   "n_tokens": 23,
+   "off_bits": 142,
+   "n2_bits": 120.67523572767732,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 142,
+   "id": "covid_19:91"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 101,
+   "n2_bits": 85.0325213841229,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 101,
+   "id": "cnn_dm:6200"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 131,
+   "n2_bits": 115.64884600029791,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 131,
+   "id": "cnn_dm:2950"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 204,
+   "n2_bits": 180.35690773025408,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 204,
+   "id": "covid_19:1574"
+  },
+  {
+   "n_tokens": 21,
+   "off_bits": 190,
+   "n2_bits": 168.3568493225016,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 190,
+   "id": "covid_19:1906"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 116,
+   "n2_bits": 103.91450790178396,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 116,
+   "id": "cnn_dm:1011"
+  },
+  {
+   "n_tokens": 95,
+   "off_bits": 792,
+   "n2_bits": 773.3822428524268,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 792,
+   "id": "drug:2989"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 119,
+   "n2_bits": 99.35509777016841,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 119,
+   "id": "drug:3373"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 119,
+   "n2_bits": 105.81736414369698,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 119,
+   "id": "cnn_dm:384"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 178,
+   "n2_bits": 154.57885888301644,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 178,
+   "id": "covid_19:748"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 173,
+   "n2_bits": 149.17109924016222,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 173,
+   "id": "drug:2322"
+  },
+  {
+   "n_tokens": 42,
+   "off_bits": 292,
+   "n2_bits": 270.1473069595927,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 292,
+   "id": "covid_19:1881"
+  },
+  {
+   "n_tokens": 34,
+   "off_bits": 232,
+   "n2_bits": 210.72298957298062,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 232,
+   "id": "covid_19:1885"
+  },
+  {
+   "n_tokens": 31,
+   "off_bits": 189,
+   "n2_bits": 173.70033568097188,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 189,
+   "id": "cnn_dm:6143"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 118,
+   "n2_bits": 104.60231966993251,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 118,
+   "id": "cnn_dm:5074"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 122,
+   "n2_bits": 115.59366666291453,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 122,
+   "id": "cnn_dm:2443"
+  },
+  {
+   "n_tokens": 27,
+   "off_bits": 266,
+   "n2_bits": 246.15326000977893,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 266,
+   "id": "drug:2454"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 148,
+   "n2_bits": 128.62362347273393,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 148,
+   "id": "drug:1745"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 79,
+   "n2_bits": 64.47764601477547,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 79,
+   "id": "cnn_dm:2120"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 117,
+   "n2_bits": 106.23503797608373,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 117,
+   "id": "cnn_dm:5796"
+  },
+  {
+   "n_tokens": 21,
+   "off_bits": 171,
+   "n2_bits": 157.70810440600735,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 171,
+   "id": "cnn_dm:5655"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 114,
+   "n2_bits": 101.40044294474137,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 114,
+   "id": "cnn_dm:5860"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 96,
+   "n2_bits": 82.42988162545498,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 96,
+   "id": "cnn_dm:1646"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 138,
+   "n2_bits": 122.7756438322267,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 138,
+   "id": "cnn_dm:1327"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 147,
+   "n2_bits": 132.42198111196876,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 147,
+   "id": "cnn_dm:1717"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 177,
+   "n2_bits": 154.94036342226627,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 177,
+   "id": "covid_19:717"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 111,
+   "n2_bits": 98.01741511857199,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 111,
+   "id": "cnn_dm:838"
+  },
+  {
+   "n_tokens": 32,
+   "off_bits": 229,
+   "n2_bits": 211.75501223024776,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 229,
+   "id": "covid_19:9"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 127,
+   "n2_bits": 113.3979828463257,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 127,
+   "id": "cnn_dm:1755"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 147,
+   "n2_bits": 132.19539475054398,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 147,
+   "id": "cnn_dm:3248"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 169,
+   "n2_bits": 153.47891420601582,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 169,
+   "id": "cnn_dm:2255"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 134,
+   "n2_bits": 119.07383133882786,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 134,
+   "id": "cnn_dm:3758"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 193,
+   "n2_bits": 173.5023618687369,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 193,
+   "id": "cnn_dm:2311"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 141,
+   "n2_bits": 125.2034720095985,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 141,
+   "id": "cnn_dm:5354"
+  },
+  {
+   "n_tokens": 103,
+   "off_bits": 694,
+   "n2_bits": 678.0277663475936,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 694,
+   "id": "drug:1390"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 123,
+   "n2_bits": 99.59639712154922,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 123,
+   "id": "drug:1373"
+  },
+  {
+   "n_tokens": 79,
+   "off_bits": 398,
+   "n2_bits": 374.5669398903565,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 398,
+   "id": "covid_19:308"
+  },
+  {
+   "n_tokens": 19,
+   "off_bits": 115,
+   "n2_bits": 99.3009448854782,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 115,
+   "id": "cnn_dm:6124"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 80,
+   "n2_bits": 65.24084999619208,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 80,
+   "id": "cnn_dm:762"
+  },
+  {
+   "n_tokens": 66,
+   "off_bits": 364,
+   "n2_bits": 344.3509101498107,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 364,
+   "id": "covid_19:1742"
+  },
+  {
+   "n_tokens": 53,
+   "off_bits": 354,
+   "n2_bits": 331.5899557635903,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 354,
+   "id": "covid_19:742"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 125,
+   "n2_bits": 113.4011085546449,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 125,
+   "id": "cnn_dm:3646"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 118,
+   "n2_bits": 102.81906467457702,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 118,
+   "id": "cnn_dm:215"
+  },
+  {
+   "n_tokens": 9,
+   "off_bits": 105,
+   "n2_bits": 86.065847285362,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 105,
+   "id": "covid_19:13"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 118,
+   "n2_bits": 108.01847276555281,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 118,
+   "id": "cnn_dm:201"
+  },
+  {
+   "n_tokens": 24,
+   "off_bits": 214,
+   "n2_bits": 191.95518358298432,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 214,
+   "id": "covid_19:1038"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 142,
+   "n2_bits": 130.27687290576932,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 142,
+   "id": "cnn_dm:6248"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 131,
+   "n2_bits": 115.55126908850298,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 131,
+   "id": "cnn_dm:1191"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 144,
+   "n2_bits": 134.4735517311624,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 144,
+   "id": "cnn_dm:5888"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 189,
+   "n2_bits": 174.17216029701785,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 189,
+   "id": "cnn_dm:1771"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 198,
+   "n2_bits": 181.83777706110232,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 198,
+   "id": "cnn_dm:3765"
+  },
+  {
+   "n_tokens": 21,
+   "off_bits": 145,
+   "n2_bits": 130.11374871707858,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 145,
+   "id": "cnn_dm:5966"
+  },
+  {
+   "n_tokens": 31,
+   "off_bits": 282,
+   "n2_bits": 265.8808075726424,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 282,
+   "id": "cnn_dm:1736"
+  },
+  {
+   "n_tokens": 37,
+   "off_bits": 369,
+   "n2_bits": 349.7111392766474,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 369,
+   "id": "drug:2512"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 100,
+   "n2_bits": 81.12238590653442,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 100,
+   "id": "covid_19:213"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 116,
+   "n2_bits": 103.30773209396011,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 116,
+   "id": "cnn_dm:3900"
+  },
+  {
+   "n_tokens": 31,
+   "off_bits": 186,
+   "n2_bits": 163.25970305357941,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 186,
+   "id": "drug:851"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 80,
+   "n2_bits": 65.24084999619208,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 80,
+   "id": "cnn_dm:1033"
+  },
+  {
+   "n_tokens": 46,
+   "off_bits": 369,
+   "n2_bits": 346.3635487988204,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 369,
+   "id": "drug:2683"
+  },
+  {
+   "n_tokens": 55,
+   "off_bits": 302,
+   "n2_bits": 282.77591091803197,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 302,
+   "id": "covid_19:1975"
+  },
+  {
+   "n_tokens": 54,
+   "off_bits": 364,
+   "n2_bits": 341.0515144700844,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 364,
+   "id": "covid_19:953"
+  },
+  {
+   "n_tokens": 36,
+   "off_bits": 278,
+   "n2_bits": 263.4546234462714,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 278,
+   "id": "drug:181"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 119,
+   "n2_bits": 95.26303639212892,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 119,
+   "id": "drug:3485"
+  },
+  {
+   "n_tokens": 41,
+   "off_bits": 259,
+   "n2_bits": 235.25124079785292,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 259,
+   "id": "covid_19:322"
+  },
+  {
+   "n_tokens": 32,
+   "off_bits": 278,
+   "n2_bits": 261.09059570565887,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 278,
+   "id": "drug:2611"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 162,
+   "n2_bits": 147.71537816405043,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 162,
+   "id": "cnn_dm:6219"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 122,
+   "n2_bits": 106.22002168472136,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 122,
+   "id": "cnn_dm:2490"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 148,
+   "n2_bits": 134.63087172745236,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 17,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 148,
+   "id": "cnn_dm:967"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 156,
+   "n2_bits": 140.69764728737027,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 156,
+   "id": "cnn_dm:4331"
+  },
+  {
+   "n_tokens": 26,
+   "off_bits": 214,
+   "n2_bits": 199.87665624766214,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 214,
+   "id": "cnn_dm:2720"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 122,
+   "n2_bits": 104.65249456156744,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 122,
+   "id": "covid_19:502"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 110,
+   "n2_bits": 89.6539272164955,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 110,
+   "id": "drug:1258"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 85,
+   "n2_bits": 69.89455725150265,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 85,
+   "id": "cnn_dm:1134"
+  },
+  {
+   "n_tokens": 8,
+   "off_bits": 107,
+   "n2_bits": 87.86395041804826,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 107,
+   "id": "drug:2601"
+  },
+  {
+   "n_tokens": 36,
+   "off_bits": 272,
+   "n2_bits": 250.23625552856493,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 272,
+   "id": "cnn_dm:3004"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 104,
+   "n2_bits": 91.56670040395875,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 104,
+   "id": "cnn_dm:2832"
+  },
+  {
+   "n_tokens": 25,
+   "off_bits": 194,
+   "n2_bits": 179.17180126928224,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 15,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 194,
+   "id": "cnn_dm:22"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 149,
+   "n2_bits": 130.7154453440785,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 149,
+   "id": "cnn_dm:1051"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 153,
+   "n2_bits": 141.91293003825376,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 153,
+   "id": "drug:1"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 110,
+   "n2_bits": 96.95339141144268,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 110,
+   "id": "cnn_dm:3796"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 156,
+   "n2_bits": 135.58027939111162,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 156,
+   "id": "covid_19:123"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 191,
+   "n2_bits": 167.84147251474405,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 191,
+   "id": "drug:3482"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 121,
+   "n2_bits": 105.61828852615827,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 121,
+   "id": "cnn_dm:1034"
+  },
+  {
+   "n_tokens": 11,
+   "off_bits": 120,
+   "n2_bits": 98.64422701764624,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 120,
+   "id": "drug:3914"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 207,
+   "n2_bits": 183.3712873963077,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 207,
+   "id": "covid_19:1820"
+  },
+  {
+   "n_tokens": 33,
+   "off_bits": 202,
+   "n2_bits": 188.69960389052903,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 202,
+   "id": "cnn_dm:100"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 244,
+   "n2_bits": 227.86671010667123,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 244,
+   "id": "cnn_dm:3301"
+  },
+  {
+   "n_tokens": 32,
+   "off_bits": 234,
+   "n2_bits": 213.0445932539351,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 234,
+   "id": "drug:891"
+  },
+  {
+   "n_tokens": 11,
+   "off_bits": 95,
+   "n2_bits": 74.79088795919279,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 95,
+   "id": "drug:1806"
+  },
+  {
+   "n_tokens": 25,
+   "off_bits": 187,
+   "n2_bits": 163.1127166661945,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 187,
+   "id": "covid_19:1735"
+  },
+  {
+   "n_tokens": 19,
+   "off_bits": 184,
+   "n2_bits": 177.04550054889705,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 184,
+   "id": "cnn_dm:487"
+  },
+  {
+   "n_tokens": 36,
+   "off_bits": 293,
+   "n2_bits": 269.66192616882154,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 293,
+   "id": "covid_19:1746"
+  },
+  {
+   "n_tokens": 8,
+   "off_bits": 95,
+   "n2_bits": 74.58830606181209,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 95,
+   "id": "drug:1033"
+  },
+  {
+   "n_tokens": 11,
+   "off_bits": 113,
+   "n2_bits": 95.68702725589947,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 113,
+   "id": "cnn_dm:1626"
+  },
+  {
+   "n_tokens": 28,
+   "off_bits": 199,
+   "n2_bits": 181.78229213074883,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 199,
+   "id": "drug:790"
+  },
+  {
+   "n_tokens": 159,
+   "off_bits": 1142,
+   "n2_bits": 1123.7058346056615,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 1142,
+   "id": "drug:1167"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 141,
+   "n2_bits": 122.60626219947153,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 141,
+   "id": "cnn_dm:3852"
+  },
+  {
+   "n_tokens": 6,
+   "off_bits": 52,
+   "n2_bits": 27.6275552533898,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 52,
+   "id": "drug:2916"
+  },
+  {
+   "n_tokens": 25,
+   "off_bits": 194,
+   "n2_bits": 179.50095134982712,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 194,
+   "id": "cnn_dm:45"
+  },
+  {
+   "n_tokens": 36,
+   "off_bits": 231,
+   "n2_bits": 208.12606087991617,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 231,
+   "id": "covid_19:1693"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 189,
+   "n2_bits": 171.7958151418884,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 189,
+   "id": "cnn_dm:3483"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 112,
+   "n2_bits": 88.84054379707686,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 112,
+   "id": "drug:2314"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 159,
+   "n2_bits": 136.30851743305084,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 18,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 159,
+   "id": "covid_19:1166"
+  },
+  {
+   "n_tokens": 6,
+   "off_bits": 73,
+   "n2_bits": 52.19181387808885,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 73,
+   "id": "drug:2915"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 115,
+   "n2_bits": 99.39568639253957,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 115,
+   "id": "cnn_dm:4250"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 120,
+   "n2_bits": 106.78516062393828,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 120,
+   "id": "cnn_dm:4348"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 81,
+   "n2_bits": 60.163621985515874,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 81,
+   "id": "drug:1139"
+  },
+  {
+   "n_tokens": 8,
+   "off_bits": 87,
+   "n2_bits": 67.6139791214755,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 87,
+   "id": "drug:2577"
+  },
+  {
+   "n_tokens": 31,
+   "off_bits": 250,
+   "n2_bits": 226.78927658945622,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 250,
+   "id": "drug:644"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 144,
+   "n2_bits": 128.7650788704109,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 144,
+   "id": "cnn_dm:5533"
+  },
+  {
+   "n_tokens": 14,
+   "off_bits": 142,
+   "n2_bits": 124.91819025958011,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 28,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 142,
+   "id": "cnn_dm:1625"
+  },
+  {
+   "n_tokens": 7,
+   "off_bits": 68,
+   "n2_bits": 60.47156190651094,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 68,
+   "id": "cnn_dm:832"
+  },
+  {
+   "n_tokens": 21,
+   "off_bits": 149,
+   "n2_bits": 125.14620367610769,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 149,
+   "id": "covid_19:249"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 91,
+   "n2_bits": 78.40758100106677,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 91,
+   "id": "cnn_dm:4196"
+  },
+  {
+   "n_tokens": 26,
+   "off_bits": 291,
+   "n2_bits": 268.9517760658696,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 291,
+   "id": "drug:3676"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 159,
+   "n2_bits": 142.93595937997497,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 159,
+   "id": "cnn_dm:1691"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 94,
+   "n2_bits": 70.95807142297053,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 94,
+   "id": "drug:2180"
+  },
+  {
+   "n_tokens": 55,
+   "off_bits": 317,
+   "n2_bits": 296.83265624495243,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 317,
+   "id": "covid_19:1303"
+  },
+  {
+   "n_tokens": 18,
+   "off_bits": 164,
+   "n2_bits": 142.2951492150337,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 164,
+   "id": "cnn_dm:1896"
+  },
+  {
+   "n_tokens": 13,
+   "off_bits": 117,
+   "n2_bits": 99.76822359098696,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 117,
+   "id": "cnn_dm:5924"
+  },
+  {
+   "n_tokens": 23,
+   "off_bits": 204,
+   "n2_bits": 179.72588413227504,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 204,
+   "id": "drug:1236"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 110,
+   "n2_bits": 99.2436326562065,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 110,
+   "id": "cnn_dm:6238"
+  },
+  {
+   "n_tokens": 49,
+   "off_bits": 268,
+   "n2_bits": 244.4783861881956,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 268,
+   "id": "covid_19:371"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 135,
+   "n2_bits": 117.83180314340643,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 135,
+   "id": "cnn_dm:6231"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 105,
+   "n2_bits": 88.01439223298348,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 105,
+   "id": "cnn_dm:5544"
+  },
+  {
+   "n_tokens": 83,
+   "off_bits": 576,
+   "n2_bits": 555.4710311493714,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 576,
+   "id": "drug:2495"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 108,
+   "n2_bits": 90.50775591394768,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 108,
+   "id": "cnn_dm:1748"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 147,
+   "n2_bits": 129.37384960680356,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 19,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 147,
+   "id": "cnn_dm:5631"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 123,
+   "n2_bits": 111.26710016961215,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 123,
+   "id": "cnn_dm:1963"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 186,
+   "n2_bits": 165.0681084849125,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 186,
+   "id": "drug:824"
+  },
+  {
+   "n_tokens": 6,
+   "off_bits": 69,
+   "n2_bits": 49.88116419904554,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 69,
+   "id": "drug:1764"
+  },
+  {
+   "n_tokens": 11,
+   "off_bits": 95,
+   "n2_bits": 78.43039785866631,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 95,
+   "id": "cnn_dm:937"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 118,
+   "n2_bits": 103.80785828040507,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 118,
+   "id": "cnn_dm:5637"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 144,
+   "n2_bits": 126.25143299566662,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 144,
+   "id": "cnn_dm:2171"
+  },
+  {
+   "n_tokens": 33,
+   "off_bits": 202,
+   "n2_bits": 184.28299891553024,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 202,
+   "id": "cnn_dm:3263"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 103,
+   "n2_bits": 89.22779434879567,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 103,
+   "id": "cnn_dm:1553"
+  },
+  {
+   "n_tokens": 8,
+   "off_bits": 76,
+   "n2_bits": 59.27472248622507,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 76,
+   "id": "drug:1021"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 137,
+   "n2_bits": 122.4301723944177,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 137,
+   "id": "cnn_dm:669"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 143,
+   "n2_bits": 127.53427312015538,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 143,
+   "id": "cnn_dm:6298"
+  },
+  {
+   "n_tokens": 20,
+   "off_bits": 193,
+   "n2_bits": 177.4627325433471,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 193,
+   "id": "cnn_dm:1132"
+  },
+  {
+   "n_tokens": 36,
+   "off_bits": 192,
+   "n2_bits": 168.77986632282364,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 20,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 192,
+   "id": "covid_19:1419"
+  },
+  {
+   "n_tokens": 22,
+   "off_bits": 186,
+   "n2_bits": 163.5414950068107,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 25,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 186,
+   "id": "covid_19:1059"
+  },
+  {
+   "n_tokens": 6,
+   "off_bits": 82,
+   "n2_bits": 67.0076386818555,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 82,
+   "id": "drug:2755"
+  },
+  {
+   "n_tokens": 30,
+   "off_bits": 272,
+   "n2_bits": 248.9558583680482,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 21,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 272,
+   "id": "covid_19:1344"
+  },
+  {
+   "n_tokens": 12,
+   "off_bits": 131,
+   "n2_bits": 111.83807639056204,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 24,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 131,
+   "id": "cnn_dm:1817"
+  },
+  {
+   "n_tokens": 17,
+   "off_bits": 162,
+   "n2_bits": 145.7779909516139,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 162,
+   "id": "cnn_dm:2124"
+  },
+  {
+   "n_tokens": 10,
+   "off_bits": 105,
+   "n2_bits": 90.24258916937697,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 105,
+   "id": "cnn_dm:5403"
+  },
+  {
+   "n_tokens": 15,
+   "off_bits": 116,
+   "n2_bits": 102.42898551893222,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 116,
+   "id": "cnn_dm:6113"
+  },
+  {
+   "n_tokens": 11,
+   "off_bits": 127,
+   "n2_bits": 108.35997881319736,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 23,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 127,
+   "id": "drug:1647"
+  },
+  {
+   "n_tokens": 24,
+   "off_bits": 162,
+   "n2_bits": 140.54850120236006,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 18,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 162,
+   "id": "covid_19:1642"
+  },
+  {
+   "n_tokens": 16,
+   "off_bits": 136,
+   "n2_bits": 117.10360037564305,
+   "off_in_n2_interval": false,
+   "prefix_off_vs_n2L": 22,
+   "n3_equals_off": true,
+   "prefix_off_vs_n3": 136,
+   "id": "cnn_dm:5484"
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,112 @@
+decodeA 0/200 0.3 min
+decodeA 10/200 3.5 min
+decodeA 20/200 6.8 min
+decodeA 30/200 10.0 min
+decodeA 40/200 13.3 min
+decodeA 50/200 16.5 min
+decodeA 60/200 20.1 min
+decodeA 70/200 23.6 min
+decodeA 80/200 27.5 min
+decodeA 90/200 31.5 min
+decodeA 100/200 35.4 min
+decodeA 110/200 38.9 min
+decodeA 120/200 42.2 min
+decodeA 130/200 45.5 min
+decodeA 140/200 48.9 min
+decodeA 150/200 51.9 min
+decodeA 160/200 55.2 min
+decodeA 170/200 58.3 min
+decodeA 180/200 62.0 min
+decodeA 190/200 65.1 min
+done decodeA in 68.5 min
+encodeAll drug 0 0.0 min
+encodeAll drug 500 3.1 min
+encodeAll drug 1000 6.7 min
+encodeAll drug 1500 11.0 min
+encodeAll drug 2000 15.3 min
+encodeAll drug 2500 19.5 min
+encodeAll drug 3000 23.3 min
+encodeAll drug 3500 27.3 min
+encodeAll cnn_dm 0 30.4 min
+encodeAll cnn_dm 500 33.0 min
+encodeAll cnn_dm 1000 35.8 min
+encodeAll cnn_dm 1500 38.3 min
+encodeAll cnn_dm 2000 41.2 min
+encodeAll cnn_dm 2500 43.9 min
+encodeAll cnn_dm 3000 46.7 min
+encodeAll cnn_dm 3500 49.4 min
+encodeAll cnn_dm 4000 52.3 min
+encodeAll cnn_dm 4500 55.2 min
+encodeAll cnn_dm 5000 58.0 min
+encodeAll cnn_dm 5500 60.7 min
+encodeAll cnn_dm 6000 63.5 min
+encodeAll covid_19 0 65.8 min
+encodeAll covid_19 500 70.5 min
+encodeAll covid_19 1000 75.2 min
+encodeAll covid_19 1500 79.7 min
+done encodeAll in 84.4 min
+decoysB 0/12409 0.1 min
+decoysB 200/12409 6.3 min
+decoysB 400/12409 11.8 min
+decoysB 600/12409 17.8 min
+decoysB 800/12409 22.9 min
+decoysB 1000/12409 28.4 min
+decoysB 1200/12409 33.8 min
+decoysB 1400/12409 38.5 min
+decoysB 1600/12409 43.1 min
+decoysB 1800/12409 48.4 min
+decoysB 2000/12409 53.1 min
+decoysB 2200/12409 58.4 min
+decoysB 2400/12409 63.8 min
+decoysB 2600/12409 69.9 min
+decoysB 2800/12409 74.9 min
+decoysB 3000/12409 80.3 min
+decoysB 3200/12409 85.6 min
+decoysB 3400/12409 90.5 min
+decoysB 3600/12409 96.1 min
+decoysB 3800/12409 101.3 min
+decoysB 4000/12409 107.0 min
+decoysB 4200/12409 112.1 min
+decoysB 4400/12409 117.6 min
+decoysB 4600/12409 122.0 min
+decoysB 4800/12409 127.4 min
+decoysB 5000/12409 132.2 min
+decoysB 5200/12409 137.7 min
+decoysB 5400/12409 143.7 min
+decoysB 5600/12409 149.3 min
+decoysB 5800/12409 154.0 min
+decoysB 6000/12409 159.6 min
+decoysB 6200/12409 164.7 min
+decoysB 6400/12409 169.4 min
+decoysB 6600/12409 175.8 min
+decoysB 6800/12409 181.1 min
+decoysB 7000/12409 186.0 min
+decoysB 7200/12409 191.0 min
+decoysB 7400/12409 195.9 min
+decoysB 7600/12409 201.7 min
+decoysB 7800/12409 207.3 min
+decoysB 8000/12409 212.9 min
+decoysB 8200/12409 218.4 min
+decoysB 8400/12409 223.6 min
+decoysB 8600/12409 229.6 min
+decoysB 8800/12409 235.6 min
+decoysB 9000/12409 240.9 min
+decoysB 9200/12409 245.8 min
+decoysB 9400/12409 250.8 min
+decoysB 9600/12409 256.4 min
+decoysB 9800/12409 261.9 min
+decoysB 10000/12409 267.0 min
+decoysB 10200/12409 272.5 min
+decoysB 10400/12409 278.1 min
+decoysB 10600/12409 283.5 min
+decoysB 10800/12409 288.2 min
+decoysB 11000/12409 293.4 min
+decoysB 11200/12409 298.5 min
+decoysB 11400/12409 303.7 min
+decoysB 11600/12409 309.2 min
+decoysB 11800/12409 314.7 min
+decoysB 12000/12409 320.5 min
+decoysB 12200/12409 325.1 min
+decoysB 12400/12409 330.4 min
+done decoysB in 330.7 min
+done scoreReal in 6.4 min

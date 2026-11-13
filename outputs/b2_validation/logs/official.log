@@ -1,0 +1,131 @@
+{'torch': '1.8.1+cu111', 'cuda': '11.1', 'gpu': 'NVIDIA GeForce RTX 3060', 'context_tokens': [50256], 'delta': 0.01, 'nucleus': 0.9930924954370359, 'topk': 50, 'precision': 26, 'temp': 1.0, 'tf32': False}
+decode_A.jsonl 0/200 0.1 min
+decode_A.jsonl 50/200 3.9 min
+decode_A.jsonl 100/200 9.3 min
+decode_A.jsonl 150/200 14.4 min
+done decodeA
+encode drug 0/3972 0.0 min
+encode drug 200/3972 10.9 min
+encode drug 400/3972 21.8 min
+encode drug 600/3972 32.4 min
+encode drug 800/3972 43.2 min
+encode drug 1000/3972 54.1 min
+encode drug 1200/3972 65.0 min
+encode drug 1400/3972 76.6 min
+encode drug 1600/3972 88.4 min
+encode drug 1800/3972 101.0 min
+encode drug 2000/3972 111.9 min
+encode drug 2200/3972 122.1 min
+encode drug 2400/3972 133.4 min
+encode drug 2600/3972 143.0 min
+encode drug 2800/3972 150.6 min
+encode drug 3000/3972 157.2 min
+encode drug 3200/3972 164.7 min
+encode drug 3400/3972 173.1 min
+encode drug 3600/3972 180.2 min
+encode drug 3800/3972 187.0 min
+encode cnn_dm 0/6437 193.7 min
+encode cnn_dm 200/6437 197.5 min
+encode cnn_dm 400/6437 201.7 min
+encode cnn_dm 600/6437 205.8 min
+encode cnn_dm 800/6437 209.9 min
+encode cnn_dm 1000/6437 213.9 min
+encode cnn_dm 1200/6437 217.3 min
+encode cnn_dm 1400/6437 221.7 min
+encode cnn_dm 1600/6437 225.8 min
+encode cnn_dm 1800/6437 229.7 min
+encode cnn_dm 2000/6437 233.8 min
+encode cnn_dm 2200/6437 237.9 min
+encode cnn_dm 2400/6437 241.5 min
+encode cnn_dm 2600/6437 245.3 min
+encode cnn_dm 2800/6437 249.3 min
+encode cnn_dm 3000/6437 252.9 min
+encode cnn_dm 3200/6437 256.6 min
+encode cnn_dm 3400/6437 260.3 min
+encode cnn_dm 3600/6437 264.2 min
+encode cnn_dm 3800/6437 267.9 min
+encode cnn_dm 4000/6437 271.8 min
+encode cnn_dm 4200/6437 275.6 min
+encode cnn_dm 4400/6437 279.3 min
+encode cnn_dm 4600/6437 282.9 min
+encode cnn_dm 4800/6437 286.8 min
+encode cnn_dm 5000/6437 290.5 min
+encode cnn_dm 5200/6437 294.4 min
+encode cnn_dm 5400/6437 298.4 min
+encode cnn_dm 5600/6437 302.1 min
+encode cnn_dm 5800/6437 306.1 min
+encode cnn_dm 6000/6437 310.1 min
+encode cnn_dm 6200/6437 313.9 min
+encode cnn_dm 6400/6437 317.6 min
+encode covid_19 0/2000 318.3 min
+encode covid_19 200/2000 325.0 min
+encode covid_19 400/2000 331.7 min
+encode covid_19 600/2000 338.0 min
+encode covid_19 800/2000 344.8 min
+encode covid_19 1000/2000 350.9 min
+encode covid_19 1200/2000 357.3 min
+encode covid_19 1400/2000 363.8 min
+encode covid_19 1600/2000 370.0 min
+encode covid_19 1800/2000 376.6 min
+done encode
+decode_B.jsonl 0/3000 0.1 min
+decode_B.jsonl 50/3000 3.8 min
+decode_B.jsonl 100/3000 7.3 min
+decode_B.jsonl 150/3000 10.9 min
+decode_B.jsonl 200/3000 14.6 min
+decode_B.jsonl 250/3000 18.4 min
+decode_B.jsonl 300/3000 22.0 min
+decode_B.jsonl 350/3000 25.6 min
+decode_B.jsonl 400/3000 29.2 min
+decode_B.jsonl 450/3000 33.0 min
+decode_B.jsonl 500/3000 36.6 min
+decode_B.jsonl 550/3000 40.2 min
+decode_B.jsonl 600/3000 43.9 min
+decode_B.jsonl 650/3000 47.4 min
+decode_B.jsonl 700/3000 51.1 min
+decode_B.jsonl 750/3000 54.6 min
+decode_B.jsonl 800/3000 58.1 min
+decode_B.jsonl 850/3000 61.6 min
+decode_B.jsonl 900/3000 65.4 min
+decode_B.jsonl 950/3000 69.0 min
+decode_B.jsonl 1000/3000 72.6 min
+decode_B.jsonl 1050/3000 76.3 min
+decode_B.jsonl 1100/3000 80.0 min
+decode_B.jsonl 1150/3000 83.8 min
+decode_B.jsonl 1200/3000 87.5 min
+decode_B.jsonl 1250/3000 91.4 min
+decode_B.jsonl 1300/3000 95.0 min
+decode_B.jsonl 1350/3000 98.5 min
+decode_B.jsonl 1400/3000 102.2 min
+decode_B.jsonl 1450/3000 105.6 min
+decode_B.jsonl 1500/3000 109.1 min
+decode_B.jsonl 1550/3000 112.6 min
+decode_B.jsonl 1600/3000 116.2 min
+decode_B.jsonl 1650/3000 119.9 min
+decode_B.jsonl 1700/3000 123.6 min
+decode_B.jsonl 1750/3000 127.0 min
+decode_B.jsonl 1800/3000 130.2 min
+decode_B.jsonl 1850/3000 133.2 min
+decode_B.jsonl 1900/3000 136.3 min
+decode_B.jsonl 1950/3000 139.4 min
+decode_B.jsonl 2000/3000 142.5 min
+decode_B.jsonl 2050/3000 145.5 min
+decode_B.jsonl 2100/3000 148.6 min
+decode_B.jsonl 2150/3000 151.6 min
+decode_B.jsonl 2200/3000 154.8 min
+decode_B.jsonl 2250/3000 157.8 min
+decode_B.jsonl 2300/3000 160.9 min
+decode_B.jsonl 2350/3000 163.8 min
+decode_B.jsonl 2400/3000 167.0 min
+decode_B.jsonl 2450/3000 169.9 min
+decode_B.jsonl 2500/3000 173.0 min
+decode_B.jsonl 2550/3000 176.0 min
+decode_B.jsonl 2600/3000 179.1 min
+decode_B.jsonl 2650/3000 182.2 min
+decode_B.jsonl 2700/3000 185.3 min
+decode_B.jsonl 2750/3000 188.3 min
+decode_B.jsonl 2800/3000 191.4 min
+decode_B.jsonl 2850/3000 194.5 min
+decode_B.jsonl 2900/3000 197.5 min
+decode_B.jsonl 2950/3000 200.7 min
+done decodeB
