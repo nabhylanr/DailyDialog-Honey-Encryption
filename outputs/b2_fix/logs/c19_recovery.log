@@ -1,0 +1,37 @@
+sequences done (19.3 min)
+single messages done (21.7 min)
+{
+ "scheme": "B2",
+ "config": {
+  "model": "gpt2-medium",
+  "adapter": null,
+  "saac_delta": 0.01,
+  "seed_bits": 1024,
+  "temperature": 1.0
+ },
+ "seed": 42,
+ "parts": {
+  "sequence": {
+   "messages": 800,
+   "encoded": 610,
+   "exact_recovery_pct": 100.0,
+   "rejected_out_of_support": 190,
+   "rejected_out_of_support_pct": 23.75,
+   "capacity_overflow": 0
+  },
+  "single": {
+   "messages": 100,
+   "encoded": 65,
+   "exact_recovery_pct": 100.0,
+   "rejected_out_of_support": 35,
+   "rejected_out_of_support_pct": 35.0,
+   "capacity_overflow": 0
+  }
+ },
+ "cross_process": {
+  "sequences": 20,
+  "identical": 20,
+  "identical_pct": 100.0
+ },
+ "minutes": 23.42965245000014
+}

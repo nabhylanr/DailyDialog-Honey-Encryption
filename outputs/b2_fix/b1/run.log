@@ -1,0 +1,18 @@
+[2026-11-10 20:55:33] start tests
+[2026-11-10 20:55:42] done tests
+[2026-11-10 20:55:42] start calibrate_k
+[2026-11-10 21:18:17] done calibrate_k
+[2026-11-10 21:18:17] chosen K = 5
+[2026-11-10 21:18:17] start smoke (K = 5)
+[2026-11-10 21:19:34] done smoke: smoke test: 5 dialogs, round trip exact on all 40 messages; |C| = 501 (train limited to 500 dialogs, so decoys differ from the full run)
+[2026-11-10 21:19:34] start decoys_8
+[2026-11-11 00:26:12] done decoys_8
+[2026-11-11 00:26:12] start decoys_10
+[2026-11-11 01:57:12] done decoys_10
+[2026-11-11 01:57:12] start fed_8
+[2026-11-11 03:28:06] done fed_8
+[2026-11-11 03:28:06] start fed_10
+[2026-11-11 03:50:48] done fed_10
+[2026-11-11 03:50:48] start eval
+[2026-11-11 05:09:36] done eval
+[2026-11-11 05:09:36] all done: outputs/b1/summary.md

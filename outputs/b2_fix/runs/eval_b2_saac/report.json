@@ -1,0 +1,84 @@
+{
+  "config": {
+    "model": "gpt2-medium",
+    "adapter": null,
+    "split": "validation",
+    "n_dialogs": 30,
+    "k": 2,
+    "max_entities": 10,
+    "extractor": "spacy",
+    "dte": {
+      "seed_bits": 256,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256,
+      "saac_delta": 0.01,
+      "saac_topk": 50,
+      "temperature": 1.0
+    },
+    "seed": 42,
+    "n_decoy": 50,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "exact_recovery": [
+    {
+      "variant": "B2",
+      "messages": 190,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 7,
+      "out_of_support_msgs": 6,
+      "dialogs_fully_encoded_pct": 76.667
+    }
+  ],
+  "cross_process_identical": {
+    "B2": 1.0
+  },
+  "capacity": [
+    {
+      "variant": "B2",
+      "mean_bits": 74.728,
+      "p50": 59.156,
+      "p95": 174.3,
+      "max_bits": 356.215,
+      "real_tokens_mean": 14.323,
+      "msg_fit_256_pct": 99.479,
+      "dialog_fit_256_pct": 96.667,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    }
+  ],
+  "saac_support": {
+    "B2": {
+      "messages": 212,
+      "over_max_tokens": 0,
+      "msg_in_support_pct": 96.69811320754717,
+      "dialog_in_support_pct": 80.0
+    }
+  },
+  "decoy": [
+    {
+      "variant": "B2",
+      "messages": 400,
+      "truncated_pct": 40.5,
+      "non_canonical_pct": 42.5,
+      "non_normalized_pct": 8.5,
+      "empty_pct": 0.0,
+      "rejectable_pct": 46.25,
+      "dialog_rejectable_pct": 100.0,
+      "decoy_tokens_mean": 28.365
+    }
+  ],
+  "latency_ms_per_token": [
+    {
+      "variant": "B2",
+      "ms_enc_tok": 26.497,
+      "ms_dec_tok": 25.384
+    }
+  ],
+  "minutes": 11.24634007166654
+}

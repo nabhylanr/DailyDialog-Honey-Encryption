@@ -1,0 +1,41 @@
+B2: 400 new messages (5.0 min)
+B2: 800 new messages (9.9 min)
+B2: 1200 new messages (14.7 min)
+B2: 1600 new messages (19.4 min)
+B2: 2000 new messages (24.2 min)
+B2: 2400 new messages (29.0 min)
+B2: 2800 new messages (34.1 min)
+B2: 3200 new messages (39.3 min)
+B2: 3600 new messages (44.2 min)
+{
+ "model": "gpt2-medium",
+ "saac_delta": 0.01,
+ "split": "test",
+ "messages": 3824,
+ "status": {
+  "ok": 2891,
+  "out_of_support": 933
+ },
+ "in_support_pct": 75.60146443514644,
+ "dialog_in_support_pct": 11.506276150627615,
+ "capacity": {
+  "B2": {
+   "messages": 2891,
+   "bits_mean": 167.8412449307835,
+   "bits_sd": 62.8119017463319,
+   "bits_p50": 157.62733767326608,
+   "bits_p95": 282.0400081917387,
+   "bits_p99": 348.76615312148,
+   "bits_max": 617.4001352665846,
+   "need_max": 630.7363758126785,
+   "fit_1024_pct": 100.0,
+   "fit_1536_pct": 100.0,
+   "fit_2048_pct": 100.0,
+   "over_1024": 0,
+   "over_1536": 0,
+   "over_2048": 0
+  }
+ },
+ "smallest_fitting_seed": 1024
+}
+done in 47.0 min

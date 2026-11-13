@@ -1,0 +1,69 @@
+{
+  "config": {
+    "dd8_main": {
+      "model": "gpt2-medium",
+      "adapter": null,
+      "split": "validation",
+      "n_dialogs": 30,
+      "k": 2,
+      "max_entities": 10,
+      "extractor": "spacy",
+      "dte": {
+        "seed_bits": 1024,
+        "precision": 32,
+        "min_range_bits": 16,
+        "max_tokens": 256,
+        "saac_delta": 0.01,
+        "saac_topk": 50,
+        "temperature": 1.0
+      },
+      "seed": 42,
+      "n_decoy": 300,
+      "decoy_turns": 8,
+      "device": "cuda",
+      "torch": "2.8.0+cu126",
+      "gpu": "NVIDIA GeForce RTX 3060"
+    },
+    "dd8_extra": {
+      "model": "gpt2-medium",
+      "adapter": null,
+      "split": "validation",
+      "n_dialogs": 30,
+      "k": 2,
+      "max_entities": 10,
+      "extractor": "spacy",
+      "dte": {
+        "seed_bits": 1024,
+        "precision": 32,
+        "min_range_bits": 16,
+        "max_tokens": 256,
+        "saac_delta": 0.01,
+        "saac_topk": 50,
+        "temperature": 1.0
+      },
+      "seed": 1042,
+      "n_decoy": 178,
+      "decoy_turns": 8,
+      "device": "cuda",
+      "torch": "2.8.0+cu126",
+      "gpu": "NVIDIA GeForce RTX 3060"
+    }
+  },
+  "decoy": [
+    {
+      "variant": "B2",
+      "messages": 3824,
+      "truncated_pct": 17.312,
+      "non_canonical_pct": 25.235,
+      "non_normalized_pct": 15.873,
+      "empty_pct": 0.026,
+      "rejectable_pct": 31.59,
+      "dialog_rejectable_pct": 96.862,
+      "decoy_tokens_mean": 60.266
+    }
+  ],
+  "merged_from": [
+    "dd8_main",
+    "dd8_extra"
+  ]
+}

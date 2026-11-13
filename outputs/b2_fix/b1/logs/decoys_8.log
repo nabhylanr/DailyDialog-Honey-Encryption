@@ -1,0 +1,67 @@
+[   0.2 min] 478 dialogs, 8 turns, K = 5, device cuda -> C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1
+[   8.0 min] train turn 1 done (8779 messages)
+[  19.0 min] train turn 2 done (8779 messages)
+[  27.6 min] train turn 3 done (8343 messages)
+[  38.9 min] train turn 4 done (8005 messages)
+[  47.0 min] train turn 5 done (6428 messages)
+[  54.9 min] train turn 6 done (5703 messages)
+[  60.3 min] train turn 7 done (4791 messages)
+[  65.8 min] train turn 8 done (4173 messages)
+[  69.4 min] train turn 9 done (3361 messages)
+[  72.9 min] train turn 10 done (2838 messages)
+[  74.8 min] train turn 11 done (2077 messages)
+[  76.8 min] train turn 12 done (1745 messages)
+[  78.1 min] train turn 13 done (935 messages)
+[  78.9 min] train turn 14 done (713 messages)
+[  79.4 min] train turn 15 done (498 messages)
+[  79.8 min] train turn 16 done (378 messages)
+[  80.1 min] train turn 17 done (250 messages)
+[  80.2 min] train turn 18 done (176 messages)
+[  80.4 min] train turn 19 done (123 messages)
+[  80.5 min] train turn 20 done (98 messages)
+[  80.6 min] train turn 21 done (67 messages)
+[  80.7 min] train turn 22 done (50 messages)
+[  80.7 min] train turn 23 done (39 messages)
+[  80.8 min] train turn 24 done (28 messages)
+[  80.8 min] train turn 25 done (21 messages)
+[  80.9 min] train turn 26 done (17 messages)
+[  80.9 min] train turn 27 done (10 messages)
+[  80.9 min] train turn 28 done (9 messages)
+[  81.0 min] train turn 29 done (7 messages)
+[  81.0 min] train turn 30 done (3 messages)
+[  81.0 min] train turn 31 done (3 messages)
+[  81.0 min] train turn 32 done (2 messages)
+[  81.0 min] train turn 33 done (1 messages)
+[  81.0 min] train turn 34 done (1 messages)
+[  81.0 min] train turn 35 done (1 messages)
+[  81.0 min] train contexts written to C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1\contexts_train_v2_k5.jsonl
+[  82.8 min] structures 50/478
+[  84.5 min] structures 100/478
+[  86.1 min] structures 150/478
+[  87.4 min] structures 200/478
+[  89.1 min] structures 250/478
+[  90.7 min] structures 300/478
+[  92.3 min] structures 350/478
+[  94.5 min] structures 400/478
+[  96.1 min] structures 450/478
+[  96.9 min] evaluated structures done
+[ 101.5 min] dialogs 25/478
+[ 106.2 min] dialogs 50/478
+[ 111.2 min] dialogs 75/478
+[ 116.0 min] dialogs 100/478
+[ 120.7 min] dialogs 125/478
+[ 125.1 min] dialogs 150/478
+[ 129.7 min] dialogs 175/478
+[ 133.9 min] dialogs 200/478
+[ 138.8 min] dialogs 225/478
+[ 143.4 min] dialogs 250/478
+[ 147.9 min] dialogs 275/478
+[ 152.4 min] dialogs 300/478
+[ 157.1 min] dialogs 325/478
+[ 161.7 min] dialogs 350/478
+[ 167.0 min] dialogs 375/478
+[ 172.6 min] dialogs 400/478
+[ 177.2 min] dialogs 425/478
+[ 181.6 min] dialogs 450/478
+[ 186.0 min] dialogs 475/478
+[ 186.6 min] done; round trip exact on 3824 messages; outputs in C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\outputs\b1

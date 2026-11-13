@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\b2fix_cord19_eval.py", line 113, in <module>
+    main()
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\b2fix_cord19_eval.py", line 107, in main
+    prepare()
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\b2fix_cord19_eval.py", line 74, in prepare
+    row |= {f"{label}_{m}": x for m, x in ce.ppl_stats(ce.nll_per_message(lm, tok, msgs, "cuda")).items()}
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\cord19_eval.py", line 92, in nll_per_message
+    nll = torch.nn.functional.cross_entropy(logits[:, :-1].transpose(1, 2), ids[:, 1:], reduction="none")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\.venv\Lib\site-packages\torch\nn\functional.py", line 3462, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

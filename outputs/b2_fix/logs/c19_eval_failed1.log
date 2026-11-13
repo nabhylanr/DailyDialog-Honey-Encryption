@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\b2fix_cord19_eval.py", line 113, in <module>
+    main()
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\b2fix_cord19_eval.py", line 107, in main
+    prepare()
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\b2fix_cord19_eval.py", line 65, in prepare
+    sets = ce.load_sets()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\s2\Documents\honey-encryption\DailyDialog-Honey-Encryption\scripts\cord19_eval.py", line 66, in load_sets
+    with open(decoy_dir(t, s) / "decoys.jsonl", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\s2\\Documents\\honey-encryption\\DailyDialog-Honey-Encryption\\outputs\\b2_fix\\cord19\\decoys\\A1\\decoys.jsonl'

@@ -1,0 +1,100 @@
+{
+ "qwen": {
+  "model": "Qwen/Qwen2.5-0.5B",
+  "mask_size": 151936,
+  "tokenizer.vocab_size": 151643,
+  "len(tokenizer)": 151665,
+  "all_special_ids": [
+   151643,
+   151644,
+   151645,
+   151646,
+   151647,
+   151648,
+   151649,
+   151650,
+   151651,
+   151652,
+   151653,
+   151654,
+   151655,
+   151656
+  ],
+  "added_ids": [
+   151643,
+   151644,
+   151645,
+   151646,
+   151647,
+   151648,
+   151649,
+   151650,
+   151651,
+   151652,
+   151653,
+   151654,
+   151655,
+   151656,
+   151657,
+   151658,
+   151659,
+   151660,
+   151661,
+   151662,
+   151663,
+   151664
+  ],
+  "body": {
+   "count": 148070,
+   "sha256": "dc316319d59a408b9bc55105073ac58939f7746f27844a6e3e66c901f7af5292",
+   "ids_sha256": "61dafff04b210b9acea386f3f16619f35d5314bb19cef0a73946a1ee13141c94"
+  },
+  "terminal": {
+   "count": 1109,
+   "sha256": "6bf2fab1f5155b677ff1328f4ddc1bece986afe09c785df75e97380ee68abdcf",
+   "ids_sha256": "37b435772646eb1809ba06ed25a2defb60ce2ee93e96c439f04df65503b1fc82"
+  },
+  "first": {
+   "count": 52573,
+   "sha256": "6fa2e2b37e348e1281c0613f3154971fb75aa21f0702d1d604d058cf9ddb7cde",
+   "ids_sha256": "87b71d578fe90f3baefca8067fdd34b6a9fca33022b3b714d5785776c8719088"
+  },
+  "allowed": {
+   "count": 149179,
+   "sha256": "7704104a80e5b1219fb6cbc62d0ed9339aec5ef130a4269640ffdaa317c90690",
+   "ids_sha256": "97572922e750a6f161374633c3265eb263dba4aadc2e91ab835d42c7512f3081"
+  }
+ },
+ "gpt2": {
+  "model": "gpt2-medium",
+  "mask_size": 50257,
+  "tokenizer.vocab_size": 50257,
+  "len(tokenizer)": 50257,
+  "all_special_ids": [
+   50256
+  ],
+  "added_ids": [
+   50256
+  ],
+  "body": {
+   "count": 50252,
+   "sha256": "0a92d8966b3eaf0cb8c8decca9353aa84dd044f56a08f6979b4346fb63ed3e22",
+   "ids_sha256": "8a1c22ae760754d26098d8420fa3a995f640130866e0254e1e44e008d0686842"
+  },
+  "terminal": {
+   "count": 1,
+   "sha256": "e8c4126a620a38779a55fe8efeb27d44e99b27e6ab945eb87f112deb19debf5a",
+   "ids_sha256": "840d60afcf8aeb607ff32e9b4fba7e3132722c2148136c5f4e4816fec59f4ff3"
+  },
+  "first": {
+   "count": 33135,
+   "sha256": "6b414176006e2048f23168f86efe733df9b1762acc44f70692582d1d8e1e8571",
+   "ids_sha256": "68c5c9f17d72043314af8f8d628003641ab9312b3795eabc0cfefa46dd077104"
+  },
+  "allowed": {
+   "count": 50253,
+   "sha256": "a8f420e19947ad9713e43f8720b4d986e38e62d8a98fd126e7e2ba0801f771ef",
+   "ids_sha256": "e831804eeb578a26aa88668ab30b57557b8c79bd055a123609d640a134d96e60"
+  }
+ }
+}

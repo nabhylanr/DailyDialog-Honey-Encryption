@@ -117,7 +117,11 @@ class MessageVocab:
         self.body = np.zeros(size, bool)
         self.terminal = np.zeros(size, bool)
         first = np.zeros(size, bool)
+        # special and added tokens (e.g. GPT-2's <|endoftext|> = 50256, which lies inside tokenizer.vocab_size)
+        special = set(tokenizer.all_special_ids) | set(tokenizer.added_tokens_decoder)
         for i, t in enumerate(tokenizer.convert_ids_to_tokens(list(range(tokenizer.vocab_size)))):
+            if i in special:
+                continue
             b = bytes(byte_of[c] for c in t)
             core = b[:-1] if b.endswith(b"\n") else b
             if any(x in core for x in (b"\n", b"\r", b"\t", b"  ")):
