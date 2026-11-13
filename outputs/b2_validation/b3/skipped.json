@@ -1,0 +1,24 @@
+{
+ "n_per_dataset": 1000,
+ "skipped": {
+  "drug": {
+   "a_unable": 416,
+   "b_roundtrip": 416,
+   "crash": 0,
+   "a_or_b_or_crash": 416
+  },
+  "cnn_dm": {
+   "a_unable": 358,
+   "b_roundtrip": 360,
+   "crash": 2,
+   "a_or_b_or_crash": 360
+  },
+  "covid_19": {
+   "a_unable": 382,
+   "b_roundtrip": 382,
+   "crash": 0,
+   "a_or_b_or_crash": 382
+  }
+ },
+ "kept": 1842
+}
