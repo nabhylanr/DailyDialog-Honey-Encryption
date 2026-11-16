@@ -43,3 +43,5 @@ outputs/b1/**/cand_features.*
 outputs/b2_fix/**/progress.jsonl
 outputs/b2_fix/**/cand_features.*
 outputs/b2_fix/**/contexts_train*.jsonl
+docs/human_eval/*KUNCI*
+Claude outputs/
