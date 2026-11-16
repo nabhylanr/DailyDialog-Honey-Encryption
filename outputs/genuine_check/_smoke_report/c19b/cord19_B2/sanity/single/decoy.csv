@@ -1,0 +1,4 @@
+variant,dialog,turn,status,n_tokens,truncated,non_canonical,non_normalized,empty,rejectable
+B2,0,0,eom,5,False,False,False,False,False
+B2,1,0,eom,8,False,False,True,False,True
+B2,2,0,eom,10,False,False,False,False,False

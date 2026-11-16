@@ -1,0 +1,77 @@
+{
+ "dataset": "dd",
+ "scheme": "A2",
+ "lane": "dd",
+ "config": {
+  "model": "Qwen/Qwen2.5-0.5B",
+  "adapter": "outputs/runs/lora_base_r16_lr0.0001",
+  "split": "test",
+  "n_dialogs": 478,
+  "k": 2,
+  "max_entities": 10,
+  "extractor": "spacy",
+  "dte": {
+   "seed_bits": 1024,
+   "precision": 32,
+   "min_range_bits": 16,
+   "max_tokens": 256,
+   "saac_delta": null,
+   "saac_topk": 50,
+   "temperature": 0.925
+  },
+  "seed": 42,
+  "n_decoy": null,
+  "decoy_turns": null,
+  "device": "cuda",
+  "torch": "2.8.0+cu126",
+  "gpu": "NVIDIA GeForce RTX 3060"
+ },
+ "per_message": false,
+ "limit": null,
+ "recovery": {
+  "dd10": {
+   "encrypted": 3220,
+   "exact": 3220
+  },
+  "dd8": {
+   "encrypted": 3824,
+   "exact": 3824
+  }
+ },
+ "recovery_mismatches": [],
+ "shortcut": {
+  "dialogs": [
+   "test-00651",
+   "test-00023",
+   "test-00786",
+   "test-00287",
+   "test-00246"
+  ],
+  "messages": 40,
+  "identical": true
+ },
+ "sanity": [
+  {
+   "setting": "dd8",
+   "decoy_dir": "outputs\\temperature\\decoys_a\\A2",
+   "seed": 42,
+   "dialogs": 20,
+   "messages": 160,
+   "messages_flags_identical": 160,
+   "all_flags_identical": true,
+   "dialogs_text_identical": 20
+  },
+  {
+   "setting": "dd10",
+   "decoy_dir": "outputs\\temperature\\t10\\decoys_a\\A2",
+   "seed": 42,
+   "dialogs": 20,
+   "messages": 200,
+   "messages_flags_identical": 200,
+   "all_flags_identical": true,
+   "dialogs_text_identical": 20
+  }
+ ],
+ "minutes_encrypt_decrypt": 103.61196210000004,
+ "minutes": 108.13671738000023
+}

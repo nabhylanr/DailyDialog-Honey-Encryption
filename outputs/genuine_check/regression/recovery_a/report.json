@@ -1,0 +1,149 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "adapter": "outputs/runs/lora_base_r16_lr0.0001",
+    "split": "test",
+    "n_dialogs": 5,
+    "k": 2,
+    "max_entities": 10,
+    "extractor": "spacy",
+    "dte": {
+      "seed_bits": 1024,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256,
+      "saac_delta": null,
+      "saac_topk": 50,
+      "temperature": 1.0
+    },
+    "seed": 42,
+    "n_decoy": 50,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "exact_recovery": [
+    {
+      "variant": "A1",
+      "messages": 59,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A2",
+      "messages": 59,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A3",
+      "messages": 59,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    },
+    {
+      "variant": "A4",
+      "messages": 59,
+      "exact_recovery_pct": 100.0,
+      "overflow_msgs": 0,
+      "out_of_support_msgs": 0,
+      "dialogs_fully_encoded_pct": 100.0
+    }
+  ],
+  "cross_process_identical": {
+    "A1": 1.0,
+    "A2": 1.0,
+    "A3": 1.0,
+    "A4": 1.0
+  },
+  "capacity": [
+    {
+      "variant": "A1",
+      "mean_bits": 57.986,
+      "p50": 36.968,
+      "p95": 141.391,
+      "max_bits": 314.372,
+      "real_tokens_mean": 13.797,
+      "msg_fit_256_pct": 96.61,
+      "dialog_fit_256_pct": 80.0,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A2",
+      "mean_bits": 48.229,
+      "p50": 29.085,
+      "p95": 123.704,
+      "max_bits": 286.273,
+      "real_tokens_mean": 13.797,
+      "msg_fit_256_pct": 98.305,
+      "dialog_fit_256_pct": 80.0,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A3",
+      "mean_bits": 57.944,
+      "p50": 36.969,
+      "p95": 141.391,
+      "max_bits": 314.372,
+      "real_tokens_mean": 13.797,
+      "msg_fit_256_pct": 96.61,
+      "dialog_fit_256_pct": 80.0,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    },
+    {
+      "variant": "A4",
+      "mean_bits": 47.824,
+      "p50": 27.725,
+      "p95": 123.673,
+      "max_bits": 283.585,
+      "real_tokens_mean": 13.797,
+      "msg_fit_256_pct": 98.305,
+      "dialog_fit_256_pct": 80.0,
+      "msg_fit_384_pct": 100.0,
+      "dialog_fit_384_pct": 100.0,
+      "msg_fit_512_pct": 100.0,
+      "dialog_fit_512_pct": 100.0
+    }
+  ],
+  "saac_support": {},
+  "decoy": [],
+  "latency_ms_per_token": [
+    {
+      "variant": "A1",
+      "ms_enc_tok": 34.255,
+      "ms_dec_tok": 33.508
+    },
+    {
+      "variant": "A2",
+      "ms_enc_tok": 32.685,
+      "ms_dec_tok": 31.818
+    },
+    {
+      "variant": "A3",
+      "ms_enc_tok": 32.754,
+      "ms_dec_tok": 30.547
+    },
+    {
+      "variant": "A4",
+      "ms_enc_tok": 32.334,
+      "ms_dec_tok": 32.251
+    }
+  ],
+  "minutes": 7.306607088333112
+}

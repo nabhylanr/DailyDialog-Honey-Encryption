@@ -1,0 +1,38 @@
+{
+ "scheme": "B1",
+ "source": "outputs/b1{,/t10}/progress.jsonl candidate 0 (correct key, batch 1)",
+ "decryption_checks": {
+  "dd8": {
+   "dialogs": 478,
+   "messages": 3824,
+   "candidate0_equals_real_b1": 478,
+   "round_trip_messages_true": 3824
+  },
+  "dd10": {
+   "dialogs": 322,
+   "messages": 3220,
+   "candidate0_equals_real_b1": 322,
+   "round_trip_messages_true": 3220
+  }
+ },
+ "sanity": [
+  {
+   "setting": "dd8",
+   "decoy_dir": "outputs\\b1",
+   "dialogs": 20,
+   "messages": 160,
+   "messages_flags_identical": 160,
+   "all_flags_identical": true
+  },
+  {
+   "setting": "dd10",
+   "decoy_dir": "outputs\\b1\\t10",
+   "dialogs": 20,
+   "messages": 200,
+   "messages_flags_identical": 200,
+   "all_flags_identical": true
+  }
+ ],
+ "recovery_mismatches": [],
+ "minutes": 0.006920204999429794
+}

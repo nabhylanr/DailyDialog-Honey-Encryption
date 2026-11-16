@@ -1,0 +1,67 @@
+{
+ "dataset": "cord19",
+ "scheme": "B2",
+ "lane": "c19b",
+ "config": {
+  "model": "gpt2-medium",
+  "adapter": null,
+  "split": "test",
+  "n_dialogs": 478,
+  "k": 2,
+  "max_entities": 10,
+  "extractor": "spacy",
+  "dte": {
+   "seed_bits": 1024,
+   "precision": 32,
+   "min_range_bits": 16,
+   "max_tokens": 256,
+   "saac_delta": 0.01,
+   "saac_topk": 50,
+   "temperature": 1.0
+  },
+  "seed": 42,
+  "n_decoy": null,
+  "decoy_turns": null,
+  "device": "cuda",
+  "torch": "2.8.0+cu126",
+  "gpu": "NVIDIA GeForce RTX 3060"
+ },
+ "per_message": true,
+ "limit": null,
+ "recovery": {
+  "seq8": {
+   "encrypted": 2891,
+   "exact": 2891
+  },
+  "single": {
+   "encrypted": 699,
+   "exact": 699
+  }
+ },
+ "recovery_mismatches": [],
+ "shortcut": null,
+ "sanity": [
+  {
+   "setting": "seq8",
+   "decoy_dir": "outputs\\b2_fix\\decoys\\cord19_seq\\B2",
+   "seed": 42,
+   "dialogs": 20,
+   "messages": 160,
+   "messages_flags_identical": 160,
+   "all_flags_identical": true,
+   "dialogs_text_identical": 20
+  },
+  {
+   "setting": "single",
+   "decoy_dir": "outputs\\b2_fix\\decoys\\cord19_single\\B2",
+   "seed": 43,
+   "dialogs": 20,
+   "messages": 20,
+   "messages_flags_identical": 20,
+   "all_flags_identical": true,
+   "dialogs_text_identical": 20
+  }
+ ],
+ "minutes_encrypt_decrypt": 107.27857771166697,
+ "minutes": 113.05933763333402
+}

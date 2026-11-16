@@ -1,0 +1,67 @@
+{
+ "dataset": "cord19",
+ "scheme": "A1",
+ "lane": "_smoke",
+ "config": {
+  "model": "Qwen/Qwen2.5-0.5B",
+  "adapter": "outputs/cord19/runs/lora_r16_lr0.0001",
+  "split": "test",
+  "n_dialogs": 3,
+  "k": 2,
+  "max_entities": 10,
+  "extractor": "spacy",
+  "dte": {
+   "seed_bits": 1024,
+   "precision": 32,
+   "min_range_bits": 16,
+   "max_tokens": 256,
+   "saac_delta": null,
+   "saac_topk": 50,
+   "temperature": 0.9655823987016035
+  },
+  "seed": 42,
+  "n_decoy": null,
+  "decoy_turns": null,
+  "device": "cuda",
+  "torch": "2.8.0+cu126",
+  "gpu": "NVIDIA GeForce RTX 3060"
+ },
+ "per_message": false,
+ "limit": 3,
+ "recovery": {
+  "seq8": {
+   "encrypted": 24,
+   "exact": 24
+  },
+  "single": {
+   "encrypted": 3,
+   "exact": 3
+  }
+ },
+ "recovery_mismatches": [],
+ "shortcut": null,
+ "sanity": [
+  {
+   "setting": "seq8",
+   "decoy_dir": "outputs\\cord19\\decoys\\A1",
+   "seed": 42,
+   "dialogs": 3,
+   "messages": 24,
+   "messages_flags_identical": 24,
+   "all_flags_identical": true,
+   "dialogs_text_identical": 3
+  },
+  {
+   "setting": "single",
+   "decoy_dir": "outputs\\cord19\\decoys_single\\A1",
+   "seed": 43,
+   "dialogs": 3,
+   "messages": 3,
+   "messages_flags_identical": 3,
+   "all_flags_identical": true,
+   "dialogs_text_identical": 3
+  }
+ ],
+ "minutes_encrypt_decrypt": 0.8334638183334998,
+ "minutes": 1.349549498333363
+}
