@@ -1,0 +1,8 @@
+gpt2-medium done
+gpt2-large done
+               messages  dkl_ref_bits  dkl_ref_nats  dkl_rev_bits  dkl_rev_nats  medium_ppl_mean  medium_ppl_median  medium_ppl_corpus  medium_scored  medium_empty  large_ppl_mean  large_ppl_median  large_ppl_corpus  large_scored  large_empty
+set                                                                                                                                                                                                                                               
+seq_all          3824.0      0.309476      0.214512      0.215294      0.149230        88.591060          59.486018          54.296799         3824.0           0.0       83.504719         55.778875         50.261869        3824.0          0.0
+seq_subset        440.0      1.395128      0.967029      1.126325      0.780709        71.522868          49.877731          48.018127          440.0           0.0       68.450139         46.889689         44.443428         440.0          0.0
+single_all       1000.0      0.881568      0.611056      0.647102      0.448537        87.550724          56.382116          52.098520         1000.0           0.0       84.739481         54.373918         48.987441        1000.0          0.0
+single_subset     699.0      1.117484      0.774581      0.845039      0.585737        72.515536          54.358153          49.111089          699.0           0.0       70.770434         51.687205         46.122298         699.0          0.0

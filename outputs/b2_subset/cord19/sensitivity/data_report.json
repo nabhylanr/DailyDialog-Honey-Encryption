@@ -1,0 +1,210 @@
+{
+  "raw": {
+    "url": "https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/2022-06-02/metadata.csv",
+    "bytes": 1648942196,
+    "sha256": "ec2e3c55f698f01f2faa2bf7d80fd72d488bb762270565c9967b54f82bf31ae5"
+  },
+  "funnel": {
+    "rows": 1056660,
+    "with_abstract": 821121,
+    "year_ge_2020": 737226,
+    "covid_mention": 505960,
+    "english": 497378,
+    "deduplicated": 421474
+  },
+  "sentence_split": {
+    "abstracts_in_subset": 421474,
+    "abstracts_examined": 18867,
+    "eligible": 5621,
+    "eligible_rate": 0.29792759845232414,
+    "sentence_outcomes": {
+      "kept": 143987,
+      "boilerplate": 2276,
+      "control_char": 234,
+      "too_short": 14624,
+      "too_long": 12728,
+      "grammar_qwen": 0,
+      "grammar_gpt2": 0
+    },
+    "kept_sentences_per_examined_abstract": {
+      "mean": 7.631684952562676,
+      "median": 8.0
+    },
+    "split_sizes": {
+      "train": 4213,
+      "attack_train": 464,
+      "validation": 466,
+      "test": 478
+    }
+  },
+  "splits": {
+    "train": {
+      "abstracts": 4213,
+      "sentences": 33704,
+      "words_per_sentence": {
+        "mean": 20.641882269166864,
+        "sd": 7.567060700750305,
+        "min": 8.0,
+        "p5": 10.0,
+        "p25": 15.0,
+        "p50": 20.0,
+        "p75": 26.0,
+        "p95": 35.0,
+        "max": 40.0
+      },
+      "qwen_tokens_per_sentence": {
+        "mean": 30.656865653928318,
+        "sd": 14.11825498829156,
+        "min": 9.0,
+        "p5": 13.0,
+        "p25": 21.0,
+        "p50": 28.0,
+        "p75": 38.0,
+        "p95": 56.0,
+        "max": 185.0
+      },
+      "gpt2_tokens_per_sentence": {
+        "mean": 30.71329812485165,
+        "sd": 12.884062570698788,
+        "min": 9.0,
+        "p5": 14.0,
+        "p25": 21.0,
+        "p50": 29.0,
+        "p75": 38.0,
+        "p95": 54.0,
+        "max": 194.0
+      }
+    },
+    "attack_train": {
+      "abstracts": 464,
+      "sentences": 3712,
+      "words_per_sentence": {
+        "mean": 20.617456896551722,
+        "sd": 7.469091774120558,
+        "min": 8.0,
+        "p5": 10.0,
+        "p25": 15.0,
+        "p50": 20.0,
+        "p75": 26.0,
+        "p95": 34.0,
+        "max": 40.0
+      },
+      "qwen_tokens_per_sentence": {
+        "mean": 30.47979525862069,
+        "sd": 13.491441488473955,
+        "min": 9.0,
+        "p5": 14.0,
+        "p25": 21.0,
+        "p50": 28.0,
+        "p75": 37.0,
+        "p95": 56.0,
+        "max": 124.0
+      },
+      "gpt2_tokens_per_sentence": {
+        "mean": 30.73572198275862,
+        "sd": 12.538721951286545,
+        "min": 10.0,
+        "p5": 15.0,
+        "p25": 21.0,
+        "p50": 29.0,
+        "p75": 38.0,
+        "p95": 53.0,
+        "max": 120.0
+      }
+    },
+    "validation": {
+      "abstracts": 466,
+      "sentences": 3728,
+      "words_per_sentence": {
+        "mean": 20.7443669527897,
+        "sd": 7.449019680875206,
+        "min": 8.0,
+        "p5": 10.0,
+        "p25": 15.0,
+        "p50": 20.0,
+        "p75": 26.0,
+        "p95": 35.0,
+        "max": 40.0
+      },
+      "qwen_tokens_per_sentence": {
+        "mean": 30.751341201716738,
+        "sd": 13.954336328164668,
+        "min": 9.0,
+        "p5": 13.0,
+        "p25": 21.0,
+        "p50": 28.0,
+        "p75": 38.0,
+        "p95": 55.0,
+        "max": 135.0
+      },
+      "gpt2_tokens_per_sentence": {
+        "mean": 31.03084763948498,
+        "sd": 13.012238078951114,
+        "min": 10.0,
+        "p5": 14.0,
+        "p25": 22.0,
+        "p50": 29.0,
+        "p75": 38.0,
+        "p95": 54.0,
+        "max": 116.0
+      }
+    },
+    "test": {
+      "abstracts": 478,
+      "sentences": 3824,
+      "words_per_sentence": {
+        "mean": 20.84989539748954,
+        "sd": 7.5956511084967975,
+        "min": 8.0,
+        "p5": 10.0,
+        "p25": 15.0,
+        "p50": 20.0,
+        "p75": 26.0,
+        "p95": 35.0,
+        "max": 40.0
+      },
+      "qwen_tokens_per_sentence": {
+        "mean": 30.73718619246862,
+        "sd": 13.90505219772125,
+        "min": 9.0,
+        "p5": 13.0,
+        "p25": 21.0,
+        "p50": 28.0,
+        "p75": 38.0,
+        "p95": 56.0,
+        "max": 140.0
+      },
+      "gpt2_tokens_per_sentence": {
+        "mean": 30.793148535564853,
+        "sd": 12.696289118765995,
+        "min": 10.0,
+        "p5": 14.0,
+        "p25": 22.0,
+        "p50": 29.0,
+        "p75": 38.0,
+        "p95": 54.0,
+        "max": 121.0
+      }
+    }
+  },
+  "single_test": {
+    "messages": 1000,
+    "turn0": 478,
+    "words_per_sentence": {
+      "mean": 20.995,
+      "sd": 7.591086852328829,
+      "min": 8.0,
+      "p5": 10.0,
+      "p25": 15.0,
+      "p50": 20.0,
+      "p75": 26.0,
+      "p95": 35.0,
+      "max": 40.0
+    }
+  },
+  "overlap": {
+    "attack_train": 32,
+    "validation": 42,
+    "test": 24
+  }
+}

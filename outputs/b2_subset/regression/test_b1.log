@@ -1,0 +1,41 @@
+ok   A1 tokenize(detokenize(t)) == t on all 7716 test messages
+ok   A1 b1_normalize is idempotent
+ok   A1 example
+ok   A8 decode(encode(i)) == i
+ok   A8 seeds fit 16 bits
+ok   A8 modulo bias mod 50 <= 1/1310
+ok   D4 32-bit context ID: near-uniform mod |C|
+ok   D3/D7 pairmap i->you, you->i (subject), you->me (object), my->your, ours->ours
+ok   D3/D7 pairmap stays inside the case table
+ok   D7 cases: you nsubj -> subject, you dobj -> object, her PRP$ -> possessive, her PRP -> object, him -> object
+ok   D5 table vocabulary: no non-ASCII, no bad word, no apostrophe
+ok   D5 bad-word list loaded (277 single tokens)
+ok   D6 clitics_of finds n't 's 'm and stacked 've, not quotes or o'clock
+ok   D6 hosts: n't = the given list; 'm hosts include i; 's hosts include it/that/let
+ok   D6/D7 host-filtered pronoun tables: 'm -> [i], 're excludes he
+ok   test-00000: real context is its own entry of C
+ok   test-00000: correct key recovers every message exactly
+ok   test-00000: rank/log-prob of the real side recomputed identically
+ok   test-00003: real context is its own entry of C
+ok   test-00003: correct key recovers every message exactly
+ok   test-00003: rank/log-prob of the real side recomputed identically
+ok   test-00004: real context is its own entry of C
+ok   test-00004: correct key recovers every message exactly
+ok   test-00004: rank/log-prob of the real side recomputed identically
+ok   test-00005: real context is its own entry of C
+ok   test-00005: correct key recovers every message exactly
+ok   test-00005: rank/log-prob of the real side recomputed identically
+ok   test-00006: real context is its own entry of C
+ok   test-00006: correct key recovers every message exactly
+ok   test-00006: rank/log-prob of the real side recomputed identically
+ok   test-00007: real context is its own entry of C
+ok   test-00007: correct key recovers every message exactly
+ok   test-00007: rank/log-prob of the real side recomputed identically
+ok   crafted-0: real context is its own entry of C
+ok   crafted-0: correct key recovers every message exactly
+ok   crafted-0: rank/log-prob of the real side recomputed identically
+ok   round trip exact on 54 messages (38 clitics, pronoun cases {'subject': 58, 'object': 14, 'possessive': 11}); decoys respect the clear identifier (roles, YN, case tables, host filters, copied clitics, consistency, table vocabulary); A_DTE differs only through |context'|
+ok   wrong-key general tokens: rank in table uniform on 0..49 (chi-square p = 0.589)
+ok   jitter 1e-3: batch-1 correct-key decryption exact on 4/4 dialogs (batch 100: 4/4)
+all B1 tests passed
+test_b1 exit 0

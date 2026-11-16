@@ -1,0 +1,27 @@
+{
+  "scheme": "A4",
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "adapter": "outputs/cord19/runs/lora_r16_lr0.0001",
+    "saac_delta": null,
+    "seed_bits": 1024,
+    "temperature": 0.9208110744154314
+  },
+  "seed": 42,
+  "parts": {
+    "sequence": {
+      "messages": 800,
+      "encoded": 800,
+      "exact_recovery_pct": 100.0,
+      "rejected_out_of_support": 0,
+      "rejected_out_of_support_pct": 0.0,
+      "capacity_overflow": 0
+    }
+  },
+  "cross_process": {
+    "sequences": 20,
+    "identical": 20,
+    "identical_pct": 100.0
+  },
+  "minutes": 29.19479389499999
+}

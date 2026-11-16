@@ -1,0 +1,31 @@
+{
+  "model": "gpt2-medium",
+  "saac_delta": 0.01,
+  "split": "validation",
+  "messages": 3728,
+  "status": {
+    "ok": 2760,
+    "out_of_support": 968
+  },
+  "in_support_pct": 74.0343347639485,
+  "dialog_in_support_pct": 13.304721030042918,
+  "capacity": {
+    "B2": {
+      "messages": 2760,
+      "bits_mean": 168.22441084519977,
+      "bits_sd": 64.22157955650985,
+      "bits_p50": 158.18964757699996,
+      "bits_p95": 281.6854071357614,
+      "bits_p99": 363.92480895663033,
+      "bits_max": 625.6247257061277,
+      "need_max": 639.7935541176912,
+      "fit_1024_pct": 100.0,
+      "fit_1536_pct": 100.0,
+      "fit_2048_pct": 100.0,
+      "over_1024": 0,
+      "over_1536": 0,
+      "over_2048": 0
+    }
+  },
+  "smallest_fitting_seed": 1024
+}
