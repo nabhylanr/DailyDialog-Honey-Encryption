@@ -1,0 +1,133 @@
+{
+ "decoys": [
+  {
+   "lane": "l1",
+   "batch": "dd8_main",
+   "decoy": 297,
+   "call_index": 297,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l1",
+   "batch": "dd8_main",
+   "decoy": 298,
+   "call_index": 298,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l1",
+   "batch": "dd8_main",
+   "decoy": 299,
+   "call_index": 299,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l1",
+   "batch": "dd8_extra",
+   "decoy": 175,
+   "call_index": 175,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l1",
+   "batch": "dd8_extra",
+   "decoy": 176,
+   "call_index": 176,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l1",
+   "batch": "dd8_extra",
+   "decoy": 177,
+   "call_index": 177,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l2",
+   "batch": "dd10",
+   "decoy": 319,
+   "call_index": 319,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l2",
+   "batch": "dd10",
+   "decoy": 320,
+   "call_index": 320,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  },
+  {
+   "lane": "l2",
+   "batch": "dd10",
+   "decoy": 321,
+   "call_index": 321,
+   "seed_digest": true,
+   "text": true,
+   "ids": true,
+   "status": true,
+   "flags": true,
+   "all": true
+  }
+ ],
+ "genuine": [
+  {
+   "dialog": "test-00407",
+   "turns": 10,
+   "encrypted": 9,
+   "all": true
+  },
+  {
+   "dialog": "test-00797",
+   "turns": 10,
+   "encrypted": 10,
+   "all": true
+  },
+  {
+   "dialog": "test-00335",
+   "turns": 10,
+   "encrypted": 10,
+   "all": true
+  }
+ ],
+ "all_match": true
+}

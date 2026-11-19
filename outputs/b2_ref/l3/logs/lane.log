@@ -1,0 +1,6 @@
+[2026-11-18 13:59:36] lane l3 start
+[2026-11-18 13:59:36] waiting for outputs/b2_ref/l1/check/n3_match.json
+[2026-11-18 14:17:08] N3 check passed
+[2026-11-18 14:17:08] start genuine
+[2026-11-18 15:30:23] done genuine in 73 min
+[2026-11-18 15:30:23] lane l3 done

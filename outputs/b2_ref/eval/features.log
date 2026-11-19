@@ -1,0 +1,18 @@
+S2 done (3.3 min)
+S4 B2 8 turns done (1.0 min)
+S4 B2 10 turns done (0.8 min)
+{
+ "real_rows_old": 800,
+ "real_rows_new": 800,
+ "matched": 800,
+ "max_abs_diff_words": 0.0,
+ "max_abs_diff_distinct_1": 5.551115123125783e-17,
+ "max_abs_diff_distinct_2": 1.1102230246251565e-16,
+ "max_abs_diff_question": 0.0,
+ "max_abs_diff_word_len": 8.881784197001252e-16,
+ "max_abs_diff_punct": 9.71445146547012e-17,
+ "max_abs_diff_logppl": 8.881784197001252e-16,
+ "max_abs_diff_bits_per_msg": 2.842170943040401e-14,
+ "max_abs_diff_bits_per_token": 8.881784197001252e-16,
+ "max_abs_diff_fallback_tokens": 0.0
+}

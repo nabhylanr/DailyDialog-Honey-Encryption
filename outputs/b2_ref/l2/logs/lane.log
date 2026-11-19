@@ -1,0 +1,8 @@
+[2026-11-18 13:59:36] lane l2 start
+[2026-11-18 13:59:36] waiting for outputs/b2_ref/l1/check/n3_match.json
+[2026-11-18 14:17:08] N3 check passed
+[2026-11-18 14:17:08] start dd10
+[2026-11-18 15:57:59] done dd10 in 100 min
+[2026-11-18 15:57:59] start fed10
+[2026-11-19 11:17:58] done fed10 in 1159 min
+[2026-11-19 11:17:58] lane l2 done

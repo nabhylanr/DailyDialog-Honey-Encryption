@@ -1,0 +1,7 @@
+{
+ "seeds": 200,
+ "identical": 200,
+ "match_pct": 100.0,
+ "tokens_compared": 40467,
+ "seed_source": "Random(43), first 200 x 128 bytes (B2 dd8 stream)"
+}

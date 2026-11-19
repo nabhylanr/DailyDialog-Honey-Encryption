@@ -1,0 +1,9 @@
+reused 322 real conversations from outputs/fed_t10/progress.jsonl
+Token indices sequence length is longer than the specified maximum sequence length for this model (1040 > 1024). Running this sequence through the model will result in indexing errors
+350/644 (75.8 min)
+400/644 (217.2 min)
+450/644 (411.4 min)
+500/644 (612.1 min)
+550/644 (781.2 min)
+600/644 (988.8 min)
+done in 1159.8 min

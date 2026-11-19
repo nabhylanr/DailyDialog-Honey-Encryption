@@ -1,0 +1,41 @@
+{
+  "config": {
+    "model": "gpt2-medium",
+    "adapter": null,
+    "split": "test",
+    "n_dialogs": null,
+    "k": 2,
+    "max_entities": 10,
+    "extractor": "spacy",
+    "dte": {
+      "seed_bits": 1024,
+      "precision": 32,
+      "min_range_bits": 16,
+      "max_tokens": 256,
+      "saac_delta": 0.01,
+      "saac_topk": 50,
+      "temperature": 1.0
+    },
+    "seed": 42,
+    "n_decoy": 300,
+    "decoy_turns": 8,
+    "device": "cuda",
+    "torch": "2.8.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "coder": "B2Ref (scripts/b2ref_coder.py)"
+  },
+  "decoy": [
+    {
+      "variant": "B2",
+      "messages": 2400,
+      "truncated_pct": 17.083,
+      "non_canonical_pct": 24.833,
+      "non_normalized_pct": 17.083,
+      "empty_pct": 0.042,
+      "rejectable_pct": 32.542,
+      "dialog_rejectable_pct": 94.667,
+      "decoy_tokens_mean": 63.9
+    }
+  ],
+  "minutes": 79.97420159333463
+}

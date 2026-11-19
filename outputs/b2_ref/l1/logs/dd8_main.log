@@ -1,0 +1,13 @@
+decoy 25/300 (6.6 min)
+decoy 50/300 (13.2 min)
+decoy 75/300 (19.9 min)
+decoy 100/300 (26.8 min)
+decoy 125/300 (34.1 min)
+decoy 150/300 (41.0 min)
+decoy 175/300 (48.3 min)
+decoy 200/300 (55.8 min)
+decoy 225/300 (62.7 min)
+decoy 250/300 (69.2 min)
+decoy 275/300 (75.2 min)
+decoy 300/300 (80.0 min)
+[{"variant": "B2", "messages": 2400, "truncated_pct": 17.083, "non_canonical_pct": 24.833, "non_normalized_pct": 17.083, "empty_pct": 0.042, "rejectable_pct": 32.542, "dialog_rejectable_pct": 94.667, "decoy_tokens_mean": 63.9}]
