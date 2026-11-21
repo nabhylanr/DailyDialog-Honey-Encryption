@@ -1,0 +1,4 @@
+  setting  messages  spearman(wire bytes, genuine GPT-2 tokens)  spearman(L bits, genuine GPT-2 tokens)  spearman(wire bytes, genuine words)
+0     dd8      3820                                    0.933865                                0.936557                             0.912664
+1    dd10      3215                                    0.933192                                0.935468                             0.910564
+lengths done in 0.0 min

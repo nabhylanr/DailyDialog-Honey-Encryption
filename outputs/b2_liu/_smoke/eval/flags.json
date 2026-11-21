@@ -1,0 +1,82 @@
+{
+ "genuine_dd8|liu": {
+  "messages": 40,
+  "dialogues": 5,
+  "truncated_pct": 0.0,
+  "non_canonical_pct": 2.5,
+  "non_normalized_pct": 75.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 75.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "genuine_dd8|literal": {
+  "messages": 40,
+  "dialogues": 5,
+  "truncated_pct": 100.0,
+  "non_canonical_pct": 100.0,
+  "non_normalized_pct": 75.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 100.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "decoys_dd8|liu": {
+  "messages": 40,
+  "dialogues": 5,
+  "truncated_pct": 0.0,
+  "non_canonical_pct": 0.0,
+  "non_normalized_pct": 40.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 40.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "decoys_dd8|literal": {
+  "messages": 40,
+  "dialogues": 5,
+  "truncated_pct": 100.0,
+  "non_canonical_pct": 100.0,
+  "non_normalized_pct": 40.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 100.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "genuine_dd10|liu": {
+  "messages": 50,
+  "dialogues": 5,
+  "truncated_pct": 4.0,
+  "non_canonical_pct": 8.0,
+  "non_normalized_pct": 78.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 78.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "genuine_dd10|literal": {
+  "messages": 50,
+  "dialogues": 5,
+  "truncated_pct": 100.0,
+  "non_canonical_pct": 100.0,
+  "non_normalized_pct": 78.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 100.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "decoys_dd10|liu": {
+  "messages": 50,
+  "dialogues": 5,
+  "truncated_pct": 0.0,
+  "non_canonical_pct": 2.0,
+  "non_normalized_pct": 36.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 38.0,
+  "dialog_rejectable_pct": 100.0
+ },
+ "decoys_dd10|literal": {
+  "messages": 50,
+  "dialogues": 5,
+  "truncated_pct": 100.0,
+  "non_canonical_pct": 100.0,
+  "non_normalized_pct": 36.0,
+  "empty_pct": 0.0,
+  "rejectable_pct": 100.0,
+  "dialog_rejectable_pct": 100.0
+ }
+}

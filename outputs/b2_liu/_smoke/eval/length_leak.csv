@@ -1,0 +1,3 @@
+setting,messages,"spearman(wire bytes, genuine GPT-2 tokens)","spearman(L bits, genuine GPT-2 tokens)","spearman(wire bytes, genuine words)"
+dd8,40,0.9481060776103738,0.9593216333221164,0.9394962749124082
+dd10,50,0.830542570034636,0.8405943577382843,0.8161105885807963

@@ -1,0 +1,9 @@
+[2026-11-20 15:45:47] lane f8 start
+[2026-11-20 15:45:47] waiting for outputs/b2_liu/decoys/dd8/decoys.jsonl
+[2026-11-20 18:01:53] start fed8
+[2026-11-20 18:26:02] FAILED fed8 after 24 min (see outputs/b2_liu/logs/f8/fed8.log); lane stopped
+[2026-11-21 03:13:58] lane f8 start
+[2026-11-21 03:13:58] waiting for outputs/b2_liu/decoys/dd8/decoys.jsonl
+[2026-11-21 03:13:58] start fed8
+[2026-11-21 04:43:22] done fed8 in 89 min
+[2026-11-21 04:43:22] lane f8 done
